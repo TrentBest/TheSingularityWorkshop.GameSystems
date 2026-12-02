@@ -1,1 +1,58 @@
 # TheSingularityWorkshop.GameSystems
+
+Reusable, composable game-mechanics recipes for the Singularity Workshop.
+
+GameSystems is a **recipe library**, not a genre catalogue and not a home for one Experience's world-specific rules. It defines mechanics, their contracts, validation rules, and composition points. Experiences adopt and configure those recipes while retaining authority over their worlds, balance, narrative, and final compositions.
+
+## Design principles
+
+- **Explicit contracts:** every recipe declares what it provides, requires, owns, accepts, and emits.
+- **Deterministic runtime:** adopted mechanics execute predictably without requiring an AI service.
+- **Explainable outcomes:** validation failures, derived values, and state transitions expose their causes.
+- **Composable, not monolithic:** recipes can be combined through declared interfaces and constraints.
+- **Host authority:** discovery and proposal do not grant permission to mutate an Experience.
+- **Presentation is separate:** Renderer and Visualization consume state and presentation hints; they do not own game rules.
+
+## First proving ground: Warlords
+
+The first vertical slice is Inventory + Equipment + Unit Composition:
+
+- inspect a unit and every carried or equipped item;
+- model item identity, material, mass, volume, durability, tags, and functional properties;
+- declare attachment points and compatibility constraints;
+- compose weapons, armor, shields, ammunition, accessories, and tools into loadouts;
+- keep visual styling separate from functional effects;
+- derive statistics with a traceable provenance record;
+- preview, compare, and validate before committing;
+- integrate with deterministic combat rules.
+
+See [the recipe contract](docs/recipe-contract.md) and [the implementation roadmap](docs/roadmap.md).
+
+## Learning to play: a future proving ground
+
+Hermit's recent checkers win over its human opponent is a useful signal for the wider system: game-playing agents need mechanics they can inspect and reason about, not hidden rules.
+
+A future turn-based / board-game recipe family can formalize board state, legal-action generation, turn ownership, move application, terminal conditions, and replayable match histories. Checkers is a compact candidate fixture for proving those contracts. This is a planned direction, **not** a replacement for the current Warlords implementation priority. Agent reasoning remains outside the deterministic rules engine; the engine validates and applies actions.
+
+## Ecosystem boundaries
+
+- **GameSystems:** reusable mechanics, recipe manifests, validation contracts, and deterministic fixtures.
+- **Experiences:** world-specific rules, balance, narrative, and authoritative composition (including Warlords).
+- **FSM_COS:** compute/runtime composition of MicroBundles.
+- **FSM_Execution:** execution models and orchestration.
+- **Workshop / Hermit:** editor-time discovery, inspection, proposal, and approved adoption workflows.
+- **GrammarAi / ProtocolAi / CommandAi / HeadlessAi:** explicit vocabulary, message, command, and reasoning contracts.
+- **CiAi / Gauntlet:** trusted contract checks, invariant tests, and evaluation evidence.
+- **Renderer / Visualization:** presentation of state without ownership of mechanics.
+
+## Repository workflow
+
+- `development` is the active work branch.
+- `master` remains release-aligned.
+- Keep exactly those two branches.
+- No publishing, release, merge, deployment, or branch deletion without explicit authorization.
+- Do not add ROMs, BIOS, firmware, copyrighted game assets, or other unlicensed third-party material.
+
+## Current focus
+
+Establish the recipe contract, then implement the Warlords Inventory + Equipment + Unit Composition slice with deterministic tests. Expand recipe families only when a real Experience or proving fixture demonstrates the need.
