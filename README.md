@@ -26,6 +26,8 @@ The first vertical slice is Inventory + Equipment + Unit Composition:
 - preview, compare, and validate before committing;
 - integrate with deterministic combat rules.
 
+The first code foundation now exists under [src/SingularityWorkshop.GameSystems](src/SingularityWorkshop.GameSystems). It implements validated item definitions, mass/volume capacity, stack aggregation, and immutable inventory snapshots. The initial invariants and boundaries are described in [the inventory foundation](docs/inventory-foundation.md), with focused tests under [tests](tests/SingularityWorkshop.GameSystems.Tests).
+
 See [the recipe contract](docs/recipe-contract.md) and [the implementation roadmap](docs/roadmap.md).
 
 ## Learning to play: a future proving ground
@@ -55,4 +57,4 @@ A future turn-based / board-game recipe family can formalize board state, legal-
 
 ## Current focus
 
-Establish the recipe contract, then implement the Warlords Inventory + Equipment + Unit Composition slice with deterministic tests. Expand recipe families only when a real Experience or proving fixture demonstrates the need.
+Build out the Warlords Inventory + Equipment + Unit Composition slice in small, deterministic, testable increments. Expand recipe families only when a real Experience or proving fixture demonstrates the need.
