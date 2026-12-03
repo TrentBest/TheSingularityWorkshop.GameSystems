@@ -1,0 +1,58 @@
+# GameSystems Pages — Field Station
+
+**Purpose:** publish a diegetic, evidence-led front door for the reusable mechanics library. This is a documentation and operational experience, not a browser game and not an alternate implementation of the runtime.
+
+## StoryBuilder alignment
+
+StoryBuilder's own deployment decision keeps its first authoring host local-first through AnyApp; a hosted WebApp is explicitly not a prerequisite. Its diegetic-tool contract separates the real build record from fictional canon and requires visual displays to project actual structured data.
+
+GameSystems follows those boundaries:
+
+- The **Field Station** is the public entry point into the mechanics library.
+- The **Recipe Bench** explains the implemented Inventory and Equipment mechanics and links directly to their contracts and source.
+- The **Evidence Console** distinguishes verified implementation from planned work and links to the exact CI run.
+- The site is a projection of repository-owned facts. It does not own mechanics, balance, Warlords rules, or Experience state.
+- No mock combat, fake inventory interaction, or unimplemented unit-composition preview is presented as working functionality.
+
+This is a repository-specific part of the wider Workshop story, not a disconnected product site. StoryBuilder's desktop-first authoring experience remains a separate concern.
+
+## First publication scope
+
+The initial site is a single-screen, responsive cockpit with three client-side views:
+
+1. **Field Station** — purpose, boundaries, and current implementation focus.
+2. **Recipe Bench** — Inventory and Equipment foundations, capabilities, source, and contract links.
+3. **Evidence Console** — latest Pages publication provenance plus known successful CI evidence and explicit roadmap gaps.
+
+Avoid a README-style scrolling page. Keep navigation in-place, preserve readable layout on narrow screens, and make reduced-motion preferences effective. All claims must be backed by repository source, tests, documentation, or a linked workflow run.
+
+## CiAi publication contract
+
+The workflow is materialized from the CiAi Pages plan/generator contract:
+
+- `CiPagesPublicationPlanDraft`: repository `TrentBest/TheSingularityWorkshop.GameSystems`, source path `site`, source branch `development`, artifact `gamesystems-pages`.
+- The declared build command runs the .NET 10 test project and writes `site/evidence.json` with the exact repository, ref, commit SHA, run ID, and workflow URL.
+- The generated workflow validates `site/index.html`, uploads that exact directory as one Pages artifact, and deploys only after the build job succeeds.
+- All external Actions are pinned to full commit SHAs.
+- Deployments are serialized with `cancel-in-progress: false`.
+- Pushes to `development` publish automatically. Manual dispatch is accepted only for `development`. Pull requests run the existing test workflow but do not publish.
+- `master` remains release-aligned and is not used as the Pages source.
+
+The source contract is implemented in CiAi's `CiPagesPublicationPlan` and `CiPagesWorkflowGenerator`, with contract tests covering deterministic plans, action pinning, least-privilege permissions, artifact identity, and manual source-branch enforcement. The workflow in this repository follows that generated contract.
+
+## Important boundary and current limitation
+
+CiAi's Pages plan and generator produce deterministic, inspectable workflow text. They do not themselves install workflows, invoke GitHub, or prove that a deployment succeeded. GitHub Actions is the host adapter that uploads and deploys the validated artifact. The deployed page exposes the exact publishing run and commit; this is deployment provenance, not a replacement for CiAi's wider exact-attempt evidence and last-known-good publication roadmap.
+
+GitHub Pages must have its build source set to **GitHub Actions**. If the first deployment is rejected because Pages is configured for branch publishing, change that setting in the repository's **Settings → Pages → Build and deployment → Source**. The workflow cannot change repository Pages settings.
+
+## Acceptance checks
+
+- [ ] Public Pages URL serves the Field Station.
+- [ ] A push to `development` runs the test gate before publishing.
+- [ ] Published evidence identifies the exact source SHA and workflow run.
+- [ ] A failed test/build does not deploy.
+- [ ] Manual dispatch from a non-`development` ref fails closed.
+- [ ] Pull requests never publish.
+- [ ] No merge, release, package publish, or branch deletion is performed by this deployment.
+- [ ] Recipe status and links agree with the code, tests, and roadmap.
