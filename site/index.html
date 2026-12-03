@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d17">
+<meta name="description" content="The Singularity Workshop GameSystems Field Station — reusable, deterministic game-mechanics recipes with inspectable contracts and CI evidence.">
+<title>GameSystems // Field Station</title>
+<style>
+:root{color-scheme:dark;--bg:#080d17;--panel:#101a2a;--panel2:#142238;--line:#273b55;--muted:#8ea4bd;--text:#e8f1fb;--cyan:#6ce5e8;--gold:#f4c66a;--green:#7de0ae;--red:#ff8c8c;--glow:0 0 34px #6ce5e81c;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 70% 10%,#19334a 0,transparent 42%),radial-gradient(ellipse at 0 100%,#13253c 0,transparent 46%),var(--bg);color:var(--text)}
+body{min-height:100svh}.shell{height:100svh;max-width:1600px;margin:auto;padding:clamp(12px,2vw,28px);display:grid;grid-template-rows:auto 1fr auto;gap:clamp(10px,1.6vh,18px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding:0 2px 14px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.sigil{width:42px;height:42px;border:1px solid var(--cyan);border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-size:22px;box-shadow:var(--glow)}
+.kicker{font-size:10px;letter-spacing:.22em;color:var(--cyan);text-transform:uppercase}.brand h1{font-size:clamp(14px,1.5vw,19px);letter-spacing:.11em;margin:3px 0 0;font-weight:650}
+.header-right{display:flex;align-items:center;gap:12px}.status{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+nav{display:flex;gap:6px;padding:4px;background:#0b1422;border:1px solid var(--line);border-radius:12px}
+nav button,.action{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 13px;border-radius:8px;font:inherit;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+nav button[aria-selected=true]{background:#1a3045;border-color:#31516a;color:var(--text);box-shadow:var(--glow)}
+main{min-height:0;position:relative}.view{height:100%;display:none;grid-template-rows:auto 1fr;gap:clamp(12px,2vh,22px);animation:appear .35s ease both}.view.active{display:grid}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.hero{display:flex;align-items:end;justify-content:space-between;gap:18px}.hero h2{font-size:clamp(25px,4vw,54px);line-height:.98;letter-spacing:-.045em;margin:8px 0 0;max-width:850px;font-weight:600}.hero p{color:var(--muted);font-size:13px;line-height:1.55;max-width:520px;margin:10px 0 0}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.2em;text-transform:uppercase}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(10px,1.5vw,18px);min-height:0}
+.panel{background:linear-gradient(145deg,#14243aee,#0d1726f2);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2vw,24px);box-shadow:var(--glow);min-height:0}
+.panel h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin:0 0 12px}.lead{font-size:clamp(16px,2vw,23px);line-height:1.35;max-width:720px;margin:0 0 18px}.muted{color:var(--muted)}.small{font-size:11px;line-height:1.5;color:var(--muted)}
+.signal-list{display:grid;gap:10px}.signal{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;padding:11px 0;border-top:1px solid #263951}.signal b{font-size:12px;display:block;margin-bottom:4px}.signal p{font-size:11px;line-height:1.45;color:var(--muted);margin:0}.num{font-size:12px;color:var(--gold);border:1px solid #655535;border-radius:8px;width:28px;height:28px;display:grid;place-items:center}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.metric{padding:12px;border:1px solid var(--line);border-radius:11px;background:#0a1421}.metric strong{font-size:clamp(18px,2.4vw,27px);display:block;color:var(--text)}.metric span{font-size:9px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;min-height:0}.recipe{display:flex;flex-direction:column;gap:10px}.recipe-top{display:flex;justify-content:space-between;align-items:center}.tag{font-size:9px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #31516a;color:var(--cyan);padding:5px 7px;border-radius:6px}.recipe h3{font-size:18px;letter-spacing:-.02em;color:var(--text);margin:0}.recipe p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}.recipe ul{padding-left:16px;margin:0;color:#c6d6e8;font-size:11px;line-height:1.7}.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.links a,.text-link{color:var(--cyan);font-size:10px;text-decoration:none;border-bottom:1px solid #3b7b85;padding-bottom:2px}.links a:hover,.text-link:hover{color:#fff}
+.evidence-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0}.evidence-card{display:flex;flex-direction:column;gap:10px}.evidence-card .value{font-size:clamp(22px,3vw,36px);letter-spacing:-.04em}.pass{color:var(--green)}.planned{color:var(--gold)}.evidence-card p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}.evidence-card a{margin-top:auto}.provenance{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;color:#c6d6e8;overflow-wrap:anywhere}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:10px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#71869f}
+@media(max-width:760px){.shell{padding:10px;gap:9px}header{align-items:flex-start;flex-direction:column;padding-bottom:9px}.header-right{width:100%;justify-content:space-between}.status{font-size:9px}nav button{padding:8px 9px;font-size:9px}.hero{display:block}.hero h2{font-size:clamp(25px,8vw,42px)}.hero p{font-size:11px}.grid{grid-template-columns:1fr;grid-template-rows:1fr auto}.grid>.panel:last-child{display:none}.cards{grid-template-columns:1fr 1fr}.recipe{padding:11px}.recipe h3{font-size:14px}.recipe p,.recipe ul{font-size:10px}.evidence-grid{grid-template-columns:1fr 1fr}.evidence-card{padding:12px}.evidence-card p{font-size:10px}footer{font-size:8px}}
+@media(max-width:440px){.cards{grid-template-columns:1fr 1fr;gap:7px}.recipe{gap:7px;padding:9px}.recipe ul{display:none}.tag{font-size:8px}.evidence-grid{gap:7px}.metric{padding:8px}.metric span{font-size:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <div class="brand"><div class="sigil" aria-hidden="true">⌘</div><div><div class="kicker">The Singularity Workshop / Library Systems</div><h1>GAMESYSTEMS // FIELD STATION</h1></div></div>
+ <div class="header-right"><div class="status"><span class="dot"></span><span>Development source / evidence gated</span></div>
+ <nav aria-label="Field station navigation">
+  <button type="button" data-view="station" aria-selected="true">Station</button>
+  <button type="button" data-view="recipes" aria-selected="false">Recipes</button>
+  <button type="button" data-view="evidence" aria-selected="false">Evidence</button>
+ </nav></div>
+</header>
+<main>
+<section class="view active" id="station" aria-labelledby="station-title">
+ <div class="hero"><div><div class="eyebrow">Operational domain / 01</div><h2 id="station-title">Mechanics, made<br>composable.</h2></div><p>Reusable game-system recipes with explicit contracts, deterministic behavior, and outcomes that can be inspected before an Experience adopts them.</p></div>
+ <div class="grid">
+  <article class="panel">
+   <h3>Mission profile</h3><p class="lead">GameSystems supplies the mechanics. Experiences retain authority over their worlds, balance, narrative, and final compositions.</p>
+   <div class="signal-list">
+    <div class="signal"><span class="num">01</span><div><b>Declare the contract</b><p>Capabilities, authoritative state, constraints, commands, queries, and validation are explicit.</p></div></div>
+    <div class="signal"><span class="num">02</span><div><b>Propose before mutation</b><p>Preview and validate changes. A rejected proposal returns the original state without partial mutation.</p></div></div>
+    <div class="signal"><span class="num">03</span><div><b>Keep the runtime deterministic</b><p>AI may assist authoring and adoption; it is not required to execute mechanics.</p></div></div>
+   </div>
+  </article>
+  <aside class="panel">
+   <h3>Current proving ground / Warlords</h3><p class="lead">Inventory + Equipment are the first implemented foundations. Unit composition remains an open milestone.</p>
+   <div class="metrics"><div class="metric"><strong>2</strong><span>Recipe foundations</span></div><div class="metric"><strong>20</strong><span>Focused tests</span></div><div class="metric"><strong class="pass">PASS</strong><span>Latest CI gate</span></div></div>
+   <p class="small" style="margin-top:18px">The station reports implementation evidence, not a playable Warlords experience. World-specific compatibility and composition belong to the Experience adapter.</p>
+  </aside>
+ </div>
+</section>
+<section class="view" id="recipes" aria-labelledby="recipes-title">
+ <div class="hero"><div><div class="eyebrow">Mechanics registry / 02</div><h2 id="recipes-title">Recipe bench.</h2></div><p>Each foundation is a deterministic building block. The host Experience decides how it is configured, presented, and adopted.</p></div>
+ <div class="cards">
+  <article class="panel recipe"><div class="recipe-top"><span class="tag">Implemented</span><span class="small">INV / 01</span></div><h3>Inventory</h3><p>Validated item definitions, capacity-aware stacks, immutable snapshots, and paired-state quantity transfers.</p><ul><li>Mass and volume limits</li><li>Stable rejection diagnostics</li><li>Atomic transfer proposals</li></ul><div class="links"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/development/docs/inventory-foundation.md">Contract notes ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/tree/development/src/SingularityWorkshop.GameSystems/Inventory">Source ↗</a></div></article>
+  <article class="panel recipe"><div class="recipe-top"><span class="tag">Implemented</span><span class="small">EQP / 02</span></div><h3>Equipment</h3><p>Immutable equipment snapshots, declared slots, tag-intersection compatibility, and explicit equip/unequip outcomes.</p><ul><li>Occupied slots cannot be silently replaced</li><li>Compatibility is intentionally narrow</li><li>Rejected changes preserve original state</li></ul><div class="links"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/development/docs/equipment-foundation.md">Contract notes ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/tree/development/src/SingularityWorkshop.GameSystems/Equipment">Source ↗</a></div></article>
+  <article class="panel recipe"><div class="recipe-top"><span class="tag">In progress</span><span class="small">ITM / 03</span></div><h3>Item instances</h3><p>Stable individual identity and instance-specific state are not yet implemented. Current inventory stacks are fungible quantities of item definitions.</p><ul><li>Do not infer durability or custody semantics yet</li><li>Wait for concrete Warlords requirements</li></ul><div class="links"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/development/docs/roadmap.md">Roadmap ↗</a></div></article>
+  <article class="panel recipe"><div class="recipe-top"><span class="tag">Planned</span><span class="small">UNIT / 04</span></div><h3>Unit composition</h3><p>Loadout preview, functional modifiers, derived-stat provenance, and Experience-owned integration remain future work.</p><ul><li>Preview and compare before commit</li><li>Separate function from cosmetic styling</li></ul><div class="links"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/development/docs/recipe-contract.md">Recipe contract ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/development/docs/roadmap.md">Roadmap ↗</a></div></article>
+ </div>
+</section>
+<section class="view" id="evidence" aria-labelledby="evidence-title">
+ <div class="hero"><div><div class="eyebrow">Verification / provenance / 03</div><h2 id="evidence-title">Evidence console.</h2></div><p>Latest publication provenance is separate from the known-good implementation baseline. A failed publication must never be mistaken for successful deployment.</p></div>
+ <div class="evidence-grid">
+  <article class="panel evidence-card"><h3>Verified implementation gate</h3><div class="value pass">SUCCESS</div><p>Inventory transfer implementation completed its .NET 10 restore and test job. The earlier inventory and equipment foundations also have successful CI runs.</p><div class="provenance">CI run #13 · 47021134418</div><a class="text-link" href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47021134418">Open verified run ↗</a></article>
+  <article class="panel evidence-card"><h3>Publication provenance</h3><div class="value" id="publish-state">Awaiting evidence</div><p id="publish-summary">The Pages workflow writes exact source provenance only after the test command succeeds.</p><div class="provenance" id="publish-sha">No deployment record loaded</div><a class="text-link" id="publish-run" href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/workflows/pages.yml">Open Pages workflow ↗</a></article>
+  <article class="panel evidence-card"><h3>Verified foundation</h3><div class="value">20 tests</div><p>12 focused Inventory tests and 8 Equipment tests. This is the focused suite count, not a claim that every roadmap capability is complete.</p><a class="text-link" href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/tree/development/tests">Inspect tests ↗</a></article>
+  <article class="panel evidence-card"><h3>Not yet verified</h3><div class="value planned">Open work</div><p>Item instances, Warlords-backed compatibility constraints, unit composition, derived statistics with provenance, and Experience integration remain unfinished.</p><a class="text-link" href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/development/docs/roadmap.md">Inspect roadmap ↗</a></article>
+ </div>
+</section>
+</main>
+<footer><span>GameSystems / mechanics library</span><span>Source: development · Runtime: deterministic · Authority: Experience-owned</span></footer>
+</div>
+<script>
+const buttons=[...document.querySelectorAll('nav button[data-view]')];
+function showView(id){for(const button of buttons){const active=button.dataset.view===id;button.setAttribute('aria-selected',String(active));document.getElementById(button.dataset.view).classList.toggle('active',active)}}
+for(const button of buttons)button.addEventListener('click',()=>showView(button.dataset.view));
+fetch('./evidence.json',{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('No publication record');return response.json()}).then(evidence=>{
+ document.getElementById('publish-state').textContent='Published';
+ document.getElementById('publish-state').classList.add('pass');
+ document.getElementById('publish-summary').textContent='This site artifact passed its declared test gate and was published from the exact source revision below.';
+ document.getElementById('publish-sha').textContent=evidence.sha+' · '+evidence.ref+' · run '+evidence.runId;
+ document.getElementById('publish-run').href=evidence.runUrl;
+}).catch(()=>{});
+</script>
+</body>
+</html>
