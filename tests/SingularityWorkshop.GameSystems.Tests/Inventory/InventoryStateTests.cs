@@ -1,4 +1,5 @@
 using SingularityWorkshop.GameSystems.Inventory;
+using Xunit;
 
 namespace SingularityWorkshop.GameSystems.Tests.Inventory;
 
@@ -84,6 +85,6 @@ public sealed class InventoryStateTests
         var item = new ItemDefinition("weapon.sword", "Sword", 3m, 2m,
             ["melee", " weapon ", "melee", ""]);
 
-        Assert.Equal(["melee", "weapon"], item.Tags);
+        Assert.Equal(new[] { "melee", "weapon" }, item.Tags);
     }
 }
