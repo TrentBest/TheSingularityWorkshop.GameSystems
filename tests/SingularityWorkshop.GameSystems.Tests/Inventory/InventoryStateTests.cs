@@ -80,6 +80,21 @@ public sealed class InventoryStateTests
     }
 
     [Fact]
+    public void TryAdd_RejectsStackQuantityOverflow()
+    {
+        var item = new ItemDefinition("ore.iron", "Iron Ore", 1m, 1m);
+        var original = InventoryState.Empty(new InventoryCapacity(int.MaxValue + 1m, int.MaxValue + 1m))
+            .TryAdd(item, int.MaxValue).State;
+
+        var result = original.TryAdd(item);
+
+        Assert.False(result.Succeeded);
+        Assert.Equal("inventory.quantity.overflow", result.DiagnosticCode);
+        Assert.Same(original, result.State);
+        Assert.Equal(int.MaxValue, result.State.Stacks[0].Quantity);
+    }
+
+    [Fact]
     public void ItemDefinition_NormalizesTagsDeterministically()
     {
         var item = new ItemDefinition("weapon.sword", "Sword", 3m, 2m,
