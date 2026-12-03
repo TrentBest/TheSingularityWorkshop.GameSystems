@@ -35,7 +35,7 @@ The workflow is materialized from the CiAi Pages plan/generator contract:
 - The generated workflow validates `site/index.html`, uploads that exact directory as one Pages artifact, and deploys only after the build job succeeds.
 - All external Actions are pinned to full commit SHAs.
 - Deployments are serialized with `cancel-in-progress: false`.
-- Pushes to `development` publish automatically. Manual dispatch is accepted only for `development`. Pull requests run the existing test workflow but do not publish.
+- Pushes to `development` publish automatically. The generated workflow retains CiAi's manual-dispatch guard, but GitHub only exposes `workflow_dispatch` when the workflow file is present on the default branch. This repository keeps the Pages workflow on `development` rather than modifying immutable `master`, so manual dispatch is not currently promised. Pull requests run the existing test workflow but do not publish.
 - `master` remains release-aligned and is not used as the Pages source.
 
 The source contract is implemented in CiAi's `CiPagesPublicationPlan` and `CiPagesWorkflowGenerator`, with contract tests covering deterministic plans, action pinning, least-privilege permissions, artifact identity, and manual source-branch enforcement. The workflow in this repository follows that generated contract.
@@ -52,7 +52,7 @@ GitHub Pages must have its build source set to **GitHub Actions**. If the first 
 - [ ] A push to `development` runs the test gate before publishing.
 - [ ] Published evidence identifies the exact source SHA and workflow run.
 - [ ] A failed test/build does not deploy.
-- [ ] Manual dispatch from a non-`development` ref fails closed.
+- [ ] If manual dispatch is later enabled through an approved default-branch promotion, dispatch from a non-`development` ref fails closed.
 - [ ] Pull requests never publish.
 - [ ] No merge, release, package publish, or branch deletion is performed by this deployment.
 - [ ] Recipe status and links agree with the code, tests, and roadmap.
