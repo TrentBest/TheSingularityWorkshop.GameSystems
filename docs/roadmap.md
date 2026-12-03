@@ -4,7 +4,8 @@
 
 - [ ] Define and review the recipe contract and manifest shape.
 - [ ] Implement item definitions and item instances.
-- [ ] Implement inventory ownership, capacity, and transfer invariants.
+- [ ] Implement inventory ownership and capacity invariants.
+- [x] Implement atomic inventory quantity transfers with paired-snapshot rejection semantics.
 - [x] Implement equipment slots / attachment points and tag compatibility rules.
 - [ ] Extend compatibility with Warlords-backed constraints (handedness, size, training, ammunition) only when concrete fixtures define them.
 - [ ] Implement unit composition and loadout preview / comparison.
