@@ -95,6 +95,83 @@ public sealed class InventoryStateTests
     }
 
     [Fact]
+    public void TryTransferTo_MovesQuantityAcrossNewSnapshots()
+    {
+        var item = new ItemDefinition("ore.iron", "Iron Ore", 2m, 1m);
+        var source = InventoryState.Empty(new InventoryCapacity(20m, 20m)).TryAdd(item, 5).State;
+        var destination = InventoryState.Empty(new InventoryCapacity(20m, 20m));
+
+        var result = source.TryTransferTo(destination, "ore.iron", 2);
+
+        Assert.True(result.Succeeded);
+        Assert.Null(result.DiagnosticCode);
+        Assert.Equal(3, Assert.Single(result.Source.Stacks).Quantity);
+        Assert.Equal(2, Assert.Single(result.Destination.Stacks).Quantity);
+        Assert.Equal(5, Assert.Single(source.Stacks).Quantity);
+        Assert.Empty(destination.Stacks);
+    }
+
+    [Fact]
+    public void TryTransferTo_RemovesSourceStackWhenEntireQuantityMoves()
+    {
+        var item = new ItemDefinition("ore.iron", "Iron Ore", 2m, 1m);
+        var source = InventoryState.Empty(new InventoryCapacity(20m, 20m)).TryAdd(item, 2).State;
+        var destination = InventoryState.Empty(new InventoryCapacity(20m, 20m));
+
+        var result = source.TryTransferTo(destination, "ore.iron", 2);
+
+        Assert.True(result.Succeeded);
+        Assert.Empty(result.Source.Stacks);
+        Assert.Equal(2, Assert.Single(result.Destination.Stacks).Quantity);
+    }
+
+    [Fact]
+    public void TryTransferTo_RejectsDestinationCapacityWithoutChangingEitherSnapshot()
+    {
+        var item = new ItemDefinition("ore.iron", "Iron Ore", 2m, 1m);
+        var source = InventoryState.Empty(new InventoryCapacity(20m, 20m)).TryAdd(item, 3).State;
+        var destination = InventoryState.Empty(new InventoryCapacity(3m, 20m));
+
+        var result = source.TryTransferTo(destination, "ore.iron", 2);
+
+        Assert.False(result.Succeeded);
+        Assert.Equal("inventory.transfer.destination.capacity.mass-exceeded", result.DiagnosticCode);
+        Assert.Same(source, result.Source);
+        Assert.Same(destination, result.Destination);
+        Assert.Equal(3, Assert.Single(source.Stacks).Quantity);
+        Assert.Empty(destination.Stacks);
+    }
+
+    [Fact]
+    public void TryTransferTo_RejectsInsufficientSourceQuantityWithoutChangingEitherSnapshot()
+    {
+        var item = new ItemDefinition("ore.iron", "Iron Ore", 2m, 1m);
+        var source = InventoryState.Empty(new InventoryCapacity(20m, 20m)).TryAdd(item, 1).State;
+        var destination = InventoryState.Empty(new InventoryCapacity(20m, 20m));
+
+        var result = source.TryTransferTo(destination, "ore.iron", 2);
+
+        Assert.False(result.Succeeded);
+        Assert.Equal("inventory.transfer.quantity.insufficient", result.DiagnosticCode);
+        Assert.Same(source, result.Source);
+        Assert.Same(destination, result.Destination);
+    }
+
+    [Fact]
+    public void TryTransferTo_RejectsSameInventory()
+    {
+        var item = new ItemDefinition("ore.iron", "Iron Ore", 2m, 1m);
+        var source = InventoryState.Empty(new InventoryCapacity(20m, 20m)).TryAdd(item).State;
+
+        var result = source.TryTransferTo(source, "ore.iron");
+
+        Assert.False(result.Succeeded);
+        Assert.Equal("inventory.transfer.same-inventory", result.DiagnosticCode);
+        Assert.Same(source, result.Source);
+        Assert.Same(source, result.Destination);
+    }
+
+    [Fact]
     public void ItemDefinition_NormalizesTagsDeterministically()
     {
         var item = new ItemDefinition("weapon.sword", "Sword", 3m, 2m,
