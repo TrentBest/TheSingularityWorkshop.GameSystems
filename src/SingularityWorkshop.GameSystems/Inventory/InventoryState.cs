@@ -40,7 +40,7 @@ public sealed record InventoryStack
 }
 
 /// <summary>
-/// Immutable inventory snapshot. A rejected add returns the original snapshot,
+/// Immutable inventory snapshot. Rejected changes return the original snapshot,
 /// so capacity failures cannot partially mutate authoritative state.
 /// </summary>
 public sealed class InventoryState
@@ -104,6 +104,54 @@ public sealed class InventoryState
 
         return InventoryAddResult.Accepted(new InventoryState(Capacity, updated));
     }
+
+    /// <summary>
+    /// Proposes moving a quantity from this inventory to another. Both returned
+    /// snapshots change together on success; on rejection both original snapshots
+    /// are returned unchanged.
+    /// </summary>
+    public InventoryTransferResult TryTransferTo(
+        InventoryState destination,
+        string itemId,
+        int quantity = 1)
+    {
+        ArgumentNullException.ThrowIfNull(destination);
+
+        if (ReferenceEquals(this, destination))
+            return InventoryTransferResult.Rejected(this, destination, "inventory.transfer.same-inventory");
+
+        if (string.IsNullOrWhiteSpace(itemId))
+            return InventoryTransferResult.Rejected(this, destination, "inventory.item-id.invalid");
+
+        if (quantity <= 0)
+            return InventoryTransferResult.Rejected(this, destination, "inventory.quantity.invalid");
+
+        var normalizedItemId = itemId.Trim();
+        var sourceStack = _stacks.FirstOrDefault(stack => stack.Item.Id == normalizedItemId);
+        if (sourceStack is null || sourceStack.Quantity < quantity)
+            return InventoryTransferResult.Rejected(this, destination, "inventory.transfer.quantity.insufficient");
+
+        var sourceStacks = _stacks.ToList();
+        var sourceIndex = sourceStacks.IndexOf(sourceStack);
+        if (sourceStack.Quantity == quantity)
+            sourceStacks.RemoveAt(sourceIndex);
+        else
+            sourceStacks[sourceIndex] = new InventoryStack(sourceStack.Item, sourceStack.Quantity - quantity);
+
+        var destinationAdd = destination.TryAdd(sourceStack.Item, quantity);
+        if (!destinationAdd.Succeeded)
+        {
+            var destinationDiagnostic = destinationAdd.DiagnosticCode ?? "unknown";
+            return InventoryTransferResult.Rejected(
+                this,
+                destination,
+                $"inventory.transfer.destination.{destinationDiagnostic["inventory.".Length..]}");
+        }
+
+        return InventoryTransferResult.Accepted(
+            new InventoryState(Capacity, sourceStacks),
+            destinationAdd.State);
+    }
 }
 
 /// <summary>Structured outcome for an inventory add proposal.</summary>
@@ -125,4 +173,36 @@ public sealed record InventoryAddResult
 
     internal static InventoryAddResult Rejected(InventoryState unchangedState, string diagnosticCode) =>
         new(false, unchangedState, diagnosticCode);
+}
+
+/// <summary>Atomic outcome for a transfer between two inventory snapshots.</summary>
+public sealed record InventoryTransferResult
+{
+    private InventoryTransferResult(
+        bool succeeded,
+        InventoryState source,
+        InventoryState destination,
+        string? diagnosticCode)
+    {
+        Succeeded = succeeded;
+        Source = source;
+        Destination = destination;
+        DiagnosticCode = diagnosticCode;
+    }
+
+    public bool Succeeded { get; }
+    public InventoryState Source { get; }
+    public InventoryState Destination { get; }
+    public string? DiagnosticCode { get; }
+
+    internal static InventoryTransferResult Accepted(
+        InventoryState source,
+        InventoryState destination) =>
+        new(true, source, destination, null);
+
+    internal static InventoryTransferResult Rejected(
+        InventoryState unchangedSource,
+        InventoryState unchangedDestination,
+        string diagnosticCode) =>
+        new(false, unchangedSource, unchangedDestination, diagnosticCode);
 }
