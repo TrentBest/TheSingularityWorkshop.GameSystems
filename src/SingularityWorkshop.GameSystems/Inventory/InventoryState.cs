@@ -79,6 +79,9 @@ public sealed class InventoryState
         if (existing is not null && !existing.Item.HasSameDefinition(item))
             return InventoryAddResult.Rejected(this, "inventory.item-definition.conflict");
 
+        if (existing is not null && existing.Quantity > int.MaxValue - quantity)
+            return InventoryAddResult.Rejected(this, "inventory.quantity.overflow");
+
         var addedMass = item.UnitMass * quantity;
         var addedVolume = item.UnitVolume * quantity;
 
@@ -96,7 +99,7 @@ public sealed class InventoryState
         else
         {
             var index = updated.IndexOf(existing);
-            updated[index] = new InventoryStack(item, checked(existing.Quantity + quantity));
+            updated[index] = new InventoryStack(item, existing.Quantity + quantity);
         }
 
         return InventoryAddResult.Accepted(new InventoryState(Capacity, updated));
