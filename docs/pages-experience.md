@@ -25,38 +25,38 @@ The domain boundary and proposed future Experience handshake are recorded in [St
 The initial site is a single-screen, responsive cockpit with three client-side views:
 
 1. **Field Station** — purpose, boundaries, and current implementation focus.
-2. **Recipe Bench** — Inventory and Equipment foundations, capabilities, source, and contract links.
-3. **Evidence Console** — latest Pages publication provenance plus known successful CI evidence and explicit roadmap gaps.
+2. **Recipe Bench** — Inventory quantities, individual item identity, definition-level and identity-aware Equipment assignments, capabilities, source, and contract links.
+3. **Evidence Console** — last approved Pages publication provenance, current CI/artifact-validation evidence, and explicit roadmap gaps.
 
 Avoid a README-style scrolling page. Keep navigation in-place, preserve readable layout on narrow screens, and make reduced-motion preferences effective. All claims must be backed by repository source, tests, documentation, or a linked workflow run.
 
 ## CiAi publication contract
 
-The workflow is materialized from the CiAi Pages plan/generator contract:
+The workflow is a build-and-artifact adapter for the CiAi Pages publication contract:
 
 - `CiPagesPublicationPlanDraft`: repository `TrentBest/TheSingularityWorkshop.GameSystems`, source path `site`, source branch `development`, artifact `gamesystems-pages`.
 - The declared build command runs the .NET 10 test project and writes `site/evidence.json` with the exact repository, ref, commit SHA, run ID, and workflow URL.
-- The generated workflow validates `site/index.html`, uploads that exact directory as one Pages artifact, and deploys only after the build job succeeds.
+- The workflow validates `site/index.html` and uploads that exact directory as one Pages artifact for a later, explicitly approved publication step.
 - All external Actions are pinned to full commit SHAs.
-- Deployments are serialized with `cancel-in-progress: false`.
-- Pushes to `development` publish automatically. The generated workflow retains CiAi's manual-dispatch guard, but GitHub only exposes `workflow_dispatch` when the workflow file is present on the default branch. This repository keeps the Pages workflow on `development` rather than modifying immutable `master`, so manual dispatch is not currently promised. Pull requests run the existing test workflow but do not publish.
+- Artifact validation is serialized with `cancel-in-progress: false`.
+- Pushes to `development` build and upload an artifact only; they do not publish. This workflow has no Pages deployment job or Pages write permission. A later CiAi/human-approved publication step must consume the exact validated artifact. The workflow remains on `development`; `master` is not modified to expose manual dispatch.
 - `master` remains release-aligned and is not used as the Pages source.
 
 The source contract is implemented in CiAi's `CiPagesPublicationPlan` and `CiPagesWorkflowGenerator`, with contract tests covering deterministic plans, action pinning, least-privilege permissions, artifact identity, and manual source-branch enforcement. The workflow in this repository follows that generated contract.
 
 ## Important boundary and current limitation
 
-CiAi's Pages plan and generator produce deterministic, inspectable workflow text. They do not themselves install workflows, invoke GitHub, or prove that a deployment succeeded. GitHub Actions is the host adapter that uploads and deploys the validated artifact. The deployed page exposes the exact publishing run and commit; this is deployment provenance, not a replacement for CiAi's wider exact-attempt evidence and last-known-good publication roadmap.
+CiAi's Pages plan and generator produce deterministic, inspectable workflow text. They do not themselves install workflows or prove that a deployment succeeded. This GitHub Actions workflow validates and packages the exact site revision but deliberately does not publish it. Publication remains a separate authority boundary: CiAi and an explicit human approval must authorize deployment of the verified artifact. The deployed page exposes the exact publishing run and commit; this is deployment provenance, not a replacement for CiAi's wider exact-attempt evidence and last-known-good publication roadmap.
 
 GitHub Pages must have its build source set to **GitHub Actions**. If the first deployment is rejected because Pages is configured for branch publishing, change that setting in the repository's **Settings → Pages → Build and deployment → Source**. The workflow cannot change repository Pages settings.
 
 ## Acceptance checks
 
 - [ ] Public Pages URL serves the Field Station.
-- [ ] A push to `development` runs the test gate before publishing.
+- [ ] A push to `development` runs the test gate and creates an exact-SHA site artifact without publishing.
 - [ ] Published evidence identifies the exact source SHA and workflow run.
 - [ ] A failed test/build does not deploy.
-- [ ] If manual dispatch is later enabled through an approved default-branch promotion, dispatch from a non-`development` ref fails closed.
-- [ ] Pull requests never publish.
+- [ ] A separate CiAi/human-approved publication step deploys only the exact validated artifact.
+- [ ] Pushes and pull requests never publish autonomously.
 - [ ] No merge, release, package publish, or branch deletion is performed by this deployment.
 - [ ] Recipe status and links agree with the code, tests, and roadmap.
