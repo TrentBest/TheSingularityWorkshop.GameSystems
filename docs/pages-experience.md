@@ -16,6 +16,10 @@ GameSystems follows those boundaries:
 
 This is a repository-specific part of the wider Workshop story, not a disconnected product site. StoryBuilder's desktop-first authoring experience remains a separate concern.
 
+The shared visitor map and coordination protocol are owned by [StoryBuilder issue #21](https://github.com/TrentBest/StoryBuilder/issues/21) and its [Ecosystem Narrative Charter](https://github.com/TrentBest/StoryBuilder/blob/development/docs/ECOSYSTEM_NARRATIVE_CHARTER.md). GameSystems contributes the **Mechanics Foundry / Field Station** destination: reusable deterministic mechanics, inspectable recipe contracts, and evidence for Experience-owned adoption. The Field Station links back to the StoryBuilder Archive for shared orientation; this is navigation, not a direct dependency or runtime integration.
+
+The domain boundary and proposed future Experience handshake are recorded in [StoryBuilder coordination — GameSystems Field Station](storybuilder-coordination.md).
+
 ## First publication scope
 
 The initial site is a single-screen, responsive cockpit with three client-side views:
