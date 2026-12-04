@@ -61,8 +61,8 @@ The StoryBuilder Archive is the shared narrative orientation and continuity dest
 - [GameSystems roadmap](roadmap.md)
 - [Inventory foundation](inventory-foundation.md)
 - [Equipment foundation](equipment-foundation.md)
-- [GameSystems CI run #48 — 42/42 tests passed](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47263924094)
-- [GameSystems Pages artifact validation run #33 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47263924166)
+- [GameSystems CI run #52 — 42/42 tests passed](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47268830259)
+- [GameSystems Pages artifact validation run #37 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47268830385)
 - [Current GameSystems CI workflow](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/workflows/ci.yml)
 - [Pages artifact validation workflow](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/workflows/pages.yml)
 
