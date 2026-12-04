@@ -55,8 +55,9 @@ GitHub Pages must have its build source set to **GitHub Actions**. If the first 
 - [ ] Public Pages URL serves the Field Station.
 - [ ] A push to `development` runs the test gate and creates an exact-SHA site artifact without publishing.
 - [ ] Published evidence identifies the exact source SHA and workflow run.
-- [x] Latest verified local loadout implementation: [CI run #44 — 42 tests passed](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47247325072).
-- [x] Latest completed site artifact validation: [run #29](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47247325164).
+- [x] Current development revision `131db42079943d23e66b0e4174358e73b8e3b334`: [CI run #48 — 42/42 tests passed](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47263924094).
+- [x] Exact site artifact validation: [run #33 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47263924166); artifact `gamesystems-pages`, SHA-256 `646f173c82591ae8ff9413094531cfaba2ce30f6787265d62709fb2b48469303`.
+- [x] Playfield experiment now exposes direct links to the loadout implementation, its seven focused contract tests, both exact workflow runs, and StoryBuilder's shared visitor-passage coordination issue.
 - [ ] A failed test/build does not deploy.
 - [ ] A separate CiAi/human-approved publication step deploys only the exact validated artifact.
 - [ ] Replace the legacy run #13 deployment only through the approved publication path; do not deploy on push.
