@@ -22,13 +22,14 @@ The domain boundary and proposed future Experience handshake are recorded in [St
 
 ## First publication scope
 
-The initial site is a single-screen, responsive cockpit with three client-side views:
+The current site is a single-screen, responsive threshold into the Playfield rather than a set of menu-driven pages:
 
-1. **Field Station** — purpose, boundaries, and the current identity-aware loadout milestone.
-2. **Recipe Bench** — Inventory quantities and instances, definition-level and identity-aware Equipment assignments, atomic equip/unequip proposals, source, and contract links.
-3. **Evidence Console** — last recorded Pages deployment provenance, current CI/artifact-validation evidence, and explicit roadmap gaps.
+- **Arrival threshold:** an atmospheric hillside and original green portal; visitors explicitly choose when to enter. No automatic start, forced camera movement, or required audio.
+- **Playfield:** an original spatial illustration that introduces reusable mechanics as discoverable world contracts. It is presentation, not a claim of a full 3D Renderer build or a runnable game.
+- **Loadout experiment:** a deliberately labelled teaching model for accepted and rejected identity-aware equip proposals. It does not execute the C# runtime or mutate authoritative state.
+- **Proof ledger:** direct links to the exact LoadoutState implementation, its focused tests, the CI run, artifact validation, and StoryBuilder's shared visitor-passage coordination issue.
 
-Avoid a README-style scrolling page. Keep navigation in-place, preserve readable layout on narrow screens, and make reduced-motion preferences effective. All claims must be backed by repository source, tests, documentation, or a linked workflow run.
+Keep the experience responsive, keyboard-operable, and compatible with reduced-motion preferences. All implementation claims must be backed by repository source, tests, documentation, or a linked workflow run.
 
 ## CiAi publication contract
 
