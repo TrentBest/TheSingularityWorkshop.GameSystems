@@ -29,7 +29,7 @@ main{min-height:0;position:relative}.view{height:100%;display:none;grid-template
 .evidence-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0}.evidence-card{display:flex;flex-direction:column;gap:10px}.evidence-card .value{font-size:clamp(22px,3vw,36px);letter-spacing:-.04em}.pass{color:var(--green)}.planned{color:var(--gold)}.evidence-card p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}.evidence-card a{margin-top:auto}.provenance{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;color:#c6d6e8;overflow-wrap:anywhere}
 footer{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:10px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#71869f}
 footer a{color:var(--cyan);text-decoration:none}footer a:hover{color:#fff}
-@media(max-width:760px){.shell{padding:10px;gap:9px}header{align-items:flex-start;flex-direction:column;padding-bottom:9px}.header-right{width:100%;justify-content:space-between}.status{font-size:9px}nav button{padding:8px 9px;font-size:9px}.hero{display:block}.hero h2{font-size:clamp(25px,8vw,42px)}.hero p{font-size:11px}.grid{grid-template-columns:1fr;grid-template-rows:1fr auto}.grid>.panel:last-child{display:none}.cards{grid-template-columns:1fr 1fr}.recipe{padding:11px}.recipe h3{font-size:14px}.recipe p,.recipe ul{font-size:10px}.evidence-grid{grid-template-columns:1fr 1fr}.evidence-card{padding:12px}.evidence-card p{font-size:10px}footer{font-size:8px}}
+@media(max-width:760px){footer{flex-wrap:wrap;justify-content:flex-start}.shell{padding:10px;gap:9px}header{align-items:flex-start;flex-direction:column;padding-bottom:9px}.header-right{width:100%;justify-content:space-between}.status{font-size:9px}nav button{padding:8px 9px;font-size:9px}.hero{display:block}.hero h2{font-size:clamp(25px,8vw,42px)}.hero p{font-size:11px}.grid{grid-template-columns:1fr;grid-template-rows:1fr auto}.grid>.panel:last-child{display:none}.cards{grid-template-columns:1fr 1fr}.recipe{padding:11px}.recipe h3{font-size:14px}.recipe p,.recipe ul{font-size:10px}.evidence-grid{grid-template-columns:1fr 1fr}.evidence-card{padding:12px}.evidence-card p{font-size:10px}footer{font-size:8px}}
 @media(max-width:440px){.cards{grid-template-columns:1fr 1fr;gap:7px}.recipe{gap:7px;padding:9px}.recipe ul{display:none}.tag{font-size:8px}.evidence-grid{gap:7px}.metric{padding:8px}.metric span{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
@@ -83,7 +83,7 @@ footer a{color:var(--cyan);text-decoration:none}footer a:hover{color:#fff}
  </div>
 </section>
 </main>
-<footer><span>GameSystems / mechanics library</span><span><a href="https://trentbest.github.io/StoryBuilder/">StoryBuilder Archive ↗</a> · <a href="https://github.com/TrentBest/StoryBuilder/issues/21">Workshop map / #21</a> · Source: development · Authority: Experience-owned</span></footer>
+<footer><span>GameSystems / mechanics library</span><span><a href="https://trentbest.github.io/StoryBuilder/">StoryBuilder Archive ↗</a> · <a href="https://github.com/TrentBest/StoryBuilder/issues/21">Workshop map / #21</a> · Development source</span></footer>
 </div>
 <script>
 const buttons=[...document.querySelectorAll('nav button[data-view]')];
