@@ -104,7 +104,7 @@ public sealed class LoadoutStateTests
         var item = new ItemInstance("sword-001", SwordDefinition());
         var equipment = EmptyEquipment().TryEquipInstance("hand.main", item).State;
         var ore = new ItemDefinition("ore.iron", "Iron Ore", 2m, 1m);
-        var inventory = InventoryState.Empty(new InventoryCapacity(5m, 10m))
+        var inventory = InventoryState.Empty(new InventoryCapacity(4m, 10m))
             .TryAdd(ore).State;
         var loadout = LoadoutState.Create(inventory, equipment);
 
