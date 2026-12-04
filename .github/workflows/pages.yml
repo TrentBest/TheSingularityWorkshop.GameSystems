@@ -23,7 +23,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up .NET 10
-        uses: actions/setup-dotnet@d4c94342e560b3496a5c36e0e0b3b8d6f9c3f7a1 # v4
+        uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
           dotnet-version: 10.0.x
       - name: Test and stamp exact artifact provenance
