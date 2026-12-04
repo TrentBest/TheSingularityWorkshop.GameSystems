@@ -48,11 +48,7 @@ This is a design boundary, not an implemented integration. No direct GameSystems
 
 ## Field Station narrative and navigation
 
-The Field Station's three in-place views have distinct jobs:
-
-- **Station:** identify the mechanics foundry, its ownership boundary, and the current identity-aware equipment milestone.
-- **Recipes:** expose Inventory quantities and instances, definition-level and identity-aware Equipment assignments, atomic local loadout transitions, and the remaining Experience-owned policy gaps.
-- **Evidence:** link exact CI and artifact-validation runs, distinguish artifact validation from publication provenance, and never imply that a build automatically authorizes deployment.
+The Playfield Gate is a consent-led arrival threshold followed by an original spatial teaching scene. Its loadout experiment is explicitly illustrative, while its proof ledger links the real LoadoutState implementation, focused tests, exact CI and artifact-validation runs, and this shared coordination issue. It does not present a browser interaction as execution of the C# runtime.
 
 The StoryBuilder Archive is the shared narrative orientation and continuity destination. The Field Station links to it as a neighboring Workshop institution and to StoryBuilder issue #21 as the coordination record. The canonical visitor map remains StoryBuilder-owned; GameSystems contributes its owner-validated destination description rather than maintaining a competing ecosystem map.
 
@@ -65,8 +61,8 @@ The StoryBuilder Archive is the shared narrative orientation and continuity dest
 - [GameSystems roadmap](roadmap.md)
 - [Inventory foundation](inventory-foundation.md)
 - [Equipment foundation](equipment-foundation.md)
-- [GameSystems CI run #44 — 42 tests passed](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47247325072)
-- [GameSystems Pages artifact validation run #29 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47247325164)
+- [GameSystems CI run #48 — 42/42 tests passed](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47263924094)
+- [GameSystems Pages artifact validation run #33 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47263924166)
 - [Current GameSystems CI workflow](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/workflows/ci.yml)
 - [Pages artifact validation workflow](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/workflows/pages.yml)
 
