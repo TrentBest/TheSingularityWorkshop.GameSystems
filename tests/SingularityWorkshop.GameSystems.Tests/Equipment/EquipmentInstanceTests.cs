@@ -51,9 +51,10 @@ public sealed class EquipmentInstanceTests
     {
         var state = EquipmentState.Empty([MainHand(), OffHand()]);
         var item = new ItemInstance("sword-001", SwordDefinition());
+        var sameIdentity = new ItemInstance("sword-001", SwordDefinition());
         var equipped = state.TryEquipInstance("hand.main", item).State;
 
-        var result = equipped.TryEquipInstance("hand.off", item);
+        var result = equipped.TryEquipInstance("hand.off", sameIdentity);
 
         Assert.False(result.Succeeded);
         Assert.Equal("equipment.item-instance.already-equipped", result.DiagnosticCode);
