@@ -40,23 +40,32 @@ public sealed record InventoryStack
 }
 
 /// <summary>
-/// Immutable inventory snapshot. Rejected changes return the original snapshot,
-/// so capacity failures cannot partially mutate authoritative state.
+/// Immutable inventory snapshot. Fungible definition quantities and individually
+/// identified instances share the same capacity budget but remain distinct collections.
+/// Rejected changes return the original snapshot.
 /// </summary>
 public sealed class InventoryState
 {
     private readonly ReadOnlyCollection<InventoryStack> _stacks;
+    private readonly ReadOnlyCollection<ItemInstance> _instances;
 
-    private InventoryState(InventoryCapacity capacity, IEnumerable<InventoryStack> stacks)
+    private InventoryState(
+        InventoryCapacity capacity,
+        IEnumerable<InventoryStack> stacks,
+        IEnumerable<ItemInstance> instances)
     {
         Capacity = capacity;
         _stacks = Array.AsReadOnly(stacks.ToArray());
-        CurrentMass = _stacks.Sum(stack => stack.TotalMass);
-        CurrentVolume = _stacks.Sum(stack => stack.TotalVolume);
+        _instances = Array.AsReadOnly(instances.ToArray());
+        CurrentMass = _stacks.Sum(stack => stack.TotalMass)
+            + _instances.Sum(instance => instance.Definition.UnitMass);
+        CurrentVolume = _stacks.Sum(stack => stack.TotalVolume)
+            + _instances.Sum(instance => instance.Definition.UnitVolume);
     }
 
     public InventoryCapacity Capacity { get; }
     public IReadOnlyList<InventoryStack> Stacks => _stacks;
+    public IReadOnlyList<ItemInstance> Instances => _instances;
     public decimal CurrentMass { get; }
     public decimal CurrentVolume { get; }
     public decimal RemainingMass => Capacity.MaximumMass - CurrentMass;
@@ -65,7 +74,7 @@ public sealed class InventoryState
     public static InventoryState Empty(InventoryCapacity capacity)
     {
         ArgumentNullException.ThrowIfNull(capacity);
-        return new InventoryState(capacity, []);
+        return new InventoryState(capacity, [], []);
     }
 
     public InventoryAddResult TryAdd(ItemDefinition item, int quantity = 1)
@@ -102,7 +111,54 @@ public sealed class InventoryState
             updated[index] = new InventoryStack(item, existing.Quantity + quantity);
         }
 
-        return InventoryAddResult.Accepted(new InventoryState(Capacity, updated));
+        return InventoryAddResult.Accepted(new InventoryState(Capacity, updated, _instances));
+    }
+
+    /// <summary>
+    /// Adds one individually identified item. Instance IDs must be unique within
+    /// this inventory snapshot; mass and volume count against the same capacity as stacks.
+    /// </summary>
+    public InventoryAddResult TryAddInstance(ItemInstance item)
+    {
+        ArgumentNullException.ThrowIfNull(item);
+
+        if (_instances.Any(existing =>
+                string.Equals(existing.Id, item.Id, StringComparison.Ordinal)))
+        {
+            return InventoryAddResult.Rejected(this, "inventory.item-instance.duplicate");
+        }
+
+        if (CurrentMass + item.Definition.UnitMass > Capacity.MaximumMass)
+            return InventoryAddResult.Rejected(this, "inventory.capacity.mass-exceeded");
+
+        if (CurrentVolume + item.Definition.UnitVolume > Capacity.MaximumVolume)
+            return InventoryAddResult.Rejected(this, "inventory.capacity.volume-exceeded");
+
+        return InventoryAddResult.Accepted(new InventoryState(
+            Capacity,
+            _stacks,
+            _instances.Append(item)));
+    }
+
+    /// <summary>Removes one identified item from this inventory snapshot.</summary>
+    public InventoryRemoveInstanceResult TryRemoveInstance(string instanceId)
+    {
+        if (string.IsNullOrWhiteSpace(instanceId))
+            return InventoryRemoveInstanceResult.Rejected(this, "inventory.item-instance-id.invalid");
+
+        var normalizedId = instanceId.Trim();
+        var instance = _instances.FirstOrDefault(candidate =>
+            string.Equals(candidate.Id, normalizedId, StringComparison.Ordinal));
+
+        if (instance is null)
+            return InventoryRemoveInstanceResult.Rejected(this, "inventory.item-instance.not-found");
+
+        return InventoryRemoveInstanceResult.Accepted(
+            new InventoryState(
+                Capacity,
+                _stacks,
+                _instances.Where(candidate => !string.Equals(candidate.Id, normalizedId, StringComparison.Ordinal))),
+            instance);
     }
 
     /// <summary>
@@ -149,8 +205,52 @@ public sealed class InventoryState
         }
 
         return InventoryTransferResult.Accepted(
-            new InventoryState(Capacity, sourceStacks),
+            new InventoryState(Capacity, sourceStacks, _instances),
             destinationAdd.State);
+    }
+
+    /// <summary>
+    /// Proposes moving one identified item to another inventory. The exact same
+    /// instance is removed from the source and added to the destination atomically.
+    /// </summary>
+    public InventoryTransferResult TryTransferInstanceTo(
+        InventoryState destination,
+        string instanceId)
+    {
+        ArgumentNullException.ThrowIfNull(destination);
+
+        if (ReferenceEquals(this, destination))
+            return InventoryTransferResult.Rejected(this, destination, "inventory.transfer.same-inventory");
+
+        if (string.IsNullOrWhiteSpace(instanceId))
+            return InventoryTransferResult.Rejected(this, destination, "inventory.item-instance-id.invalid");
+
+        var normalizedId = instanceId.Trim();
+        var sourceInstance = _instances.FirstOrDefault(candidate =>
+            string.Equals(candidate.Id, normalizedId, StringComparison.Ordinal));
+
+        if (sourceInstance is null)
+            return InventoryTransferResult.Rejected(this, destination, "inventory.transfer.item-instance.not-found");
+
+        var destinationAdd = destination.TryAddInstance(sourceInstance);
+        if (!destinationAdd.Succeeded)
+        {
+            var diagnostic = destinationAdd.DiagnosticCode switch
+            {
+                "inventory.item-instance.duplicate" => "inventory.transfer.destination.item-instance.duplicate",
+                "inventory.capacity.mass-exceeded" => "inventory.transfer.destination.capacity.mass-exceeded",
+                "inventory.capacity.volume-exceeded" => "inventory.transfer.destination.capacity.volume-exceeded",
+                _ => "inventory.transfer.destination.rejected"
+            };
+
+            return InventoryTransferResult.Rejected(this, destination, diagnostic);
+        }
+
+        var sourceRemove = TryRemoveInstance(normalizedId);
+        if (!sourceRemove.Succeeded)
+            return InventoryTransferResult.Rejected(this, destination, "inventory.transfer.source.item-instance.not-found");
+
+        return InventoryTransferResult.Accepted(sourceRemove.State, destinationAdd.State);
     }
 }
 
@@ -173,6 +273,33 @@ public sealed record InventoryAddResult
 
     internal static InventoryAddResult Rejected(InventoryState unchangedState, string diagnosticCode) =>
         new(false, unchangedState, diagnosticCode);
+}
+
+/// <summary>Structured outcome for removing one identified inventory item.</summary>
+public sealed record InventoryRemoveInstanceResult
+{
+    private InventoryRemoveInstanceResult(
+        bool succeeded,
+        InventoryState state,
+        ItemInstance? instance,
+        string? diagnosticCode)
+    {
+        Succeeded = succeeded;
+        State = state;
+        Instance = instance;
+        DiagnosticCode = diagnosticCode;
+    }
+
+    public bool Succeeded { get; }
+    public InventoryState State { get; }
+    public ItemInstance? Instance { get; }
+    public string? DiagnosticCode { get; }
+
+    internal static InventoryRemoveInstanceResult Accepted(InventoryState state, ItemInstance instance) =>
+        new(true, state, instance, null);
+
+    internal static InventoryRemoveInstanceResult Rejected(InventoryState unchangedState, string diagnosticCode) =>
+        new(false, unchangedState, null, diagnosticCode);
 }
 
 /// <summary>Atomic outcome for a transfer between two inventory snapshots.</summary>
