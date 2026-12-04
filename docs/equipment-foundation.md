@@ -1,23 +1,33 @@
 # Equipment foundation
 
-**Status:** definition-level and identity-aware attachment assignments implemented
+**Status:** definition-level and identity-aware assignments plus atomic loadout transitions implemented
 
 Equipment is modeled separately from item definitions and inventory custody. A slot definition names an attachment point and declares the semantic item tags it accepts. An equipment snapshot records either a definition-level assignment (useful for fungible/catalogue previews) or an identity-aware assignment to one particular `ItemInstance`.
 
-## Current contract
+## Equipment contract
 
 - Slot identifiers and names are required and normalized by trimming whitespace.
 - Each slot must declare at least one accepted tag; accepted tags are trimmed, de-duplicated, and ordinally sorted.
 - A slot accepts an item when at least one accepted tag is shared by the item's definition.
 - Slot identifiers must be unique within an equipment state.
 - An occupied slot cannot be silently replaced. The caller must explicitly unequip before equipping another item.
-- Definition-level assignments retain the existing `ItemDefinition` API.
+- Definition-level assignments retain the `ItemDefinition` API.
 - Identity-aware assignments retain an `ItemInstance` reference and its stable instance ID.
 - One instance ID cannot be assigned to more than one equipment slot in the same snapshot.
 - Definition-level and identity-aware assignments share slot-occupancy rules; neither can overwrite the other.
 - Equipping and unequipping produce new immutable snapshots.
 - Rejected changes return the exact original snapshot with a stable diagnostic code.
-- Equipment state does not own inventory custody, persistent-world ownership, durability, functional modifiers, or visual styling.
+
+## Atomic inventory/equipment loadout
+
+`LoadoutState` composes one `InventoryState` and one `EquipmentState`:
+
+- Creation rejects an instance ID present in both inventory and equipment.
+- `TryEquipFromInventory` removes an identified instance from inventory and assigns that exact instance to a compatible equipment slot.
+- `TryUnequipToInventory` removes an identity-aware equipment assignment and returns the same instance to inventory.
+- Capacity, slot, and compatibility checks are part of the proposal. If any step fails, the original combined loadout is returned unchanged.
+- Definition-only assignments are not treated as physical inventory items and cannot be returned to inventory through the instance-aware path.
+- The Experience adopts the returned combined snapshot; GameSystems does not mutate the live session.
 
 ## Stable diagnostics
 
@@ -29,9 +39,11 @@ Equipment is modeled separately from item definitions and inventory custody. A s
 | `equipment.slot.empty` | The target slot has no assignment to remove. |
 | `equipment.item.incompatible` | The item definition has none of the tags accepted by the slot. |
 | `equipment.item-instance.already-equipped` | The same individual item instance is already assigned to another slot. |
+| `loadout.inventory.item-instance.not-found` | The requested item instance is not in inventory. |
+| `loadout.equipment.item-instance.not-found` | The requested slot has no identity-aware item assignment. |
+| `loadout.inventory.capacity.mass-exceeded` | Returning the item would exceed inventory mass capacity. |
+| `loadout.inventory.capacity.volume-exceeded` | Returning the item would exceed inventory volume capacity. |
 
 ## Deliberate limits
 
-This first slice uses tag intersection as the only compatibility rule. It does not yet infer handedness, body size, training, ammunition relationships, or unit-specific restrictions. An identity-aware assignment proves only that a particular instance ID is not double-equipped in one equipment snapshot. It does not prove that the Experience owns or possesses that instance.
-
-The consuming Experience must validate inventory custody and decide whether to adopt the resulting equipment snapshot. Persistent-world ownership, finite issuance, transfer history, and anti-duplication policy require a separate authoritative host contract. Do not infer those rules from the presence of an `ItemInstance`.
+This first slice uses tag intersection as the only compatibility rule. It does not yet infer handedness, body size, training, ammunition relationships, or unit-specific restrictions. Local inventory custody does not establish persistent-world ownership, finite issuance, provenance lineage, or anti-duplication across servers. Those require an authoritative Experience/host contract. Do not infer them from the presence of an `ItemInstance` or a `LoadoutState`.
