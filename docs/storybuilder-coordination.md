@@ -24,12 +24,13 @@ A navigation link between repositories is discoverability, not a package depende
 
 ## Current domain facts
 
-The current implementation establishes two foundations:
+The current implementation establishes two foundations and the first identity-aware extension:
 
 - **Inventory:** item definitions, immutable inventory snapshots, mass/volume capacity accounting, and atomic paired-snapshot quantity transfers. Rejected transfers preserve both original snapshots.
-- **Equipment:** immutable equipment snapshots, declared attachment slots, tag-intersection compatibility, and explicit equip/unequip outcomes. Rejected changes preserve the original snapshot.
+- **Item identity:** `ItemInstance` assigns a stable ID to one individual item, distinct from its shared `ItemDefinition`. It intentionally carries no owner, durability, transfer history, or persistence semantics.
+- **Equipment:** immutable equipment snapshots, declared attachment slots, tag-intersection compatibility, definition-level assignments, and identity-aware instance assignments. One instance ID cannot occupy multiple slots in the same equipment snapshot; rejected changes preserve the original snapshot.
 
-The current model does not yet represent individual item instances, durability, unit composition, Warlords-specific handedness/size/training/ammunition constraints, derived-stat provenance, or a StoryBuilder adapter. These remain roadmap work and must not be presented as implemented.
+The current model does not yet provide instance-aware inventory custody, atomic inventory/equipment loadout transactions, durability, unit composition, Warlords-specific handedness/size/training/ammunition constraints, derived-stat provenance, or a StoryBuilder adapter. The Experiences repository's GalacticWar candidate design motivates unique item identity and provenance lineage but explicitly leaves ownership and transfer rules unresolved. These gaps remain roadmap work and must not be presented as implemented.
 
 ## Future Experience handshake
 
@@ -48,9 +49,9 @@ This is a design boundary, not an implemented integration. No direct GameSystems
 
 The Field Station's three in-place views have distinct jobs:
 
-- **Station:** identify the mechanics foundry, its ownership boundary, and the current Warlords proving ground.
-- **Recipes:** expose the current Inventory and Equipment foundations and mark Item Instances and Unit Composition honestly as unfinished.
-- **Evidence:** link the exact CI and Pages runs and distinguish implementation verification from publication provenance.
+- **Station:** identify the mechanics foundry, its ownership boundary, and the current identity-aware equipment milestone.
+- **Recipes:** expose Inventory quantities, the individual item identity primitive, definition-level and identity-aware Equipment assignments, and the remaining custody/loadout gaps.
+- **Evidence:** link exact CI and artifact-validation runs, distinguish artifact validation from publication provenance, and never imply that a build automatically authorizes deployment.
 
 The StoryBuilder Archive is the shared narrative orientation and continuity destination. The Field Station links to it as a neighboring Workshop institution and to StoryBuilder issue #21 as the coordination record. The canonical visitor map remains StoryBuilder-owned; GameSystems contributes its owner-validated destination description rather than maintaining a competing ecosystem map.
 
@@ -63,7 +64,8 @@ The StoryBuilder Archive is the shared narrative orientation and continuity dest
 - [GameSystems roadmap](roadmap.md)
 - [Inventory foundation](inventory-foundation.md)
 - [Equipment foundation](equipment-foundation.md)
-- [GameSystems CI run #17](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47070455927)
-- [GameSystems Pages deployment run #2](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47070455917)
+- [GameSystems CI run #28 — 26 tests passed](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47244987394)
+- [Current GameSystems CI workflow](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/workflows/ci.yml)
+- [Pages artifact validation workflow](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/workflows/pages.yml)
 
-The Pages deployment proves the static Field Station artifact was published from its identified source revision. It does not prove a StoryBuilder integration or any unimplemented GameSystems roadmap item.
+The last confirmed successful Pages deployment is still run #2, from its own identified source revision. The current Pages workflow has been changed to validate and upload an exact site artifact only; it has no deployment job or Pages write permission. A separate CiAi/human-approved publication step is required. A pending run from the former push-to-deploy workflow predates this safeguard and has not yet reached a terminal state. No StoryBuilder integration or unimplemented GameSystems roadmap item is implied by these build artifacts.
