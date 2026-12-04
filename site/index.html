@@ -2,100 +2,95 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d17">
-<meta name="description" content="The Singularity Workshop GameSystems Field Station — reusable, deterministic game-mechanics recipes with inspectable contracts and CI evidence.">
-<title>GameSystems // Field Station</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07120d">
+<meta name="description" content="The Playfield Gate — enter an original world that reveals how reusable game mechanics are composed, validated, and adopted.">
+<title>GameSystems // The Playfield Gate</title>
 <style>
-:root{color-scheme:dark;--bg:#080d17;--panel:#101a2a;--panel2:#142238;--line:#273b55;--muted:#8ea4bd;--text:#e8f1fb;--cyan:#6ce5e8;--gold:#f4c66a;--green:#7de0ae;--red:#ff8c8c;--glow:0 0 34px #6ce5e81c;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 70% 10%,#19334a 0,transparent 42%),radial-gradient(ellipse at 0 100%,#13253c 0,transparent 46%),var(--bg);color:var(--text)}
-body{min-height:100svh}.shell{height:100svh;max-width:1600px;margin:auto;padding:clamp(12px,2vw,28px);display:grid;grid-template-rows:auto 1fr auto;gap:clamp(10px,1.6vh,18px)}
-header{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding:0 2px 14px}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}.sigil{width:42px;height:42px;border:1px solid var(--cyan);border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-size:22px;box-shadow:var(--glow)}
-.kicker{font-size:10px;letter-spacing:.22em;color:var(--cyan);text-transform:uppercase}.brand h1{font-size:clamp(14px,1.5vw,19px);letter-spacing:.11em;margin:3px 0 0;font-weight:650}
-.header-right{display:flex;align-items:center;gap:12px}.status{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
-nav{display:flex;gap:6px;padding:4px;background:#0b1422;border:1px solid var(--line);border-radius:12px}
-nav button,.action{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 13px;border-radius:8px;font:inherit;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-nav button[aria-selected=true]{background:#1a3045;border-color:#31516a;color:var(--text);box-shadow:var(--glow)}
-main{min-height:0;position:relative}.view{height:100%;display:none;grid-template-rows:auto 1fr;gap:clamp(12px,2vh,22px);animation:appear .35s ease both}.view.active{display:grid}
-@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.hero{display:flex;align-items:end;justify-content:space-between;gap:18px}.hero h2{font-size:clamp(25px,4vw,54px);line-height:.98;letter-spacing:-.045em;margin:8px 0 0;max-width:850px;font-weight:600}.hero p{color:var(--muted);font-size:13px;line-height:1.55;max-width:520px;margin:10px 0 0}
-.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.2em;text-transform:uppercase}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(10px,1.5vw,18px);min-height:0}
-.panel{background:linear-gradient(145deg,#14243aee,#0d1726f2);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2vw,24px);box-shadow:var(--glow);min-height:0}
-.panel h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin:0 0 12px}.lead{font-size:clamp(16px,2vw,23px);line-height:1.35;max-width:720px;margin:0 0 18px}.muted{color:var(--muted)}.small{font-size:11px;line-height:1.5;color:var(--muted)}
-.signal-list{display:grid;gap:10px}.signal{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;padding:11px 0;border-top:1px solid #263951}.signal b{font-size:12px;display:block;margin-bottom:4px}.signal p{font-size:11px;line-height:1.45;color:var(--muted);margin:0}.num{font-size:12px;color:var(--gold);border:1px solid #655535;border-radius:8px;width:28px;height:28px;display:grid;place-items:center}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.metric{padding:12px;border:1px solid var(--line);border-radius:11px;background:#0a1421}.metric strong{font-size:clamp(18px,2.4vw,27px);display:block;color:var(--text)}.metric span{font-size:9px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;min-height:0}.recipe{display:flex;flex-direction:column;gap:10px}.recipe-top{display:flex;justify-content:space-between;align-items:center}.tag{font-size:9px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #31516a;color:var(--cyan);padding:5px 7px;border-radius:6px}.recipe h3{font-size:18px;letter-spacing:-.02em;color:var(--text);margin:0}.recipe p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}.recipe ul{padding-left:16px;margin:0;color:#c6d6e8;font-size:11px;line-height:1.7}.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.links a,.text-link{color:var(--cyan);font-size:10px;text-decoration:none;border-bottom:1px solid #3b7b85;padding-bottom:2px}.links a:hover,.text-link:hover{color:#fff}
-.evidence-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0}.evidence-card{display:flex;flex-direction:column;gap:10px}.evidence-card .value{font-size:clamp(22px,3vw,36px);letter-spacing:-.04em}.pass{color:var(--green)}.planned{color:var(--gold)}.evidence-card p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}.evidence-card a{margin-top:auto}.provenance{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;color:#c6d6e8;overflow-wrap:anywhere}
-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:10px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#71869f}
-footer a{color:var(--cyan);text-decoration:none}footer a:hover{color:#fff}
-@media(max-width:760px){footer{flex-wrap:wrap;justify-content:flex-start}.shell{padding:10px;gap:9px}header{align-items:flex-start;flex-direction:column;padding-bottom:9px}.header-right{width:100%;justify-content:space-between}.status{font-size:9px}nav button{padding:8px 9px;font-size:9px}.hero{display:block}.hero h2{font-size:clamp(25px,8vw,42px)}.hero p{font-size:11px}.grid{grid-template-columns:1fr;grid-template-rows:1fr auto}.grid>.panel:last-child{display:none}.cards{grid-template-columns:1fr 1fr}.recipe{padding:11px}.recipe h3{font-size:14px}.recipe p,.recipe ul{font-size:10px}.evidence-grid{grid-template-columns:1fr 1fr}.evidence-card{padding:12px}.evidence-card p{font-size:10px}footer{font-size:8px}}
-@media(max-width:440px){.cards{grid-template-columns:1fr 1fr;gap:7px}.recipe{gap:7px;padding:9px}.recipe ul{display:none}.tag{font-size:8px}.evidence-grid{gap:7px}.metric{padding:8px}.metric span{font-size:8px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+:root{color-scheme:dark;--night:#07120d;--leaf:#7fd36a;--mint:#b4f28d;--gold:#e8c77b;--ink:#e8f0dc;--muted:#a1b49b;--line:#36503b;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--night);color:var(--ink)}button,a{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.stage{position:relative;width:100%;height:100svh;min-height:540px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 75%,#264a2c 0,#132c1b 32%,transparent 68%),linear-gradient(#081711 0%,#142b1a 58%,#0a170e 100%)}
+.stars{position:absolute;inset:0;opacity:.38;background-image:radial-gradient(1px 1px at 14% 18%,#e7ffd0 99%,transparent),radial-gradient(1px 1px at 72% 13%,#e7ffd0 99%,transparent),radial-gradient(2px 2px at 87% 29%,#e7ffd0 99%,transparent),radial-gradient(1px 1px at 38% 9%,#e7ffd0 99%,transparent),radial-gradient(1px 1px at 61% 34%,#e7ffd0 99%,transparent)}
+.horizon{position:absolute;left:-10%;right:-10%;bottom:12%;height:36%;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#294d2e,#142d1b 65%,#0b1b10);box-shadow:0 -24px 80px #7dc45b18}
+.hill{position:absolute;bottom:13%;width:65%;height:27%;border-radius:50%;background:linear-gradient(155deg,#315b35,#17341e 70%);filter:drop-shadow(0 -8px 22px #7fd36a16)}
+.hill.left{left:-18%;transform:rotate(-8deg)}.hill.right{right:-20%;height:33%;transform:rotate(8deg)}
+.brand{position:absolute;top:clamp(18px,3vh,34px);left:clamp(20px,4vw,58px);z-index:5}.brand small,.eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mint)}.brand strong{display:block;margin-top:7px;font-size:12px;letter-spacing:.18em;font-weight:600}
+.signal{position:absolute;right:clamp(20px,4vw,58px);top:clamp(22px,3vh,36px);z-index:5;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#b6c7ae;display:flex;gap:9px;align-items:center}.signal i{width:7px;height:7px;border-radius:50%;background:#9fe78b;box-shadow:0 0 12px #9fe78b}
+.copy{position:absolute;z-index:3;top:19%;left:50%;width:min(760px,88vw);transform:translateX(-50%);text-align:center;transition:opacity .8s,transform .8s}.copy h1{font-size:clamp(36px,6.5vw,84px);line-height:.94;letter-spacing:-.065em;font-weight:550;margin:15px 0 17px;text-shadow:0 5px 35px #07120d}.copy p{max-width:590px;margin:0 auto;color:#c0d0b8;font-size:clamp(13px,1.5vw,16px);line-height:1.65}.copy .eyebrow{color:var(--gold)}
+.gate{position:absolute;z-index:4;left:50%;bottom:8%;width:min(520px,78vw);height:min(390px,48vh);min-height:250px;transform:translateX(-50%);transition:transform 1.25s cubic-bezier(.2,.8,.2,1),opacity .8s;filter:drop-shadow(0 20px 35px #02090499)}
+.pipe{width:100%;height:100%;overflow:visible;animation:breath 5s ease-in-out infinite;transform-origin:50% 80%}
+.pipe .shadow{stroke:#07100a;stroke-width:88;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.72}
+.pipe .body{stroke:#347f3d;stroke-width:70;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pipe .shine{stroke:#9be878;stroke-width:15;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.72}
+.pipe .rim{fill:#276b34;stroke:#a3e982;stroke-width:5}.pipe .mouth{fill:#102819;stroke:#b2ed8c;stroke-width:5}.pipe .inner{fill:#06110b;stroke:#4c9d4e;stroke-width:7}
+.gate-trigger{position:absolute;left:50%;top:13%;transform:translateX(-50%);width:148px;height:118px;border:0;background:transparent;cursor:pointer;border-radius:50%;color:transparent}
+.gate-trigger:focus-visible{outline:3px solid var(--gold);outline-offset:9px}
+.prompt{position:absolute;z-index:5;bottom:3.2%;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center;color:#e5f1d9}
+.enter{display:inline-flex;align-items:center;gap:11px;padding:12px 19px;border:1px solid #91d779;border-radius:999px;background:#102819dd;color:#eaf8df;letter-spacing:.13em;text-transform:uppercase;font-size:10px;cursor:pointer;box-shadow:0 0 28px #80cf6025;transition:background .2s,transform .2s}
+.enter:hover{background:#21482a;transform:translateY(-2px)}.prompt p{font-size:10px;color:#b5c6ae;margin:9px 0 0;letter-spacing:.08em}
+.corner{position:absolute;z-index:5;bottom:22px;left:clamp(20px,4vw,58px);font-size:9px;color:#92a88d;letter-spacing:.14em;text-transform:uppercase}.corner.right{left:auto;right:clamp(20px,4vw,58px)}
+.scene{position:absolute;inset:0;z-index:8;display:none;opacity:0;background:radial-gradient(ellipse at 50% 68%,#2b5934 0,#142f1d 43%,#07120d 100%);transition:opacity 1s}
+.scene.active{display:block}.scene.visible{opacity:1}
+.scene-head{position:absolute;top:clamp(18px,3vh,34px);left:clamp(20px,4vw,58px);right:clamp(20px,4vw,58px);display:flex;justify-content:space-between;align-items:center;gap:14px;z-index:4}.scene-head strong{font-size:11px;letter-spacing:.18em}.scene-head span{font-size:10px;color:var(--mint);letter-spacing:.14em;text-transform:uppercase}
+.world{position:absolute;inset:12% 4% 9%;perspective:1000px;display:grid;place-items:center}.world-inner{position:relative;width:min(1000px,94vw);height:min(590px,76vh);transform:rotateX(13deg) rotateZ(-2deg);transform-style:preserve-3d}
+.platform{position:absolute;left:9%;right:8%;bottom:12%;height:45%;background:linear-gradient(150deg,#59844b,#315b37 52%,#1b3d27);clip-path:polygon(15% 0,100% 25%,84% 100%,0 70%);border:1px solid #8ac76c;box-shadow:0 45px 60px #020a05}
+.platform:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 48px,#a6d17d18 49px 50px),repeating-linear-gradient(90deg,transparent 0 64px,#a6d17d18 65px 66px);clip-path:inherit}
+.block{position:absolute;width:92px;height:92px;bottom:46%;background:linear-gradient(135deg,#d9a85c,#946032);border:5px solid #f0ca7c;box-shadow:inset -12px -12px #573c24,0 18px 20px #06100988;transform:rotate(45deg) skew(-7deg,-7deg);display:grid;place-items:center;color:#fff0c7;font-size:38px}.block.one{left:29%}.block.two{left:58%;bottom:56%;width:70px;height:70px;background:linear-gradient(135deg,#8bbf6a,#397044);border-color:#b5e38c}
+.ground{position:absolute;left:17%;bottom:15%;width:66%;height:13%;background:#152d1b;transform:rotateX(65deg);border-radius:50%;filter:blur(10px)}
+.avatar{position:absolute;left:46%;bottom:28%;width:35px;height:76px;z-index:2;filter:drop-shadow(0 9px 8px #06100999)}.avatar .head{position:absolute;left:6px;top:0;width:25px;height:25px;border-radius:40% 40% 35% 35%;background:#f1c58b;border:3px solid #4d3425}.avatar .body{position:absolute;left:4px;top:22px;width:29px;height:39px;border-radius:9px 9px 4px 4px;background:#d66d48;border:3px solid #733d2d}.avatar .legs{position:absolute;left:7px;bottom:0;width:23px;height:20px;border-left:8px solid #334e91;border-right:8px solid #334e91}
+.world-caption{position:absolute;left:clamp(20px,4vw,58px);bottom:24px;z-index:4;max-width:360px}.world-caption h2{font-size:clamp(25px,3.4vw,43px);letter-spacing:-.05em;margin:7px 0}.world-caption p{font-size:12px;color:#c1d1ba;line-height:1.5;margin:0}
+.lab{position:absolute;right:clamp(16px,3vw,42px);bottom:24px;z-index:5;width:min(310px,34vw);padding:15px;border:1px solid #57734e;border-radius:14px;background:#09170fe8;backdrop-filter:blur(10px)}
+.lab h3{font-size:10px;letter-spacing:.18em;color:var(--mint);text-transform:uppercase;margin:0 0 8px}.lab p{font-size:11px;line-height:1.5;color:#c0d0b8;margin:0 0 10px}.lab .row{display:flex;gap:8px;flex-wrap:wrap}.lab button,.back{border:1px solid #6b965a;border-radius:8px;background:#18331f;color:#eaf6df;padding:8px 10px;font-size:10px;cursor:pointer}.lab button:hover,.back:hover{background:#2b5130}.lab .result{margin-top:10px;color:var(--gold);font-size:10px;min-height:30px}
+.back{position:absolute;right:clamp(16px,3vw,42px);top:80px;z-index:6;background:#0c1c12}
+.statusbar{position:absolute;left:clamp(20px,4vw,58px);top:80px;z-index:4;font-size:9px;color:#a8bea0;letter-spacing:.12em;text-transform:uppercase}
+body.entering .copy{opacity:0;transform:translate(-50%,-24px)}body.entering .gate{transform:translate(-50%,115%) scale(.16) rotate(7deg);opacity:.2}body.entering .prompt{opacity:0;transition:opacity .3s}
+body.entering .stage{filter:brightness(.68)}
+@keyframes breath{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:650px){.copy{top:15%}.copy h1{font-size:clamp(37px,11vw,62px)}.gate{width:94vw;height:42vh;bottom:12%}.prompt{bottom:3%}.corner{display:none}.world{inset:15% 0 18%}.world-inner{width:115vw;height:55vh}.block{width:58px;height:58px;font-size:25px}.block.two{width:48px;height:48px}.lab{left:16px;right:16px;bottom:12px;width:auto;padding:10px}.world-caption{left:20px;bottom:150px;max-width:80%}.world-caption h2{font-size:27px}.world-caption p{font-size:10px}.scene-head{top:16px}.statusbar{top:57px}.back{top:55px}.scene-head span{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="shell">
-<header>
- <div class="brand"><div class="sigil" aria-hidden="true">⌘</div><div><div class="kicker">The Singularity Workshop / Library Systems</div><h1>GAMESYSTEMS // FIELD STATION</h1></div></div>
- <div class="header-right"><div class="status"><span class="dot"></span><span>Development source / evidence gated</span></div>
- <nav aria-label="Field station navigation">
-  <button type="button" data-view="station" aria-selected="true">Station</button>
-  <button type="button" data-view="recipes" aria-selected="false">Recipes</button>
-  <button type="button" data-view="evidence" aria-selected="false">Evidence</button>
- </nav></div>
-</header>
-<main>
-<section class="view active" id="station" aria-labelledby="station-title">
- <div class="hero"><div><div class="eyebrow">Operational domain / 01</div><h2 id="station-title">Mechanics, made<br>composable.</h2></div><p>Reusable game-system recipes with explicit contracts, deterministic behavior, and outcomes that can be inspected before an Experience adopts them.</p></div>
- <div class="grid">
-  <article class="panel">
-   <h3>Mission profile</h3><p class="lead">GameSystems supplies the mechanics. Experiences retain authority over their worlds, balance, narrative, and final compositions.</p>
-   <div class="signal-list">
-    <div class="signal"><span class="num">01</span><div><b>Declare the contract</b><p>Capabilities, authoritative state, constraints, commands, queries, and validation are explicit.</p></div></div>
-    <div class="signal"><span class="num">02</span><div><b>Propose before mutation</b><p>Preview and validate changes. A rejected proposal returns the original state without partial mutation.</p></div></div>
-    <div class="signal"><span class="num">03</span><div><b>Keep the runtime deterministic</b><p>AI may assist authoring and adoption; it is not required to execute mechanics.</p></div></div>
-   </div>
-  </article>
-  <aside class="panel">
-   <h3>Current proving ground / atomic loadouts</h3><p class="lead">Inventory and Equipment now preserve individual item identity and propose equip/unequip as one immutable local-custody transaction.</p>
-   <div class="metrics"><div class="metric"><strong>2</strong><span>Recipe foundations</span></div><div class="metric"><strong>42</strong><span>Focused tests</span></div><div class="metric"><strong class="pass">PASS</strong><span>Latest CI gate</span></div></div>
-   <p class="small" style="margin-top:18px">The station reports implementation evidence, not a playable Warlords or GalacticWar experience. Persistent-world ownership, world-specific compatibility, and unit composition remain Experience-backed integration work.</p>
-  </aside>
+<div class="stage" id="arrival">
+ <div class="stars"></div><div class="horizon"></div><div class="hill left"></div><div class="hill right"></div>
+ <div class="brand"><small>The Singularity Workshop</small><strong>GAMESYSTEMS / PLAYFIELD GATE</strong></div>
+ <div class="signal"><i></i> A world is waiting · you are in control</div>
+ <section class="copy" aria-labelledby="welcome">
+  <div class="eyebrow">A threshold into the mechanics library</div>
+  <h1 id="welcome">Beyond the<br>surface rules.</h1>
+  <p>Somewhere beneath this quiet hillside, a world is taking shape. Its objects have weight. Its equipment has constraints. Every action has a contract. Nothing begins until you choose to enter.</p>
+ </section>
+ <div class="gate" aria-hidden="false">
+  <svg class="pipe" viewBox="0 0 520 390" role="img" aria-label="An original green portal pipe rises from the hillside and curves down into the earth">
+   <defs><linearGradient id="pipeMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b0ee80"/><stop offset=".25" stop-color="#5caf4c"/><stop offset=".65" stop-color="#28713a"/><stop offset="1" stop-color="#174b2a"/></linearGradient><radialGradient id="opening"><stop stop-color="#020a05"/><stop offset=".75" stop-color="#0c2413"/><stop offset="1" stop-color="#438e45"/></radialGradient></defs>
+   <path class="shadow" d="M260 374 C260 310 267 276 267 219 L267 114 Q267 67 220 67 L179 67 Q139 67 139 108 L139 144"/>
+   <path class="body" d="M260 374 C260 310 267 276 267 219 L267 114 Q267 67 220 67 L179 67 Q139 67 139 108 L139 144"/>
+   <path class="shine" d="M244 359 C244 304 251 275 251 219 L251 114 Q251 83 220 83 L179 83 Q155 83 155 108 L155 133"/>
+   <ellipse class="rim" cx="139" cy="145" rx="57" ry="22"/>
+   <ellipse class="mouth" cx="139" cy="145" rx="43" ry="14"/>
+   <ellipse class="inner" cx="139" cy="145" rx="31" ry="9"/>
+  </svg>
+  <button class="gate-trigger" id="gate-trigger" type="button" aria-label="Enter the Playfield through the green portal"></button>
  </div>
-</section>
-<section class="view" id="recipes" aria-labelledby="recipes-title">
- <div class="hero"><div><div class="eyebrow">Mechanics registry / 02</div><h2 id="recipes-title">Recipe bench.</h2></div><p>Each foundation is a deterministic building block. The host Experience decides how it is configured, presented, and adopted.</p></div>
- <div class="cards">
-  <article class="panel recipe"><div class="recipe-top"><span class="tag">Implemented</span><span class="small">INV / 01</span></div><h3>Inventory</h3><p>Fungible definition stacks and individually identified instances share capacity accounting, with immutable snapshots and atomic paired-state transfers.</p><ul><li>Mass and volume limits cover stacks and instances</li><li>Stable rejection diagnostics</li><li>Atomic quantity and instance transfers</li></ul><div class="links"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/development/docs/inventory-foundation.md">Contract notes ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/tree/development/src/SingularityWorkshop.GameSystems/Inventory">Source ↗</a></div></article>
-  <article class="panel recipe"><div class="recipe-top"><span class="tag">Implemented</span><span class="small">EQP / 02</span></div><h3>Equipment</h3><p>Immutable equipment snapshots, definition and instance assignments, tag compatibility, and atomic inventory/equipment loadout proposals.</p><ul><li>One instance cannot be equipped twice</li><li>Inventory and equipment cannot both hold the same instance</li><li>Rejected transitions preserve the original loadout</li></ul><div class="links"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/development/docs/equipment-foundation.md">Contract notes ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/tree/development/src/SingularityWorkshop.GameSystems/Equipment">Source ↗</a></div></article>
-  <article class="panel recipe"><div class="recipe-top"><span class="tag">Implemented</span><span class="small">ITM / 03</span></div><h3>Item instances</h3><p>Stable identity, local inventory custody, capacity accounting, and identity-aware equipment transitions are implemented.</p><ul><li>Instance IDs are distinct from definition IDs</li><li>Global ownership, durability, and provenance remain out of scope</li></ul><div class="links"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/development/docs/roadmap.md">Roadmap ↗</a></div></article>
-  <article class="panel recipe"><div class="recipe-top"><span class="tag">Planned</span><span class="small">UNIT / 04</span></div><h3>Unit composition</h3><p>Loadout preview, functional modifiers, derived-stat provenance, and Experience-owned integration remain future work.</p><ul><li>Preview and compare before commit</li><li>Separate function from cosmetic styling</li></ul><div class="links"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/development/docs/recipe-contract.md">Recipe contract ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/development/docs/roadmap.md">Roadmap ↗</a></div></article>
- </div>
-</section>
-<section class="view" id="evidence" aria-labelledby="evidence-title">
- <div class="hero"><div><div class="eyebrow">Verification / provenance / 03</div><h2 id="evidence-title">Evidence console.</h2></div><p>Latest publication provenance is separate from the known-good implementation baseline. A failed publication must never be mistaken for successful deployment.</p></div>
- <div class="evidence-grid">
-  <article class="panel evidence-card"><h3>Verified implementation gate</h3><div class="value pass">SUCCESS</div><p>The .NET 10 suite verifies inventory custody, instance transfers, identity-aware equipment, and atomic loadout transitions.</p><div class="provenance">CI run #44 · 47247325072 · 42 passed</div><a class="text-link" href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47247325072">Open verified run ↗</a></article>
-  <article class="panel evidence-card"><h3>Publication provenance</h3><div class="value" id="publish-state">Awaiting artifact</div><p id="publish-summary">The artifact workflow records the exact source revision after tests pass. Build validation and publication are separate records.</p><div class="provenance" id="publish-sha">No validation record loaded</div><a class="text-link" id="publish-run" href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/workflows/pages.yml">Open Pages workflow ↗</a></article>
-  <article class="panel evidence-card"><h3>Focused test suite</h3><div class="value">42 tests</div><p>12 quantity Inventory tests, 9 instance Inventory tests, 8 definition-level Equipment tests, 6 identity-aware Equipment tests, and 7 atomic Loadout tests. This is the focused suite count, not a claim that every roadmap capability is complete.</p><a class="text-link" href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/tree/development/tests">Inspect tests ↗</a></article>
-  <article class="panel evidence-card"><h3>Not yet verified</h3><div class="value planned">Open work</div><p>Persistent-world issuance/ownership/provenance, Warlords-backed compatibility constraints, unit composition, derived statistics with provenance, and Experience integration remain unfinished.</p><a class="text-link" href="https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/development/docs/roadmap.md">Inspect roadmap ↗</a></article>
- </div>
-</section>
-</main>
-<footer><span>GameSystems / mechanics library</span><span><a href="https://trentbest.github.io/StoryBuilder/">StoryBuilder Archive ↗</a> · <a href="https://github.com/TrentBest/StoryBuilder/issues/21">Workshop map / #21</a> · Development source</span></footer>
+ <div class="prompt"><button class="enter" id="enter"><span aria-hidden="true">↘</span> Enter the Playfield</button><p>Only your choice opens the way · no automatic start or sound</p></div>
+ <div class="corner">Reusable mechanics · deterministic by design</div><div class="corner right">Development source / evidence first</div>
 </div>
+<section class="scene" id="playfield" aria-label="The Playfield teaching environment">
+ <div class="scene-head"><strong>THE SINGULARITY WORKSHOP / GAMESYSTEMS</strong><span>Threshold crossed · explore at your pace</span></div>
+ <div class="statusbar">Original teaching world · presentation layer / not a game clone</div>
+ <button class="back" id="back" type="button">← Return to the hillside</button>
+ <div class="world" aria-hidden="true"><div class="world-inner"><div class="ground"></div><div class="platform"></div><div class="block one">◇</div><div class="block two">+</div><div class="avatar"><div class="head"></div><div class="body"></div><div class="legs"></div></div></div></div>
+ <div class="world-caption"><div class="eyebrow">The Playfield / learning zone 01</div><h2>Every object has a contract.</h2><p>Walk the boundary between a reusable mechanic and the world that chooses to adopt it. The scene is an original spatial illustration; source-backed behavior lives in the library and its tests.</p></div>
+ <aside class="lab" aria-live="polite"><h3>Loadout proposal / field experiment</h3><p>An identified item can move from inventory into a compatible equipment slot. A rejected proposal leaves both snapshots unchanged.</p><div class="row"><button id="equip" type="button">Preview equip</button><button id="reject" type="button">Try incompatible slot</button></div><div class="result" id="result">Choose an experiment. This explainer illustrates the contract; it does not execute the C# runtime.</div></aside>
+</section>
 <script>
-const buttons=[...document.querySelectorAll('nav button[data-view]')];
-function showView(id){for(const button of buttons){const active=button.dataset.view===id;button.setAttribute('aria-selected',String(active));document.getElementById(button.dataset.view).classList.toggle('active',active)}}
-for(const button of buttons)button.addEventListener('click',()=>showView(button.dataset.view));
-fetch('./evidence.json',{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('No artifact validation record');return response.json()}).then(evidence=>{
- document.getElementById('publish-state').textContent='Artifact validated';
- document.getElementById('publish-state').classList.add('pass');
- document.getElementById('publish-summary').textContent='This site artifact passed its test gate. Deployment is tracked separately; a build record alone does not prove that this exact revision is live.';
- document.getElementById('publish-sha').textContent=evidence.sha+' · '+evidence.ref+' · validation run '+evidence.runId;
- document.getElementById('publish-run').href=evidence.runUrl;
-}).catch(()=>{});
+const enter=document.getElementById('enter'),trigger=document.getElementById('gate-trigger'),arrival=document.getElementById('arrival'),scene=document.getElementById('playfield'),back=document.getElementById('back');
+function descend(){if(document.body.classList.contains('entering'))return;document.body.classList.add('entering');window.setTimeout(()=>{scene.classList.add('active');requestAnimationFrame(()=>scene.classList.add('visible'));back.focus({preventScroll:true})},850)}
+function returnHome(){scene.classList.remove('visible');window.setTimeout(()=>{scene.classList.remove('active');document.body.classList.remove('entering');enter.focus({preventScroll:true})},650)}
+enter.addEventListener('click',descend);trigger.addEventListener('click',descend);back.addEventListener('click',returnHome);
+document.getElementById('equip').addEventListener('click',()=>{document.getElementById('result').textContent='Proposal accepted in the documented model: the same item instance leaves inventory and occupies the compatible slot. The Experience decides whether to adopt both returned snapshots.'});
+document.getElementById('reject').addEventListener('click',()=>{document.getElementById('result').textContent='Proposal rejected: compatibility fails. The original inventory and equipment snapshots remain unchanged; no partial mutation.'});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&scene.classList.contains('active'))returnHome()});
 </script>
 </body>
 </html>
