@@ -1,4 +1,4 @@
-# GameSystems Pages — Field Station
+# GameSystems Pages — Playfield Gate
 
 **Purpose:** publish a diegetic, evidence-led front door for the reusable mechanics library. This is a documentation and operational experience, not a browser game and not an alternate implementation of the runtime.
 
@@ -8,15 +8,15 @@ StoryBuilder's own deployment decision keeps its first authoring host local-firs
 
 GameSystems follows those boundaries:
 
-- The **Field Station** is the public entry point into the mechanics library.
-- The **Recipe Bench** explains fungible inventory quantities, individual item custody, identity-aware Equipment assignments, and atomic loadout transitions.
-- The **Evidence Console** distinguishes verified implementation, artifact validation, deployment provenance, and planned work.
+- The **Playfield Gate** is the consent-led arrival and teaching environment for the mechanics library.
+- The **Playfield encounter** explains individual item custody, identity-aware Equipment assignments, and atomic loadout transitions through a bounded teaching model.
+- The **proof ledger** links verified implementation, focused tests, CI, artifact validation, and shared Workshop passage coordination.
 - The site is a projection of repository-owned facts. It does not own mechanics, balance, Warlords rules, or Experience state.
 - No mock combat, fake inventory interaction, or unimplemented unit-composition preview is presented as working functionality.
 
 This is a repository-specific part of the wider Workshop story, not a disconnected product site. StoryBuilder's desktop-first authoring experience remains a separate concern.
 
-The shared visitor map and coordination protocol are owned by [StoryBuilder issue #21](https://github.com/TrentBest/StoryBuilder/issues/21) and its [Ecosystem Narrative Charter](https://github.com/TrentBest/StoryBuilder/blob/development/docs/ECOSYSTEM_NARRATIVE_CHARTER.md). GameSystems contributes the **Mechanics Foundry / Field Station** destination: reusable deterministic mechanics, inspectable recipe contracts, and evidence for Experience-owned adoption. The Field Station links back to the StoryBuilder Archive for shared orientation; this is navigation, not a direct dependency or runtime integration.
+The shared visitor map and coordination protocol are owned by [StoryBuilder issue #21](https://github.com/TrentBest/StoryBuilder/issues/21) and its [Ecosystem Narrative Charter](https://github.com/TrentBest/StoryBuilder/blob/development/docs/ECOSYSTEM_NARRATIVE_CHARTER.md). GameSystems contributes the **Playfield Gate** destination: reusable deterministic mechanics, inspectable recipe contracts, and evidence for Experience-owned adoption. The Playfield Gate links back to the StoryBuilder Archive for shared orientation; this is navigation, not a direct dependency or runtime integration.
 
 The domain boundary and proposed future Experience handshake are recorded in [StoryBuilder coordination — GameSystems Field Station](storybuilder-coordination.md).
 
@@ -24,12 +24,12 @@ The domain boundary and proposed future Experience handshake are recorded in [St
 
 The current site is a single-screen, responsive threshold into the Playfield rather than a set of menu-driven pages:
 
-- **Arrival threshold:** an atmospheric hillside and original green portal; visitors explicitly choose when to enter. No automatic start, forced camera movement, or required audio.
+- **Arrival threshold:** an atmospheric hillside and original green portal; visitors explicitly choose when to enter. No automatic start, forced camera movement, or required audio. A reduced-motion-only direct-entry control bypasses the cinematic transition.
 - **Playfield:** an original spatial illustration that introduces reusable mechanics as discoverable world contracts. It is presentation, not a claim of a full 3D Renderer build or a runnable game.
 - **Loadout experiment:** a deliberately labelled teaching model for accepted and rejected identity-aware equip proposals. It does not execute the C# runtime or mutate authoritative state.
 - **Proof ledger:** direct links to the exact LoadoutState implementation, its focused tests, the CI run, artifact validation, and StoryBuilder's shared visitor-passage coordination issue.
 
-Keep the experience responsive, keyboard-operable, and compatible with reduced-motion preferences. All implementation claims must be backed by repository source, tests, documentation, or a linked workflow run.
+Keep the experience responsive, keyboard-operable, and compatible with reduced-motion preferences. The cinematic transition is opt-in; visitors using reduced motion can enter directly. Focus is moved into the destination, the inactive arrival controls are made inert, and returning restores focus and interaction. All implementation claims must be backed by repository source, tests, documentation, or a linked workflow run.
 
 ## CiAi publication contract
 
@@ -56,9 +56,11 @@ GitHub Pages must have its build source set to **GitHub Actions**. If the first 
 - [ ] Public Pages URL serves the Field Station.
 - [ ] A push to `development` runs the test gate and creates an exact-SHA site artifact without publishing.
 - [ ] Published evidence identifies the exact source SHA and workflow run.
-- [x] Current development revision `3d9ae7c4a2a7d79651d810b051d9a439e5d5346b`: [CI run #52 — 42/42 tests passed](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47268830259).
-- [x] Exact site artifact validation: [run #37 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47268830385); artifact `gamesystems-pages`, SHA-256 `4ce5d2afaefc5fac28129604b69454dced4847b0a427630f7debb7d49c04dd1c`.
-- [x] Playfield experiment now exposes direct links to the loadout implementation, its seven focused contract tests, both exact workflow runs, and StoryBuilder's shared visitor-passage coordination issue.
+- [x] Previous mechanics baseline `3d9ae7c4a2a7d79651d810b051d9a439e5d5346b`: [CI run #52 — 42/42 tests passed](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47268830259).
+- [x] Previous site artifact validation: [run #40 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47272294086); artifact `gamesystems-pages`, SHA-256 `7dd225f45b7f406653fcbe27602420702b0656983e60356161a74963463ec207`.
+- [x] Playfield experiment exposes direct links to the loadout implementation, its seven focused contract tests, CI, artifact validation, and StoryBuilder's shared visitor-passage coordination issue.
+- [x] Reduced-motion visitors have a visible direct-entry action; the destination receives focus and the inactive arrival controls are inert until return.
+- [ ] Current Playfield Gate refinement at `a4d518f9c2aadf50a6c50c8db43666c3b1fd9f50`: CI and artifact validation are pending exact-revision verification.
 - [ ] A failed test/build does not deploy.
 - [ ] A separate CiAi/human-approved publication step deploys only the exact validated artifact.
 - [ ] Replace the legacy run #13 deployment only through the approved publication path; do not deploy on push.
