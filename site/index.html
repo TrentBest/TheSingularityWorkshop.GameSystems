@@ -27,7 +27,7 @@
 .gate-trigger:focus-visible{outline:3px solid var(--gold);outline-offset:9px}
 .prompt{position:absolute;z-index:5;bottom:3.2%;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center;color:#e5f1d9}
 .enter{display:inline-flex;align-items:center;gap:11px;padding:12px 19px;border:1px solid #91d779;border-radius:999px;background:#102819dd;color:#eaf8df;letter-spacing:.13em;text-transform:uppercase;font-size:10px;cursor:pointer;box-shadow:0 0 28px #80cf6025;transition:background .2s,transform .2s}
-.enter:hover{background:#21482a;transform:translateY(-2px)}.prompt p{font-size:10px;color:#b5c6ae;margin:9px 0 0;letter-spacing:.08em}
+.enter:hover{background:#21482a;transform:translateY(-2px)}.direct-enter{display:none;align-items:center;gap:8px;margin-left:8px;padding:12px 15px;border:1px solid #d7c58b;border-radius:999px;background:#302a19;color:#fff1c9;font-size:10px;letter-spacing:.08em;cursor:pointer}.direct-enter:hover{background:#514326}.prompt p{font-size:10px;color:#b5c6ae;margin:9px 0 0;letter-spacing:.08em}
 .corner{position:absolute;z-index:5;bottom:22px;left:clamp(20px,4vw,58px);font-size:9px;color:#92a88d;letter-spacing:.14em;text-transform:uppercase}.corner.right{left:auto;right:clamp(20px,4vw,58px)}
 .scene{position:absolute;inset:0;z-index:8;display:none;opacity:0;background:radial-gradient(ellipse at 50% 68%,#2b5934 0,#142f1d 43%,#07120d 100%);transition:opacity 1s}
 .scene.active{display:block}.scene.visible{opacity:1}
@@ -47,7 +47,7 @@ body.entering .copy{opacity:0;transform:translate(-50%,-24px)}body.entering .gat
 body.entering .stage{filter:brightness(.68)}
 @keyframes breath{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @media(max-width:650px){.copy{top:15%}.copy h1{font-size:clamp(37px,11vw,62px)}.gate{width:94vw;height:42vh;bottom:12%}.prompt{bottom:3%}.corner{display:none}.world{inset:15% 0 18%}.world-inner{width:115vw;height:55vh}.block{width:58px;height:58px;font-size:25px}.block.two{width:48px;height:48px}.lab{left:16px;right:16px;bottom:12px;width:auto;padding:10px}.world-caption{left:20px;bottom:150px;max-width:80%}.world-caption h2{font-size:27px}.world-caption p{font-size:10px}.scene-head{top:16px}.statusbar{top:57px}.back{top:55px}.scene-head span{display:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.direct-enter{display:inline-flex}}
 </style>
 </head>
 <body>
@@ -72,10 +72,10 @@ body.entering .stage{filter:brightness(.68)}
   </svg>
   <button class="gate-trigger" id="gate-trigger" type="button" aria-label="Enter the Playfield through the green portal"></button>
  </div>
- <div class="prompt"><button class="enter" id="enter"><span aria-hidden="true">↘</span> Enter the Playfield</button><p>Only your choice opens the way · no automatic start or sound</p></div>
+ <div class="prompt"><button class="enter" id="enter"><span aria-hidden="true">↘</span> Enter the Playfield</button><button class="direct-enter" id="direct-enter" type="button">Skip the cinematic · enter directly</button><p>Only your choice opens the way · no automatic start or sound</p></div>
  <div class="corner">Reusable mechanics · deterministic by design</div><div class="corner right">Development source / evidence first</div>
 </div>
-<section class="scene" id="playfield" aria-label="The Playfield teaching environment">
+<section class="scene" id="playfield" aria-label="The Playfield teaching environment" aria-hidden="true">
  <div class="scene-head"><strong>THE SINGULARITY WORKSHOP / GAMESYSTEMS</strong><span>Threshold crossed · explore at your pace</span></div>
  <div class="statusbar">Original teaching world · presentation layer / not a game clone</div>
  <button class="back" id="back" type="button">← Return to the hillside</button>
@@ -85,9 +85,9 @@ body.entering .stage{filter:brightness(.68)}
 </section>
 <script>
 const enter=document.getElementById('enter'),trigger=document.getElementById('gate-trigger'),arrival=document.getElementById('arrival'),scene=document.getElementById('playfield'),back=document.getElementById('back');
-function descend(){if(document.body.classList.contains('entering'))return;document.body.classList.add('entering');window.setTimeout(()=>{scene.classList.add('active');requestAnimationFrame(()=>scene.classList.add('visible'));back.focus({preventScroll:true})},850)}
-function returnHome(){scene.classList.remove('visible');window.setTimeout(()=>{scene.classList.remove('active');document.body.classList.remove('entering');enter.focus({preventScroll:true})},650)}
-enter.addEventListener('click',descend);trigger.addEventListener('click',descend);back.addEventListener('click',returnHome);
+function descend(direct=false){if(document.body.classList.contains('entering')||scene.classList.contains('active'))return;arrival.inert=true;scene.setAttribute('aria-hidden','false');if(direct){scene.classList.add('active','visible');back.focus({preventScroll:true});return}document.body.classList.add('entering');window.setTimeout(()=>{scene.classList.add('active');requestAnimationFrame(()=>scene.classList.add('visible'));back.focus({preventScroll:true})},850)}
+function returnHome(){scene.classList.remove('visible');window.setTimeout(()=>{scene.classList.remove('active');scene.setAttribute('aria-hidden','true');document.body.classList.remove('entering');arrival.inert=false;enter.focus({preventScroll:true})},650)}
+enter.addEventListener('click',()=>descend());trigger.addEventListener('click',()=>descend());document.getElementById('direct-enter').addEventListener('click',()=>descend(true));back.addEventListener('click',returnHome);
 document.getElementById('equip').addEventListener('click',()=>{document.getElementById('result').textContent='Proposal accepted in the documented model: the same item instance leaves inventory and occupies the compatible slot. The Experience decides whether to adopt both returned snapshots.'});
 document.getElementById('reject').addEventListener('click',()=>{document.getElementById('result').textContent='Proposal rejected: compatibility fails. The original inventory and equipment snapshots remain unchanged; no partial mutation.'});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&scene.classList.contains('active'))returnHome()});
