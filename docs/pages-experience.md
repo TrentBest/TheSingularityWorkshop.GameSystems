@@ -56,11 +56,12 @@ GitHub Pages must have its build source set to **GitHub Actions**. If the first 
 - [ ] Public Pages URL serves the Field Station.
 - [ ] A push to `development` runs the test gate and creates an exact-SHA site artifact without publishing.
 - [ ] Published evidence identifies the exact source SHA and workflow run.
-- [x] Exact development head `a502f6ecca082d0f96ff62cd6ec1d74899dad0ef`: [CI run #47457464092 — 42/42 tests passed](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47457464092).
-- [x] Exact-head Pages artifact validation: [run #47457464088 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47457464088); artifact `gamesystems-pages`, 6,401 bytes, expires 2026-12-12.
+- [x] Exact source checkpoint `531a56051d60533346883738a4e643890dee46ce`: [CI run #47727589500 — 42/42 tests passed](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47727589500).
+- [x] Exact-head Pages artifact validation: [run #47727589506 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47727589506); artifact `gamesystems-pages`, 6,875 bytes, expires 2026-12-14.
+- [x] Pages validation checks the inline proof-ledger JavaScript syntax and verifies the embedded artifact manifest's repository, branch, commit SHA, run ID, and run URL.
 - [x] Playfield experiment exposes direct links to the loadout implementation, its seven focused contract tests, CI, artifact validation, and StoryBuilder's shared visitor-passage coordination issue.
 - [x] Reduced-motion visitors have a visible direct-entry action; the destination receives focus and the inactive arrival controls are inert until return.
-- [x] Current Playfield Gate refinement at `a502f6ecca082d0f96ff62cd6ec1d74899dad0ef`: exact-head CI and artifact validation passed; the Pages workflow also runs the .NET test gate before packaging.
+- [x] Current Playfield Gate refinement at `531a56051d60533346883738a4e643890dee46ce`: exact-head CI and artifact validation passed; the Pages workflow also runs the .NET test gate before packaging.
 - [ ] A failed test/build does not deploy.
 - [ ] A separate CiAi/human-approved publication step deploys only the exact validated artifact.
 - [ ] Replace the legacy run #13 deployment only through the approved publication path; do not deploy on push.
