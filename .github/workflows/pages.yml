@@ -37,6 +37,33 @@ jobs:
         run: |
           set -euo pipefail
           test -f "site/index.html"
+      - name: Validate exact artifact provenance and proof-ledger script
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          html = Path("site/index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script>(.*?)</script>", html, re.DOTALL)
+          if len(scripts) != 1:
+              raise SystemExit(f"Expected one inline proof-ledger script, found {len(scripts)}")
+          required = ('fetch("evidence.json"', "data-source-path", "data-artifact-run", "proof-revision")
+          missing = [token for token in required if token not in html]
+          if missing:
+              raise SystemExit(f"Proof-ledger contract is missing: {missing}")
+          Path("/tmp/gamesystems-site.js").write_text(scripts[0], encoding="utf-8")
+          evidence = json.loads(Path("site/evidence.json").read_text(encoding="utf-8"))
+          expected = {"repository": os.environ["GITHUB_REPOSITORY"], "ref": os.environ["GITHUB_REF_NAME"], "sha": os.environ["GITHUB_SHA"], "runId": os.environ["GITHUB_RUN_ID"]}
+          mismatches = {key: (evidence.get(key), value) for key, value in expected.items() if evidence.get(key) != value}
+          if mismatches:
+              raise SystemExit(f"Artifact provenance mismatch: {mismatches}")
+          expected_url = os.environ["GITHUB_SERVER_URL"] + "/" + expected["repository"] + "/actions/runs/" + expected["runId"]
+          if evidence.get("runUrl") != expected_url:
+              raise SystemExit("Artifact run URL does not identify this workflow run")
+          print("Validated exact source " + expected["sha"] + " and run " + expected["runId"])
+          PY
+          node --check /tmp/gamesystems-site.js
       - name: Upload exact site artifact for approved publication
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v3
         with:
