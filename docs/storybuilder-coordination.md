@@ -1,4 +1,4 @@
-# StoryBuilder coordination — GameSystems Field Station
+# StoryBuilder coordination — GameSystems Playfield Gate
 
 **Status:** Coordinated domain boundary; no runtime integration claimed  
 **Owner:** The Singularity Workshop GameSystems  
@@ -6,9 +6,9 @@
 
 ## Role in the Workshop
 
-GameSystems is the Workshop's **mechanics foundry**: a reusable library of deterministic game mechanics with inspectable contracts, validation outcomes, and evidence. Its public Field Station is the visitor-facing instrument for inspecting those mechanics and their implementation status.
+GameSystems is the Workshop's **mechanics foundry**: a reusable library of deterministic game mechanics with inspectable contracts, validation outcomes, and evidence. Its visitor-facing Playfield Gate is the visitor-facing instrument for inspecting those mechanics and their implementation status.
 
-The Field Station is a domain destination in the Workshop story. It is not a StoryBuilder authoring surface, a game-playing Experience, an AnyApp host, or a second source of narrative canon.
+The Playfield Gate is a domain destination in the Workshop story. It is not a StoryBuilder authoring surface, a game-playing Experience, an AnyApp host, or a second source of narrative canon.
 
 ## Ownership boundaries
 
@@ -46,7 +46,7 @@ The intended boundary is deliberately one-way in authority:
 
 This is a design boundary, not an implemented integration. No direct GameSystems-to-StoryBuilder project dependency is proposed. Any future adapter belongs at an explicit Experience/integration boundary and must be backed by a concrete use case, stable identifiers, deterministic fixtures, and tests.
 
-## Field Station narrative and navigation
+## Playfield Gate narrative and navigation
 
 The Playfield Gate is a consent-led arrival threshold followed by an original spatial teaching scene. Its loadout experiment is explicitly illustrative, while its proof ledger links the real LoadoutState implementation, focused tests, exact CI and artifact-validation runs, and this shared coordination issue. It does not present a browser interaction as execution of the C# runtime.
 
@@ -61,8 +61,8 @@ The StoryBuilder Archive is the shared narrative orientation and continuity dest
 - [GameSystems roadmap](roadmap.md)
 - [Inventory foundation](inventory-foundation.md)
 - [Equipment foundation](equipment-foundation.md)
-- [GameSystems CI run #48 — 42/42 tests passed](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47263924094)
-- [GameSystems Pages artifact validation run #33 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47263924166)
+- [GameSystems exact-head CI run #47457464092 — 42/42 tests passed](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47457464092)
+- [GameSystems exact-head Pages artifact validation run #47457464088 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47457464088)
 - [Current GameSystems CI workflow](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/workflows/ci.yml)
 - [Pages artifact validation workflow](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/workflows/pages.yml)
 
