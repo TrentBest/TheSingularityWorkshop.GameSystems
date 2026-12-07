@@ -58,6 +58,7 @@ The StoryBuilder Archive is the shared narrative orientation and continuity dest
 - [StoryBuilder coordination issue #21](https://github.com/TrentBest/StoryBuilder/issues/21)
 - [StoryBuilder domain contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/STORY_DOMAIN_CONTRACT.md)
 - [GameSystems recipe contract](recipe-contract.md)
+- [Warlords consumer boundary](warlords-consumer-boundary.md) — Experiences owns Warlords campaign rules; GameSystems supplies reusable unit inventory/equipment mechanics.
 - [GameSystems roadmap](roadmap.md)
 - [Inventory foundation](inventory-foundation.md)
 - [Equipment foundation](equipment-foundation.md)
