@@ -1,0 +1,44 @@
+{
+  "schema": "singularity.gamesystem-recipe/1.0.0",
+  "id": "singularity.equipment",
+  "version": "1.0.0",
+  "name": "Equipment",
+  "maturity": "experimental",
+  "purpose": "Describe attachment points and propose definition-level or identity-aware item assignments under explicit compatibility rules.",
+  "tags": ["items", "equipment", "attachments", "loadout"],
+  "provides": ["equipment.slots", "equipment.compatibility", "equipment.assignments"],
+  "requires": ["inventory.item-definition"],
+  "owns": ["equipment.slot-definitions", "equipment.assignments"],
+  "commands": [
+    { "id": "equipment.assign-definition", "description": "Propose assigning an item definition to an available compatible slot.", "diagnostic": "equipment.item.incompatible" },
+    { "id": "equipment.assign-instance", "description": "Propose assigning one identified item instance to an available compatible slot.", "diagnostic": "equipment.item-instance.already-equipped" },
+    { "id": "equipment.unequip", "description": "Propose clearing an occupied slot without mutating the original equipment snapshot.", "deterministic": true }
+  ],
+  "queries": [
+    { "id": "equipment.slots", "description": "Read slot definitions and accepted semantic tags." },
+    { "id": "equipment.assignments", "description": "Read definition-level and identity-aware slot assignments." }
+  ],
+  "events": [],
+  "composition": [
+    { "id": "equipment.loadout", "description": "Identity-aware assignments compose with InventoryState through LoadoutState for atomic local transitions." }
+  ],
+  "policies": [
+    { "id": "equipment.tag-intersection", "description": "A slot accepts an item when at least one accepted tag intersects the item's normalized tags." },
+    { "id": "equipment.explicit-replacement", "description": "Occupied slots cannot be silently replaced; callers must explicitly unequip first." }
+  ],
+  "invariants": [
+    { "id": "equipment.unique-slots", "description": "Slot identifiers are unique within one equipment snapshot." },
+    { "id": "equipment.unique-instance-assignment", "description": "One identified item instance cannot occupy multiple equipment slots." },
+    { "id": "equipment.rejected-change-immutable", "description": "Rejected changes return the original equipment snapshot.", "deterministic": true }
+  ],
+  "fixtures": [
+    { "id": "equipment.compatibility-tests", "description": "Automated tests cover tag compatibility, occupied slots, duplicate instance assignment, and immutable rejection.", "deterministic": true }
+  ],
+  "adoption": {
+    "hostApprovalRequired": true,
+    "verification": ["Define slots and accepted tags.", "Inspect structured compatibility diagnostics.", "Use LoadoutState when inventory custody must transition atomically."]
+  },
+  "presentation": [
+    { "id": "equipment-slot-inspector", "description": "Consumers may present slot occupancy and accepted tags independently of functional rules." }
+  ]
+}
