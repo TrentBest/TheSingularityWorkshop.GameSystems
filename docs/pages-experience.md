@@ -56,8 +56,8 @@ GitHub Pages must have its build source set to **GitHub Actions**. If the first 
 - [ ] Public Pages URL serves the Field Station.
 - [ ] A push to `development` runs the test gate and creates an exact-SHA site artifact without publishing.
 - [ ] Published evidence identifies the exact source SHA and workflow run.
-- [x] Exact source checkpoint `531a56051d60533346883738a4e643890dee46ce`: [CI run #47727589500 — 42/42 tests passed](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47727589500).
-- [x] Exact-head Pages artifact validation: [run #47727589506 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47727589506); artifact `gamesystems-pages`, 6,875 bytes, expires 2026-12-14.
+- [x] Exact source checkpoint `f2f5fffcd227fcb880cbdcea11627ac82dc8e4c0`: [CI run #47727780398 — 42/42 tests passed](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47727589500).
+- [x] Exact-head Pages artifact validation: [run #47727780387 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47727589506); artifact `gamesystems-pages`, 6,876 bytes, expires 2026-12-14.
 - [x] Pages validation checks the inline proof-ledger JavaScript syntax and verifies the embedded artifact manifest's repository, branch, commit SHA, run ID, and run URL.
 - [x] Playfield experiment exposes direct links to the loadout implementation, its seven focused contract tests, CI, artifact validation, and StoryBuilder's shared visitor-passage coordination issue.
 - [x] Reduced-motion visitors have a visible direct-entry action; the destination receives focus and the inactive arrival controls are inert until return.
