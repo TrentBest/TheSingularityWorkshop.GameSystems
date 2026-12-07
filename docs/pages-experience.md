@@ -18,7 +18,7 @@ This is a repository-specific part of the wider Workshop story, not a disconnect
 
 The shared visitor map and coordination protocol are owned by [StoryBuilder issue #21](https://github.com/TrentBest/StoryBuilder/issues/21) and its [Ecosystem Narrative Charter](https://github.com/TrentBest/StoryBuilder/blob/development/docs/ECOSYSTEM_NARRATIVE_CHARTER.md). GameSystems contributes the **Playfield Gate** destination: reusable deterministic mechanics, inspectable recipe contracts, and evidence for Experience-owned adoption. The Playfield Gate links back to the StoryBuilder Archive for shared orientation; this is navigation, not a direct dependency or runtime integration.
 
-The domain boundary and proposed future Experience handshake are recorded in [StoryBuilder coordination — GameSystems Field Station](storybuilder-coordination.md).
+The domain boundary and proposed future Experience handshake are recorded in [StoryBuilder coordination — GameSystems Playfield Gate](storybuilder-coordination.md).
 
 ## First publication scope
 
@@ -56,11 +56,11 @@ GitHub Pages must have its build source set to **GitHub Actions**. If the first 
 - [ ] Public Pages URL serves the Field Station.
 - [ ] A push to `development` runs the test gate and creates an exact-SHA site artifact without publishing.
 - [ ] Published evidence identifies the exact source SHA and workflow run.
-- [x] Previous mechanics baseline `3d9ae7c4a2a7d79651d810b051d9a439e5d5346b`: [CI run #52 — 42/42 tests passed](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47268830259).
-- [x] Previous site artifact validation: [run #40 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47272294086); artifact `gamesystems-pages`, SHA-256 `7dd225f45b7f406653fcbe27602420702b0656983e60356161a74963463ec207`.
+- [x] Exact development head `a502f6ecca082d0f96ff62cd6ec1d74899dad0ef`: [CI run #47457464092 — 42/42 tests passed](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47457464092).
+- [x] Exact-head Pages artifact validation: [run #47457464088 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47457464088); artifact `gamesystems-pages`, 6,401 bytes, expires 2026-12-12.
 - [x] Playfield experiment exposes direct links to the loadout implementation, its seven focused contract tests, CI, artifact validation, and StoryBuilder's shared visitor-passage coordination issue.
 - [x] Reduced-motion visitors have a visible direct-entry action; the destination receives focus and the inactive arrival controls are inert until return.
-- [ ] Current Playfield Gate refinement at `a4d518f9c2aadf50a6c50c8db43666c3b1fd9f50`: CI and artifact validation are pending exact-revision verification.
+- [x] Current Playfield Gate refinement at `a502f6ecca082d0f96ff62cd6ec1d74899dad0ef`: exact-head CI and artifact validation passed; the Pages workflow also runs the .NET test gate before packaging.
 - [ ] A failed test/build does not deploy.
 - [ ] A separate CiAi/human-approved publication step deploys only the exact validated artifact.
 - [ ] Replace the legacy run #13 deployment only through the approved publication path; do not deploy on push.
