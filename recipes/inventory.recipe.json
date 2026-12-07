@@ -6,7 +6,7 @@
   "maturity": "experimental",
   "purpose": "Own local item quantities, identified item custody, and aggregate mass and volume capacity.",
   "tags": ["items", "inventory", "capacity", "custody"],
-  "provides": ["inventory.storage", "inventory.instances", "inventory.capacity", "inventory.transfer"],
+  "provides": ["inventory.item-definition", "inventory.storage", "inventory.instances", "inventory.capacity", "inventory.transfer"],
   "requires": [],
   "owns": ["inventory.stacks", "inventory.instances", "inventory.capacity"],
   "commands": [

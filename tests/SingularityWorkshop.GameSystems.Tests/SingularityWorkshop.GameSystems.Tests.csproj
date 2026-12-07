@@ -20,4 +20,9 @@
   <ItemGroup>
     <ProjectReference Include="../../src/SingularityWorkshop.GameSystems/SingularityWorkshop.GameSystems.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="../../recipes/**/*.recipe.json" Link="recipes/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../contracts/recipe-manifest.schema.json" Link="contracts/recipe-manifest.schema.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

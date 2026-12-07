@@ -1,60 +1,56 @@
 # GameSystem Recipe Contract
 
-**Status:** Initial design contract  
+**Status:** Machine-readable manifest contract 1.0.0 implemented; behavior coverage remains recipe-specific  
 **Scope:** Reusable mechanics authored in GameSystems and adopted by Experiences.
 
 A recipe is a versioned, inspectable contract for a coherent game mechanic. It is not merely a code package or a collection of tuning values. An Experience should be able to discover a recipe, understand its effects and constraints, propose an adoption, validate the proposal, and retain final authority over whether it is applied.
 
-## Contract requirements
+## Contract artifacts
 
-Every production-ready recipe must describe the following. Early prototypes may mark fields as provisional, but must not silently omit unknown requirements.
+The stable manifest envelope is identified by `singularity.gamesystem-recipe/1.0.0`:
+
+- JSON Schema: [`contracts/recipe-manifest.schema.json`](../contracts/recipe-manifest.schema.json)
+- Runtime structural validator: [`RecipeManifestValidator`](../src/SingularityWorkshop.GameSystems/Recipes/RecipeManifestValidator.cs)
+- Inventory recipe: [`recipes/inventory.recipe.json`](../recipes/inventory.recipe.json)
+- Equipment recipe: [`recipes/equipment.recipe.json`](../recipes/equipment.recipe.json)
+- Loadout recipe: [`recipes/loadout.recipe.json`](../recipes/loadout.recipe.json)
+
+The schema contract and recipe semantic version are separate fields. The checked-in recipes currently declare version `1.0.0` while retaining `experimental` maturity: the number identifies the manifest's declared recipe revision, not a claim that every planned capability is complete or production-stable. Do not create parallel schema shapes for unfinished capabilities; extend the common contract deliberately and preserve compatibility.
+
+## Manifest requirements
 
 | Area | Required information |
 |---|---|
 | Identity | Stable recipe ID, display name, semantic version, maturity, purpose, tags |
 | Capabilities | Capabilities provided and capabilities required |
 | Ownership | Authoritative state owned by the recipe; state explicitly not owned |
-| Data | Versioned data schema, defaults, units, valid ranges |
 | Interaction | Commands, queries, events, lifecycle and state transitions |
 | Composition | Extension points, attachment points, compatibility constraints |
 | Policy | Configurable policy and balance surfaces, with safe defaults |
 | Validation | Preconditions, invariants, rejection codes, explainable diagnostics |
-| Determinism | Deterministic fixtures, ordering rules, random-seed policy where applicable |
-| Adoption | Dependencies, expected host changes, conflicts, migration and verification guidance |
+| Determinism | Deterministic fixtures and ordering rules where applicable |
+| Adoption | Dependencies, expected host changes, migration and verification guidance |
 | Presentation | Optional semantic hints for consumers such as Renderer and Visualization |
 
-## Manifest shape
+Each manifest is JSON data. It does not encode executable behavior. Commands and queries describe the supported surface; executable behavior remains in the library and must be backed by tests.
 
-The following JSON is an illustrative shape, not yet a committed machine schema. Keep identifiers stable and machine-readable; do not encode executable behavior in manifest text.
+## Validation semantics and current implementation
 
-```json
-{
-  "schema": "singularity.gamesystem-recipe.v1",
-  "id": "singularity.inventory",
-  "version": "0.1.0",
-  "name": "Inventory",
-  "maturity": "experimental",
-  "purpose": "Owns item custody and inventory capacity rules.",
-  "tags": ["items", "inventory"],
-  "provides": ["inventory.storage", "inventory.transfer"],
-  "requires": [],
-  "owns": ["inventory.instances", "inventory.capacity"],
-  "commands": [],
-  "queries": [],
-  "events": [],
-  "composition": [],
-  "policies": [],
-  "invariants": [],
-  "fixtures": [],
-  "adoption": {
-    "hostApprovalRequired": true,
-    "verification": []
-  },
-  "presentation": []
-}
-```
+`RecipeManifestValidator.Validate` returns an immutable result with stable diagnostic codes. It checks:
 
-## Validation semantics
+- JSON syntax and object root;
+- the exact supported schema identifier;
+- recipe identity, three-part numeric version, name, purpose, and maturity;
+- required string arrays, non-empty entries, and duplicate values;
+- command/query/event/composition/policy/invariant/fixture/presentation entry shape and unique IDs;
+- adoption approval and verification fields;
+- unknown root, entry, and adoption properties.
+
+The test project loads every checked-in recipe and validates it. It also tests malformed input, wrong schema identifiers, unknown properties, and duplicate capabilities.
+
+This is structural manifest validation—not a full semantic proof that a recipe's described command exists, that its dependency graph is satisfiable, or that a host Experience is authorized to adopt it. Those checks belong in later recipe discovery/adoption and host-policy layers. CI passing proves the current checked-in manifests satisfy this validator and that the .NET test suite passes; it does not prove every described future capability exists.
+
+## Validation outcomes and state authority
 
 Validation should return structured results rather than a bare boolean. A result should identify:
 
@@ -96,4 +92,6 @@ Checkers is a candidate deterministic fixture for this future family. It is not 
 
 ## Warlords first-slice application
 
-The first implementation must demonstrate the contract through Inventory, Equipment, and Unit Composition. In particular, equipment compatibility and derived-stat provenance must be inspectable and testable. Styling must not affect functional statistics.
+The current executable foundation covers inventory stacks and instances, shared mass/volume capacity, transfers, equipment slots with tag-intersection compatibility, identity-aware assignments, and atomic local loadout transitions. The three manifests describe those existing surfaces and their current boundaries.
+
+Unit Composition, richer compatibility, item materials/durability/functional properties, modifiers, derived-stat provenance, preview/compare workflows, and Experience adoption are still future work. Experiences owns Warlords-specific unit, kingdom, campaign, and combat rules. Styling must not affect functional statistics.

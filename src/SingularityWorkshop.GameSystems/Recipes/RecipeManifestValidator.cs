@@ -16,7 +16,7 @@ public static class RecipeManifestValidator
         RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
     private static readonly Regex VersionPattern = new(
-        "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+        "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9]*)$",
         RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
     private static readonly HashSet<string> RootProperties = new(StringComparer.Ordinal)
@@ -241,8 +241,14 @@ public static class RecipeManifestValidator
         ValidateStringList(adoption, "verification", diagnostics);
     }
 
-    private static bool TryGet(JsonElement element, string property, out JsonElement value) =>
-        element.ValueKind == JsonValueKind.Object && element.TryGetProperty(property, out value);
+    private static bool TryGet(JsonElement element, string property, out JsonElement value)
+    {
+        if (element.ValueKind == JsonValueKind.Object && element.TryGetProperty(property, out value))
+            return true;
+
+        value = default;
+        return false;
+    }
 
     private static void Add(List<RecipeManifestDiagnostic> diagnostics, string code, string message) =>
         diagnostics.Add(new RecipeManifestDiagnostic(code, message));
