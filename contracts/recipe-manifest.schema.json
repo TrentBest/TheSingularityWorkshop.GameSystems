@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://singularityworkshop.dev/schemas/gamesystem-recipe/1.0.0",
+  "title": "Singularity GameSystem Recipe Manifest",
+  "description": "Machine-readable discovery, ownership, capability, validation, and adoption contract for a reusable GameSystems mechanic.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "id", "version", "name", "maturity", "purpose", "tags",
+    "provides", "requires", "owns", "commands", "queries", "events",
+    "composition", "policies", "invariants", "fixtures", "adoption", "presentation"
+  ],
+  "properties": {
+    "schema": { "const": "singularity.gamesystem-recipe/1.0.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$" },
+    "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+    "name": { "type": "string", "minLength": 1 },
+    "maturity": { "enum": ["experimental", "preview", "stable", "deprecated"] },
+    "purpose": { "type": "string", "minLength": 1 },
+    "tags": { "$ref": "#/$defs/stringList" },
+    "provides": { "$ref": "#/$defs/stringList" },
+    "requires": { "$ref": "#/$defs/stringList" },
+    "owns": { "$ref": "#/$defs/stringList" },
+    "commands": { "$ref": "#/$defs/contractEntries" },
+    "queries": { "$ref": "#/$defs/contractEntries" },
+    "events": { "$ref": "#/$defs/contractEntries" },
+    "composition": { "$ref": "#/$defs/contractEntries" },
+    "policies": { "$ref": "#/$defs/contractEntries" },
+    "invariants": { "$ref": "#/$defs/contractEntries" },
+    "fixtures": { "$ref": "#/$defs/contractEntries" },
+    "adoption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hostApprovalRequired", "verification"],
+      "properties": {
+        "hostApprovalRequired": { "type": "boolean" },
+        "verification": { "$ref": "#/$defs/stringList" }
+      }
+    },
+    "presentation": { "$ref": "#/$defs/contractEntries" }
+  },
+  "$defs": {
+    "stringList": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "contractEntries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$" },
+          "description": { "type": "string", "minLength": 1 },
+          "diagnostic": { "type": "string" },
+          "deterministic": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}
