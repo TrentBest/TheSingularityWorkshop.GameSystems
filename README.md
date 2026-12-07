@@ -26,7 +26,7 @@ The first vertical slice is Inventory + Equipment + Unit Composition:
 - preview, compare, and validate before committing;
 - integrate with deterministic combat rules.
 
-The first code foundation now exists under [src/SingularityWorkshop.GameSystems](src/SingularityWorkshop.GameSystems). It implements validated item definitions, mass/volume capacity, stack aggregation, and immutable inventory snapshots. The initial invariants and boundaries are described in [the inventory foundation](docs/inventory-foundation.md), with focused tests under [tests](tests/SingularityWorkshop.GameSystems.Tests).
+The first code foundation now exists under [src/SingularityWorkshop.GameSystems](src/SingularityWorkshop.GameSystems). It implements validated item definitions, fungible stacks, individually identified item instances, shared mass/volume capacity, immutable inventory and equipment snapshots, and atomic loadout equip/unequip proposals. The current implementation and its limits are described in the [inventory foundation](docs/inventory-foundation.md), [equipment foundation](docs/equipment-foundation.md), and [implementation roadmap](docs/roadmap.md), with focused tests under [tests](tests/SingularityWorkshop.GameSystems.Tests).
 
 See [the recipe contract](docs/recipe-contract.md) and [the implementation roadmap](docs/roadmap.md).
 
