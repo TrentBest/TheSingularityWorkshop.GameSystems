@@ -33,3 +33,10 @@ Hermit's checkers match is a practical motivation for this direction. A compact 
 ## Expansion rule
 
 Do not implement a recipe family merely because it appears on a list. Add it when an Experience, integration, or deterministic fixture demonstrates a concrete need and acceptance criteria.
+
+
+## Warlords consumer boundary
+
+The first concrete Warlords domain is being developed in [Experiences PR #63](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/pull/63). It owns territory maps, kingdom turns, recruitment, legal marches, seeded combat, capture, victory, match snapshots, battle events, and the canonical campaign vector. GameSystems must not duplicate those rules.
+
+GameSystems is the reusable mechanics supplier: item definitions/instances, inventory, equipment, loadout composition, and eventually generic unit composition and derived-stat provenance. An Experience-owned adapter should map Warlords unit state to these generic contracts and decide whether to adopt returned proposals. This is a design boundary, not a completed integration. See [Warlords consumer boundary](warlords-consumer-boundary.md) for source references and the staged proving sequence.
