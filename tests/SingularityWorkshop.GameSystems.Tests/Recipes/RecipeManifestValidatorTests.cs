@@ -1,5 +1,6 @@
 using System.Text.Json;
 using SingularityWorkshop.GameSystems.Recipes;
+using Xunit;
 
 namespace SingularityWorkshop.GameSystems.Tests.Recipes;
 
@@ -53,6 +54,19 @@ public sealed class RecipeManifestValidatorTests
         var result = RecipeManifestValidator.Validate(json);
 
         Assert.Contains(result.Diagnostics, item => item.Code == "recipe-manifest.schema.unsupported");
+    }
+
+    [Fact]
+    public void Pre_one_versions_are_rejected()
+    {
+        var json = File.ReadAllText(ManifestPaths[0]).Replace(
+            "\"version\": \"1.0.0\"",
+            "\"version\": \"0.9.9\"",
+            StringComparison.Ordinal);
+
+        var result = RecipeManifestValidator.Validate(json);
+
+        Assert.Contains(result.Diagnostics, item => item.Code == "recipe-manifest.version.format");
     }
 
     [Fact]

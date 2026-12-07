@@ -16,7 +16,7 @@ public static class RecipeManifestValidator
         RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
     private static readonly Regex VersionPattern = new(
-        "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9]*)$",
+        "^[1-9][0-9]*\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
         RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
     private static readonly HashSet<string> RootProperties = new(StringComparer.Ordinal)
