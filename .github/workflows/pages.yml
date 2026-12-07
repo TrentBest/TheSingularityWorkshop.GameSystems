@@ -48,7 +48,7 @@ jobs:
           scripts = re.findall(r"<script>(.*?)</script>", html, re.DOTALL)
           if len(scripts) != 1:
               raise SystemExit(f"Expected one inline proof-ledger script, found {len(scripts)}")
-          required = ('fetch('evidence.json'', "data-source-path", "data-artifact-run", "proof-revision")
+          required = ("fetch('evidence.json'", "data-source-path", "data-artifact-run", "proof-revision")
           missing = [token for token in required if token not in html]
           if missing:
               raise SystemExit(f"Proof-ledger contract is missing: {missing}")
