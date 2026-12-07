@@ -48,7 +48,9 @@ Each manifest is JSON data. It does not encode executable behavior. Commands and
 
 The test project loads every checked-in recipe and validates it. It also tests malformed input, wrong schema identifiers, unknown properties, and duplicate capabilities.
 
-This is structural manifest validation—not a full semantic proof that a recipe's described command exists, that its dependency graph is satisfiable, or that a host Experience is authorized to adopt it. Those checks belong in later recipe discovery/adoption and host-policy layers. CI passing proves the current checked-in manifests satisfy this validator and that the .NET test suite passes; it does not prove every described future capability exists.
+`RecipeCatalogResolver.Resolve` performs the next semantic layer across a supplied set of structurally valid manifests. It rejects duplicate recipe identities, reports required capabilities with no provider, reports capabilities with multiple providers as ambiguous, and returns a deterministic capability-to-provider map only for uniquely resolved capabilities. Invalid manifests contribute their structural diagnostics and are excluded from resolution. The checked-in Inventory, Equipment, and Loadout catalog is tested as one resolvable set.
+
+Catalog resolution is still not a full semantic proof that a declared command exists or that its runtime behavior matches the description. It also does not authorize a host Experience to adopt a recipe, validate host-specific compatibility, or execute migration. Those remain responsibilities of later behavior verification and host-policy/adoption layers. CI passing proves the current checked-in manifests satisfy structural validation and catalog capability resolution; it does not prove every described future capability exists.
 
 ## Validation outcomes and state authority
 

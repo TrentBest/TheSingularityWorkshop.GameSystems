@@ -5,6 +5,7 @@
 The first local custody/loadout vertical slice is now implemented. Inventory can hold fungible definition quantities and individually identified instances under one capacity budget. `LoadoutState` composes inventory and equipment snapshots and proposes equip/unequip as atomic immutable transitions.
 
 - [x] Define and review the recipe contract and manifest shape.
+- [x] Resolve recipe catalog capability requirements and reject missing or ambiguous providers.
 - [x] Implement item definitions and stable individual item identity (`ItemInstance`).
 - [x] Implement inventory capacity accounting for both stacks and individual instances.
 - [x] Implement atomic quantity and instance transfers between inventory snapshots.
