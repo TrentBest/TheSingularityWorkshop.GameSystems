@@ -28,7 +28,7 @@ The first vertical slice is Inventory + Equipment + Unit Composition:
 
 The first code foundation now exists under [src/SingularityWorkshop.GameSystems](src/SingularityWorkshop.GameSystems). It implements validated item definitions, fungible stacks, individually identified item instances, shared mass/volume capacity, immutable inventory and equipment snapshots, and atomic loadout equip/unequip proposals. The current implementation and its limits are described in the [inventory foundation](docs/inventory-foundation.md), [equipment foundation](docs/equipment-foundation.md), and [implementation roadmap](docs/roadmap.md), with focused tests under [tests](tests/SingularityWorkshop.GameSystems.Tests).
 
-See [the recipe contract](docs/recipe-contract.md) and [the implementation roadmap](docs/roadmap.md).
+See [the recipe contract](docs/recipe-contract.md), [the implementation roadmap](docs/roadmap.md), and the [Warlords consumer boundary](docs/warlords-consumer-boundary.md), which keeps Experiences-owned campaign rules separate from reusable GameSystems mechanics.
 
 ## Learning to play: a future proving ground
 
