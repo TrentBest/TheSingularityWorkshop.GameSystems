@@ -85,7 +85,8 @@ public sealed class RecipeManifestValidatorTests
     [Fact]
     public void Duplicate_capability_entries_are_rejected()
     {
-        var json = File.ReadAllText(ManifestPaths[0]).Replace(
+        var inventoryManifest = ManifestPaths.Single(path => Path.GetFileName(path) == "inventory.recipe.json");
+        var json = File.ReadAllText(inventoryManifest).Replace(
             "\"inventory.storage\",",
             "\"inventory.storage\", \"inventory.storage\",",
             StringComparison.Ordinal);
