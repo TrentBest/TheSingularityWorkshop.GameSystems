@@ -1,0 +1,44 @@
+{
+  "schema": "singularity.gamesystem-recipe/1.0.0",
+  "id": "singularity.inventory",
+  "version": "1.0.0",
+  "name": "Inventory",
+  "maturity": "experimental",
+  "purpose": "Own local item quantities, identified item custody, and aggregate mass and volume capacity.",
+  "tags": ["items", "inventory", "capacity", "custody"],
+  "provides": ["inventory.storage", "inventory.instances", "inventory.capacity", "inventory.transfer"],
+  "requires": [],
+  "owns": ["inventory.stacks", "inventory.instances", "inventory.capacity"],
+  "commands": [
+    { "id": "inventory.add-stack", "description": "Propose adding a fungible item quantity.", "diagnostic": "inventory.capacity.mass-exceeded" },
+    { "id": "inventory.add-instance", "description": "Propose adding one identified item instance.", "diagnostic": "inventory.item-instance.duplicate" },
+    { "id": "inventory.transfer", "description": "Propose transferring a stack quantity or identified instance between distinct inventory snapshots.", "diagnostic": "inventory.transfer.destination.capacity.mass-exceeded", "deterministic": true }
+  ],
+  "queries": [
+    { "id": "inventory.capacity", "description": "Read current and remaining mass and volume capacity." },
+    { "id": "inventory.contents", "description": "Read stack quantities and individually identified instances in stable insertion order." }
+  ],
+  "events": [],
+  "composition": [
+    { "id": "inventory.loadout", "description": "Inventory snapshots may be composed with EquipmentState by LoadoutState." }
+  ],
+  "policies": [
+    { "id": "inventory.capacity.mass-volume", "description": "Stacks and individual instances share one aggregate mass and volume budget." },
+    { "id": "inventory.identity.local", "description": "Instance identity is unique within a snapshot; global issuance and ownership are host responsibilities." }
+  ],
+  "invariants": [
+    { "id": "inventory.positive-quantity", "description": "Stack quantities must be positive integers." },
+    { "id": "inventory.capacity-bounded", "description": "Accepted contents never exceed either configured capacity." },
+    { "id": "inventory.transfer-atomic", "description": "A rejected transfer preserves both original snapshots; an accepted instance transfer preserves the instance identity.", "deterministic": true }
+  ],
+  "fixtures": [
+    { "id": "inventory.capacity-and-transfer-tests", "description": "Automated tests cover stack and instance capacity, duplicate identity, transfer success, and rejected-transfer immutability.", "deterministic": true }
+  ],
+  "adoption": {
+    "hostApprovalRequired": true,
+    "verification": ["Validate item definitions and capacity at construction.", "Check structured operation diagnostics.", "Adopt returned immutable snapshots explicitly in the Experience."]
+  },
+  "presentation": [
+    { "id": "inventory.capacity-meter", "description": "Consumers may visualize current and remaining mass and volume without changing functional state." }
+  ]
+}
