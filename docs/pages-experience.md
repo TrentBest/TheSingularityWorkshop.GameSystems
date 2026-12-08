@@ -9,10 +9,10 @@ StoryBuilder's own deployment decision keeps its first authoring host local-firs
 GameSystems follows those boundaries:
 
 - The **Playfield Gate** is the consent-led arrival and teaching environment for the mechanics library.
-- The **Playfield encounters** explain individual item custody, identity-aware Equipment assignments, atomic loadout transitions, and the generic Unit Composition contract through bounded teaching models.
+- The **Playfield encounters** explain individual item custody, identity-aware Equipment assignments, non-mutating loadout previews, atomic transitions, and the generic Unit Composition contract through bounded teaching models.
 - The **proof ledger** links verified implementation, focused tests, CI, artifact validation, and shared Workshop passage coordination.
 - The site is a projection of repository-owned facts. It does not own mechanics, balance, Warlords rules, or Experience state.
-- The loadout experiment and unit dossier use explicitly labeled teaching-fixture data. Neither browser interaction executes the C# runtime or represents a live Warlords unit.
+- The loadout experiment and unit dossier use explicitly labeled teaching-fixture data. The loadout preview panel illustrates before/after inventory mass and volume, equipped identity changes, and accepted/rejected outcomes; it is not a live call to `LoadoutPreview`. Neither browser interaction executes the C# runtime or represents a live Warlords unit.
 
 This is a repository-specific part of the wider Workshop story, not a disconnected product site. StoryBuilder's desktop-first authoring experience remains a separate concern.
 
@@ -26,7 +26,7 @@ The current site is a single-screen, responsive threshold into the Playfield rat
 
 - **Arrival threshold:** an atmospheric hillside and original green portal; visitors explicitly choose when to enter. No automatic start, forced camera movement, or required audio. A reduced-motion-only direct-entry control bypasses the cinematic transition.
 - **Playfield:** an original spatial illustration that introduces reusable mechanics as discoverable world contracts. It is presentation, not a claim of a full 3D Renderer build or a runnable game.
-- **Loadout experiment:** a deliberately labeled teaching model for accepted and rejected identity-aware equip proposals. It does not execute the C# runtime or mutate authoritative state.
+- **Loadout experiment:** a deliberately labeled teaching model for accepted and rejected identity-aware equip proposals. Its before/after diff illustrates inventory mass/volume and equipped-instance identity changes. It links to the actual `LoadoutPreview` implementation and four focused tests but does not execute the C# runtime or mutate authoritative state.
 - **Unit Composition dossier:** a clearly illustrative sample record exposes identity, role, traits, skills, condition, morale, training, and formation. Its expandable explanation links these fields to the generic `UnitCompositionState` contract; sample values are not campaign data.
 - **Proof ledger:** direct links to the exact LoadoutState and UnitCompositionState implementations, their focused tests, CI, artifact validation, and StoryBuilder's shared visitor-passage coordination issue.
 
@@ -60,7 +60,8 @@ GitHub Pages must have its build source set to **GitHub Actions**. If the first 
 - [x] Unit Composition contract and dossier added at source checkpoint `51fccb59c09d449d710da0a0fde355a4423e2117`; exact-head [CI run #48008122624 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/48008122624).
 - [x] Exact-head Pages artifact validation [run #48008122668 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/48008122668); artifact `gamesystems-pages`, 7,785 bytes, SHA-256 `8692c292c6238315ba23a13004a93f0ecedf2a7ba0a382ae82f1e1fce20357d7`, retained for the approved publication path.
 - [x] Pages validation checks the inline proof-ledger JavaScript syntax and verifies the embedded artifact manifest's repository, branch, commit SHA, run ID, and run URL.
-- [x] Playfield exposes direct links to LoadoutState and its seven focused tests, UnitCompositionState and its eight test cases, CI, artifact validation, and StoryBuilder's shared visitor-passage coordination issue.
+- [x] Playfield exposes direct links to LoadoutState and its seven atomic transition tests, LoadoutPreview and its four focused tests, UnitCompositionState and its eight test cases, CI, artifact validation, and StoryBuilder's shared visitor-passage coordination issue.
+- [x] Loadout preview teaching panel displays before/after mass, volume, equipped identity, and accepted/rejected proposal states while clearly remaining a browser fixture.
 - [x] Reduced-motion visitors have a visible direct-entry action; the destination receives focus and the inactive arrival controls are inert until return.
 - [x] Current Playfield Gate source at `51fccb59c09d449d710da0a0fde355a4423e2117`: exact-head CI and artifact validation passed; the Pages workflow runs the .NET test gate before packaging. The artifact is validated and retained for the approved publication path; no deployment was triggered.
 - [ ] A failed test/build does not deploy.
