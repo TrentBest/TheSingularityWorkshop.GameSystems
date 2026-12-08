@@ -9,10 +9,10 @@ StoryBuilder's own deployment decision keeps its first authoring host local-firs
 GameSystems follows those boundaries:
 
 - The **Playfield Gate** is the consent-led arrival and teaching environment for the mechanics library.
-- The **Playfield encounter** explains individual item custody, identity-aware Equipment assignments, and atomic loadout transitions through a bounded teaching model.
+- The **Playfield encounters** explain individual item custody, identity-aware Equipment assignments, atomic loadout transitions, and the generic Unit Composition contract through bounded teaching models.
 - The **proof ledger** links verified implementation, focused tests, CI, artifact validation, and shared Workshop passage coordination.
 - The site is a projection of repository-owned facts. It does not own mechanics, balance, Warlords rules, or Experience state.
-- No mock combat, fake inventory interaction, or unimplemented unit-composition preview is presented as working functionality.
+- The loadout experiment and unit dossier use explicitly labeled teaching-fixture data. Neither browser interaction executes the C# runtime or represents a live Warlords unit.
 
 This is a repository-specific part of the wider Workshop story, not a disconnected product site. StoryBuilder's desktop-first authoring experience remains a separate concern.
 
@@ -26,8 +26,9 @@ The current site is a single-screen, responsive threshold into the Playfield rat
 
 - **Arrival threshold:** an atmospheric hillside and original green portal; visitors explicitly choose when to enter. No automatic start, forced camera movement, or required audio. A reduced-motion-only direct-entry control bypasses the cinematic transition.
 - **Playfield:** an original spatial illustration that introduces reusable mechanics as discoverable world contracts. It is presentation, not a claim of a full 3D Renderer build or a runnable game.
-- **Loadout experiment:** a deliberately labelled teaching model for accepted and rejected identity-aware equip proposals. It does not execute the C# runtime or mutate authoritative state.
-- **Proof ledger:** direct links to the exact LoadoutState implementation, its focused tests, the CI run, artifact validation, and StoryBuilder's shared visitor-passage coordination issue.
+- **Loadout experiment:** a deliberately labeled teaching model for accepted and rejected identity-aware equip proposals. It does not execute the C# runtime or mutate authoritative state.
+- **Unit Composition dossier:** a clearly illustrative sample record exposes identity, role, traits, skills, condition, morale, training, and formation. Its expandable explanation links these fields to the generic `UnitCompositionState` contract; sample values are not campaign data.
+- **Proof ledger:** direct links to the exact LoadoutState and UnitCompositionState implementations, their focused tests, CI, artifact validation, and StoryBuilder's shared visitor-passage coordination issue.
 
 Keep the experience responsive, keyboard-operable, and compatible with reduced-motion preferences. The cinematic transition is opt-in; visitors using reduced motion can enter directly. Focus is moved into the destination, the inactive arrival controls are made inert, and returning restores focus and interaction. All implementation claims must be backed by repository source, tests, documentation, or a linked workflow run.
 
@@ -56,12 +57,12 @@ GitHub Pages must have its build source set to **GitHub Actions**. If the first 
 - [ ] Public Pages URL serves the Field Station.
 - [ ] A push to `development` runs the test gate and creates an exact-SHA site artifact without publishing.
 - [ ] Published evidence identifies the exact source SHA and workflow run.
-- [x] Current exact source checkpoint `d15e94737628c8d2c7e171b1e42869c7fc0b1871`: [CI run #47939897447 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47939897447).
-- [x] Current exact-head Pages artifact validation: [run #47939897139 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47939897139); artifact `gamesystems-pages`, 6,872 bytes, SHA-256 `eb5eb506287a91d40e3ed45aca8d1a5ad45f8ce87acaf8fbd671d0b3a979e0ed`, expires 2026-12-14.
+- [x] Unit Composition contract and dossier added at source checkpoint `51fccb59c09d449d710da0a0fde355a4423e2117`; exact-head [CI run #48008122624 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/48008122624).
+- [x] Exact-head Pages artifact validation [run #48008122668 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/48008122668); artifact `gamesystems-pages`, 7,785 bytes, SHA-256 `8692c292c6238315ba23a13004a93f0ecedf2a7ba0a382ae82f1e1fce20357d7`, retained for the approved publication path.
 - [x] Pages validation checks the inline proof-ledger JavaScript syntax and verifies the embedded artifact manifest's repository, branch, commit SHA, run ID, and run URL.
-- [x] Playfield experiment exposes direct links to the loadout implementation, its seven focused contract tests, CI, artifact validation, and StoryBuilder's shared visitor-passage coordination issue.
+- [x] Playfield exposes direct links to LoadoutState and its seven focused tests, UnitCompositionState and its eight test cases, CI, artifact validation, and StoryBuilder's shared visitor-passage coordination issue.
 - [x] Reduced-motion visitors have a visible direct-entry action; the destination receives focus and the inactive arrival controls are inert until return.
-- [x] Current Playfield Gate source at `d15e94737628c8d2c7e171b1e42869c7fc0b1871`: exact-head CI and artifact validation passed; the Pages workflow runs the .NET test gate before packaging. The artifact is validated and retained for the approved publication path; no deployment was triggered.
+- [x] Current Playfield Gate source at `51fccb59c09d449d710da0a0fde355a4423e2117`: exact-head CI and artifact validation passed; the Pages workflow runs the .NET test gate before packaging. The artifact is validated and retained for the approved publication path; no deployment was triggered.
 - [ ] A failed test/build does not deploy.
 - [ ] A separate CiAi/human-approved publication step deploys only the exact validated artifact.
 - [ ] Replace the legacy run #13 deployment only through the approved publication path; do not deploy on push.
