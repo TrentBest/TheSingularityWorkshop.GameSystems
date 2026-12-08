@@ -15,7 +15,8 @@ The first local custody/loadout vertical slice is now implemented. Inventory can
 - [ ] Confirm the concrete Experience fixture and acceptance rules for the planned Warlords vertical slice. The current Experiences repository provides GalacticWar's candidate finite-object identity/provenance design, but its global ownership and transfer rules remain explicitly unresolved; it is not a substitute for a Warlords fixture.
 - [ ] Extend compatibility with Experience-backed constraints (handedness, size, training, ammunition) only when concrete fixtures define them.
 - [x] Implement the generic unit composition snapshot: identity, role, normalized traits/skills/training identifiers, normalized condition and morale, optional formation membership, and an associated loadout. This is a data contract only; Experience rules remain authoritative.
-- [ ] Implement loadout preview / comparison.
+- [x] Implement loadout proposal preview with before/after inventory mass and volume, equipped-instance identity comparison, and stable rejection diagnostics.
+- [ ] Extend preview into richer slot-by-slot compatibility explanations and multi-proposal comparison.
 - [ ] Separate functional modifiers from cosmetic styling.
 - [ ] Implement derived statistics with provenance.
 - [ ] Integrate with an Experience through an Experience-owned adapter.

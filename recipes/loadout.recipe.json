@@ -5,38 +5,127 @@
   "name": "Loadout",
   "maturity": "experimental",
   "purpose": "Compose inventory and equipment snapshots into atomic, identity-preserving equip and unequip proposals.",
-  "tags": ["inventory", "equipment", "loadout", "atomicity"],
-  "provides": ["loadout.atomic-equip", "loadout.atomic-unequip", "loadout.identity-preservation"],
-  "requires": ["inventory.instances", "equipment.slots", "equipment.compatibility"],
-  "owns": ["loadout.inventory-equipment-consistency"],
+  "tags": [
+    "inventory",
+    "equipment",
+    "loadout",
+    "atomicity"
+  ],
+  "provides": [
+    "loadout.atomic-equip",
+    "loadout.atomic-unequip",
+    "loadout.identity-preservation",
+    "loadout.preview"
+  ],
+  "requires": [
+    "inventory.instances",
+    "equipment.slots",
+    "equipment.compatibility"
+  ],
+  "owns": [
+    "loadout.inventory-equipment-consistency"
+  ],
   "commands": [
-    { "id": "loadout.equip-from-inventory", "description": "Propose removing one identified instance from inventory and assigning it to a compatible equipment slot as one atomic transition.", "diagnostic": "loadout.inventory.item-instance.not-found", "deterministic": true },
-    { "id": "loadout.unequip-to-inventory", "description": "Propose clearing an identity-aware slot and returning the same instance to inventory subject to capacity.", "diagnostic": "loadout.inventory.capacity.mass-exceeded", "deterministic": true }
+    {
+      "id": "loadout.equip-from-inventory",
+      "description": "Propose removing one identified instance from inventory and assigning it to a compatible equipment slot as one atomic transition.",
+      "diagnostic": "loadout.inventory.item-instance.not-found",
+      "deterministic": true
+    },
+    {
+      "id": "loadout.unequip-to-inventory",
+      "description": "Propose clearing an identity-aware slot and returning the same instance to inventory subject to capacity.",
+      "diagnostic": "loadout.inventory.capacity.mass-exceeded",
+      "deterministic": true
+    },
+    {
+      "id": "loadout.preview-equip",
+      "description": "Inspect an atomic equip proposal with before/after inventory mass, volume, equipped instance identities, and any rejection diagnostic; does not adopt state.",
+      "deterministic": true
+    },
+    {
+      "id": "loadout.preview-unequip",
+      "description": "Inspect an atomic unequip proposal with before/after inventory mass, volume, equipped instance identities, and any rejection diagnostic; does not adopt state.",
+      "deterministic": true
+    }
   ],
   "queries": [
-    { "id": "loadout.snapshot", "description": "Read the paired inventory and equipment snapshots." }
+    {
+      "id": "loadout.snapshot",
+      "description": "Read the paired inventory and equipment snapshots."
+    },
+    {
+      "id": "loadout.preview-diff",
+      "description": "Read the original and proposed loadout snapshots, inventory deltas, equipped instance identity sets, and diagnostic."
+    }
   ],
   "events": [],
   "composition": [
-    { "id": "loadout.experience-adoption", "description": "An Experience explicitly adopts the returned LoadoutState as authoritative session state." }
+    {
+      "id": "loadout.experience-adoption",
+      "description": "An Experience explicitly adopts the returned LoadoutState as authoritative session state."
+    }
   ],
   "policies": [
-    { "id": "loadout.local-custody", "description": "An individual instance is either in the composed inventory or equipped, never both." },
-    { "id": "loadout.host-authority", "description": "GameSystems returns proposals; the Experience decides whether to adopt them." }
+    {
+      "id": "loadout.local-custody",
+      "description": "An individual instance is either in the composed inventory or equipped, never both."
+    },
+    {
+      "id": "loadout.host-authority",
+      "description": "GameSystems returns proposals; the Experience decides whether to adopt them."
+    }
   ],
   "invariants": [
-    { "id": "loadout.no-duplicate-custody", "description": "Creation rejects an instance ID present in both inventory and equipment." },
-    { "id": "loadout.atomic-transition", "description": "A failed equip or unequip returns the exact original LoadoutState without partial mutation.", "deterministic": true },
-    { "id": "loadout.instance-preservation", "description": "Successful equip and unequip preserve the same ItemInstance identity.", "deterministic": true }
+    {
+      "id": "loadout.no-duplicate-custody",
+      "description": "Creation rejects an instance ID present in both inventory and equipment."
+    },
+    {
+      "id": "loadout.atomic-transition",
+      "description": "A failed equip or unequip returns the exact original LoadoutState without partial mutation.",
+      "deterministic": true
+    },
+    {
+      "id": "loadout.instance-preservation",
+      "description": "Successful equip and unequip preserve the same ItemInstance identity.",
+      "deterministic": true
+    },
+    {
+      "id": "loadout.preview-no-adoption",
+      "description": "Preview is observational: it never mutates or adopts the Experience's authoritative state.",
+      "deterministic": true
+    }
   ],
   "fixtures": [
-    { "id": "loadout-atomicity-tests", "description": "Automated tests cover successful identity-preserving transitions and rejection without partial mutation.", "deterministic": true }
+    {
+      "id": "loadout-atomicity-tests",
+      "description": "Automated tests cover successful identity-preserving transitions and rejection without partial mutation.",
+      "deterministic": true
+    },
+    {
+      "id": "loadout-preview-tests",
+      "description": "Automated tests cover successful equip/unequip diffs, rejected previews, unchanged original state, and read-only identity snapshots.",
+      "deterministic": true
+    }
   ],
   "adoption": {
     "hostApprovalRequired": true,
-    "verification": ["Create a consistent inventory/equipment pair.", "Preview the operation through the immutable proposal API.", "Inspect diagnostics and resulting snapshots.", "Adopt the returned state explicitly."]
+    "verification": [
+      "Create a consistent inventory/equipment pair.",
+      "Preview the operation through the immutable proposal API.",
+      "Inspect diagnostics and resulting snapshots.",
+      "Adopt the returned state explicitly."
+    ]
   },
   "presentation": [
-    { "id": "loadout-diff-view", "description": "Consumers may visualize before/after inventory and slot occupancy as a proposal diff." }
+    {
+      "id": "loadout-diff-view",
+      "description": "Consumers may visualize before/after inventory and slot occupancy as a proposal diff."
+    },
+    {
+      "id": "loadout-preview-diff",
+      "description": "Consumers may show inventory capacity deltas and equipped item identity changes before explicit adoption."
+    }
   ]
 }

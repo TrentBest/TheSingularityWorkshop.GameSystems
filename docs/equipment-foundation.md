@@ -20,7 +20,7 @@ Equipment is modeled separately from item definitions and inventory custody. A s
 
 ## Atomic inventory/equipment loadout
 
-`LoadoutState` composes one `InventoryState` and one `EquipmentState`:
+`LoadoutState` composes one `InventoryState` and one `EquipmentState`. `LoadoutPreview` exposes a read-only before/after inspection of an equip or unequip proposal without adopting it:
 
 - Creation rejects an instance ID present in both inventory and equipment.
 - `TryEquipFromInventory` removes an identified instance from inventory and assigns that exact instance to a compatible equipment slot.
@@ -28,6 +28,9 @@ Equipment is modeled separately from item definitions and inventory custody. A s
 - Capacity, slot, and compatibility checks are part of the proposal. If any step fails, the original combined loadout is returned unchanged.
 - Definition-only assignments are not treated as physical inventory items and cannot be returned to inventory through the instance-aware path.
 - The Experience adopts the returned combined snapshot; GameSystems does not mutate the live session.
+- `LoadoutPreview.EquipFromInventory` and `UnequipToInventory` report success or the stable rejection diagnostic, original and proposed snapshots, inventory mass/volume before and after (including deltas), and sorted equipped instance IDs before and after.
+- A rejected preview exposes the unchanged original snapshot as its proposal and zero state deltas. The preview collections are defensive read-only snapshots.
+- Preview is inspection, not a reservation or commit. The Experience must still validate against its current authoritative state before adoption.
 
 ## Stable diagnostics
 
