@@ -1,0 +1,42 @@
+{
+  "schema": "singularity.gamesystem-recipe/1.0.0",
+  "id": "singularity.unit-composition",
+  "version": "1.0.0",
+  "name": "Unit Composition",
+  "maturity": "experimental",
+  "purpose": "Describe reusable unit identity, role, traits, skills, training, condition, morale, formation membership, and an associated loadout without taking ownership of Experience-specific unit rules.",
+  "tags": ["unit", "composition", "traits", "skills", "training", "loadout"],
+  "provides": ["unit-composition.identity", "unit-composition.capabilities", "unit-composition.condition", "unit-composition.morale", "unit-composition.formation"],
+  "requires": ["loadout.atomic-equip", "loadout.atomic-unequip"],
+  "owns": ["unit-composition.snapshot"],
+  "commands": [
+    { "id": "unit-composition.construct", "description": "Create an immutable unit composition snapshot after validating identity, role, normalized condition and morale, identifiers, and loadout presence.", "deterministic": true }
+  ],
+  "queries": [
+    { "id": "unit-composition.snapshot", "description": "Read normalized unit composition fields and the associated loadout snapshot." }
+  ],
+  "events": [],
+  "composition": [
+    { "id": "unit-composition.experience-adoption", "description": "An Experience maps its authoritative unit record into this generic snapshot and decides whether to adopt any separately proposed loadout changes." }
+  ],
+  "policies": [
+    { "id": "unit-composition.normalized-ranges", "description": "Condition and morale are decimal values in the inclusive range zero through one; their meaning and gameplay effects are defined by the consuming Experience." },
+    { "id": "unit-composition.identifier-normalization", "description": "Trait, skill, and training identifiers are trimmed, ordinally de-duplicated, and ordinally sorted." },
+    { "id": "unit-composition.world-authority", "description": "Campaign membership, recruitment, formation legality, combat, balance, and persistence remain Experience or host responsibilities." }
+  ],
+  "invariants": [
+    { "id": "unit-composition.required-identity", "description": "Unit identity and role are required." },
+    { "id": "unit-composition.normalized-condition", "description": "Condition and morale must remain within the inclusive normalized range [0, 1].", "deterministic": true },
+    { "id": "unit-composition.immutable-snapshot", "description": "Composition collections are defensive, read-only snapshots.", "deterministic": true }
+  ],
+  "fixtures": [
+    { "id": "unit-composition-contract-tests", "description": "Automated tests cover normalization, defensive snapshots, optional formation membership, and invalid range/identity rejection.", "deterministic": true }
+  ],
+  "adoption": {
+    "hostApprovalRequired": true,
+    "verification": ["Map Experience-owned unit fields into stable identifiers.", "Confirm the Experience's condition and morale interpretation before use.", "Attach the Experience-approved LoadoutState snapshot.", "Keep combat and formation legality in the Experience."]
+  },
+  "presentation": [
+    { "id": "unit-composition-inspector", "description": "Consumers may visualize unit role, traits, skills, training, condition, morale, formation, and loadout as separate inspectable facets." }
+  ]
+}
