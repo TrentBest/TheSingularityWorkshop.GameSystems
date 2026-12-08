@@ -12,7 +12,7 @@ public sealed class RecipeManifestValidatorTests
     [Fact]
     public void Every_checked_in_recipe_manifest_satisfies_the_contract()
     {
-        Assert.Equal(3, ManifestPaths.Length);
+        Assert.Equal(4, ManifestPaths.Length);
 
         foreach (var path in ManifestPaths)
         {
