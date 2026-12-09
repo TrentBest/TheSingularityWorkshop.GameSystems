@@ -42,6 +42,24 @@ A Warlords unit may eventually compose identity, role, traits, skills/training, 
 
 This is an intended integration boundary, not an implemented GameSystems-to-Experiences runtime integration. Do not add an Experiences dependency to the GameSystems library.
 
+## Workshop-improved Warlords: linked surface and underground realms
+
+The intended expanded Warlords Experience is not a cosmetic variant of the first playable. It adds a **linked underground realm** alongside the original surface kingdom campaign. The underground realm has its own territories and realm-exclusive units. It is a distinct strategic layer connected to the surface campaign, not a second unrelated match and not a shared recruitment pool by default.
+
+**Authority stays with Experiences/Warlords.** Warlords defines the realm graph, entrances/connections, access and transition rules, territory ownership, unit availability, recruitment, movement between realms, campaign consequences, balance, and any victory implications. The initial four-kingdom surface map remains the foundation; the underground layer expands that campaign rather than replacing it.
+
+**GameSystems' reusable contribution:** each surface or underground unit can be represented through the same generic `UnitCompositionState` and `LoadoutState` contracts. The Experience supplies stable unit identity and role, then maps realm-specific unit definitions, traits, training, condition, morale, and loadout into the generic snapshot. Distinct unit identities and Experience-owned definitions preserve realm exclusivity. GameSystems must not add a Warlords `Realm`, underground map, entrance, faction, recruitment, or campaign policy to its generic mechanics model.
+
+The adapter and its tests should prove:
+- surface and underground units both map to the same generic composition contract;
+- realm-exclusive units retain distinct stable identities and cannot be silently treated as surface recruitment options;
+- equipment, carried inventory, and loadout proposals remain local to the unit snapshot unless Warlords explicitly defines a transfer rule;
+- an accepted loadout/composition proposal is still only a proposal until Warlords validates and adopts it;
+- a realm transition is a Warlords campaign action, not an inventory transfer or GameSystems state mutation;
+- deterministic fixtures cover both realms and at least one cross-realm connection without duplicating campaign rules in GameSystems.
+
+This is a product-direction and integration acceptance note, not a claim that the underground realm or its adapter is implemented. The current GameSystems unit snapshot has no realm field by design: realm membership is campaign context owned by Warlords.
+
 ## First proving sequence
 
 1. Define a concrete Warlords unit fixture in the Experience that consumes GameSystems without moving Warlords rules into GameSystems.
