@@ -23,6 +23,21 @@ The first local custody/loadout vertical slice is now implemented. Inventory can
 - [ ] Add deterministic fixtures for valid and invalid compositions.
 - [ ] Prove that rejected proposals do not partially mutate state.
 
+## Warlords expansion: Workshop-improved linked realms
+
+The Warlords consumer target now includes a linked underground realm that expands the original surface four-kingdom campaign. The underground realm is to have its own territories and realm-exclusive units. Experiences/Warlords owns the realm graph, access/transition rules, recruitment, unit availability, cross-realm movement, balance, and campaign consequences.
+
+GameSystems remains realm-neutral. Surface and underground units should both use the same generic `UnitCompositionState` / `LoadoutState` contracts through an Experience-owned adapter; realm identity and exclusivity stay in Warlords. Do not add underground map, portal, faction, recruitment, or campaign rules to this library.
+
+- [ ] Keep the original surface campaign as the first playable baseline.
+- [ ] Define the linked underground realm and its connections in Experiences/Warlords.
+- [ ] Define underground-only unit identities and recruitment/access policy in Experiences/Warlords.
+- [ ] Prove surface and underground unit mappings against the same GameSystems composition/loadout contracts.
+- [ ] Add deterministic Experience fixtures for realm-exclusive units and at least one cross-realm action.
+- [ ] Keep realm transitions and campaign adoption authoritative in Warlords; GameSystems returns only bounded mechanics proposals.
+
+See [Warlords consumer boundary](warlords-consumer-boundary.md) for the full ownership and acceptance contract. These are planned Experience features, not current GameSystems capabilities.
+
 ## Planned: game-playing / turn-based mechanics
 
 Hermit's checkers match is a practical motivation for this direction. A compact board-game fixture can test whether mechanics are sufficiently explicit for both human interfaces and agents.
