@@ -18,6 +18,10 @@ This type is a data contract, not a Warlords rules engine. It does not recruit u
 
 Condition and morale are normalized storage values only. Their semantic interpretation and effects must be defined by the consuming Experience. Derived statistics and provenance traces are not implemented by this slice.
 
+## Multi-realm Experience use
+
+The composition contract is intentionally realm-neutral. A consuming Experience may compose units from multiple connected realms using the same snapshot shape, with stable identities and roles supplied by that Experience. For the planned Workshop-improved Warlords campaign, surface and underground units should both map through `UnitCompositionState` and its associated loadout; Warlords retains realm membership, exclusive-unit availability, cross-realm movement, and campaign adoption. No generic realm field or Warlords-specific rules are added here.
+
 ## Recipe and proof
 
 The machine-readable contract is [`unit-composition.recipe.json`](../recipes/unit-composition.recipe.json). Deterministic contract tests live in `tests/SingularityWorkshop.GameSystems.Tests/Composition/UnitCompositionStateTests.cs`.
