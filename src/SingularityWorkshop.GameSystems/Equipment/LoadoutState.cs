@@ -73,6 +73,50 @@ public sealed class LoadoutState
     }
 
     /// <summary>
+    /// Proposes wear against an identified item wherever it currently resides in this
+    /// loadout. The replacement is adopted into a new inventory or equipment snapshot;
+    /// rejection preserves the exact original loadout.
+    /// </summary>
+    public LoadoutChangeResult TryApplyWear(string instanceId, decimal amount)
+    {
+        if (string.IsNullOrWhiteSpace(instanceId))
+            return LoadoutChangeResult.Rejected(this, "loadout.item-instance-id.invalid");
+
+        var normalizedId = instanceId.Trim();
+        var inventoryItem = Inventory.Instances.FirstOrDefault(item =>
+            string.Equals(item.Id, normalizedId, StringComparison.Ordinal));
+        if (inventoryItem is not null)
+        {
+            var wear = inventoryItem.TryApplyWear(amount);
+            if (!wear.Succeeded)
+                return LoadoutChangeResult.Rejected(this, wear.DiagnosticCode!);
+
+            var replacement = Inventory.TryReplaceInstance(wear.Instance);
+            if (!replacement.Succeeded)
+                return LoadoutChangeResult.Rejected(this, replacement.DiagnosticCode!);
+
+            return LoadoutChangeResult.Accepted(new LoadoutState(replacement.State, Equipment));
+        }
+
+        var equipmentItem = Equipment.InstanceAssignments.FirstOrDefault(assignment =>
+            string.Equals(assignment.Item.Id, normalizedId, StringComparison.Ordinal));
+        if (equipmentItem is not null)
+        {
+            var wear = equipmentItem.Item.TryApplyWear(amount);
+            if (!wear.Succeeded)
+                return LoadoutChangeResult.Rejected(this, wear.DiagnosticCode!);
+
+            var replacement = Equipment.TryReplaceInstance(wear.Instance);
+            if (!replacement.Succeeded)
+                return LoadoutChangeResult.Rejected(this, replacement.DiagnosticCode!);
+
+            return LoadoutChangeResult.Accepted(new LoadoutState(Inventory, replacement.State));
+        }
+
+        return LoadoutChangeResult.Rejected(this, "loadout.item-instance.not-found");
+    }
+
+    /// <summary>
     /// Atomically removes an identity-aware equipment assignment and returns that
     /// exact item instance to inventory. Capacity failure leaves the item equipped.
     /// </summary>
