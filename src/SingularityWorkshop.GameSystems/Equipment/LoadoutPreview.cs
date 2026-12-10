@@ -46,6 +46,14 @@ public sealed class LoadoutPreview
         return new LoadoutPreview(loadout, loadout.TryEquipFromInventory(slotId, instanceId));
     }
 
+    /// <summary>Previews applying wear to an identified carried or equipped item without adopting the proposal.</summary>
+    public static LoadoutPreview ApplyWear(
+        LoadoutState loadout, string instanceId, decimal amount)
+    {
+        ArgumentNullException.ThrowIfNull(loadout);
+        return new LoadoutPreview(loadout, loadout.TryApplyWear(instanceId, amount));
+    }
+
     /// <summary>Previews returning an identified equipment assignment to inventory.</summary>
     public static LoadoutPreview UnequipToInventory(LoadoutState loadout, string slotId)
     {
