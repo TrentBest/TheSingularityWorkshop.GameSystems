@@ -4,19 +4,21 @@
   "version": "1.0.0",
   "name": "Inventory",
   "maturity": "experimental",
-  "purpose": "Own local item quantities, identified item custody, and aggregate mass and volume capacity.",
-  "tags": ["items", "inventory", "capacity", "custody"],
-  "provides": ["inventory.item-definition", "inventory.storage", "inventory.instances", "inventory.capacity", "inventory.transfer"],
+  "purpose": "Own local item quantities, identified item custody, item descriptors, and aggregate mass and volume capacity.",
+  "tags": ["items", "inventory", "capacity", "custody", "durability"],
+  "provides": ["inventory.item-definition", "inventory.item-metadata", "inventory.item-durability", "inventory.storage", "inventory.instances", "inventory.capacity", "inventory.transfer"],
   "requires": [],
-  "owns": ["inventory.stacks", "inventory.instances", "inventory.capacity"],
+  "owns": ["inventory.stacks", "inventory.instances", "inventory.capacity", "inventory.item-condition"],
   "commands": [
     { "id": "inventory.add-stack", "description": "Propose adding a fungible item quantity.", "diagnostic": "inventory.capacity.mass-exceeded" },
     { "id": "inventory.add-instance", "description": "Propose adding one identified item instance.", "diagnostic": "inventory.item-instance.duplicate" },
+    { "id": "inventory.apply-wear", "description": "Propose an immutable durability reduction for one identified instance; the Experience explicitly adopts the returned replacement.", "diagnostic": "inventory.item-instance.wear.invalid", "deterministic": true },
     { "id": "inventory.transfer", "description": "Propose transferring a stack quantity or identified instance between distinct inventory snapshots.", "diagnostic": "inventory.transfer.destination.capacity.mass-exceeded", "deterministic": true }
   ],
   "queries": [
     { "id": "inventory.capacity", "description": "Read current and remaining mass and volume capacity." },
-    { "id": "inventory.contents", "description": "Read stack quantities and individually identified instances in stable insertion order." }
+    { "id": "inventory.contents", "description": "Read stack quantities and individually identified instances in stable insertion order." },
+    { "id": "inventory.item-metadata", "description": "Read optional material identity, maximum/current durability, semantic tags, and immutable numeric functional properties without applying Experience-specific meaning." }
   ],
   "events": [],
   "composition": [
@@ -24,21 +26,34 @@
   ],
   "policies": [
     { "id": "inventory.capacity.mass-volume", "description": "Stacks and individual instances share one aggregate mass and volume budget." },
-    { "id": "inventory.identity.local", "description": "Instance identity is unique within a snapshot; global issuance and ownership are host responsibilities." }
+    { "id": "inventory.identity.local", "description": "Instance identity is unique within a snapshot; global issuance and ownership are host responsibilities." },
+    { "id": "inventory.item-metadata.descriptive", "description": "Material IDs and functional properties are data only; Experience-owned rules determine their effects." },
+    { "id": "inventory.durability.proposal", "description": "Wear returns a replacement immutable instance with preserved identity; the Experience owns adoption, repair, and breakage policy." }
   ],
   "invariants": [
     { "id": "inventory.positive-quantity", "description": "Stack quantities must be positive integers." },
     { "id": "inventory.capacity-bounded", "description": "Accepted contents never exceed either configured capacity." },
-    { "id": "inventory.transfer-atomic", "description": "A rejected transfer preserves both original snapshots; an accepted instance transfer preserves the instance identity.", "deterministic": true }
+    { "id": "inventory.definition-consistent", "description": "An item identifier cannot be reused with conflicting material, durability, or functional-property metadata." },
+    { "id": "inventory.durability-bounded", "description": "Tracked current durability remains between zero and the definition maximum." },
+    { "id": "inventory.transfer-atomic", "description": "A rejected transfer preserves both original snapshots; an accepted instance transfer preserves the instance identity.", "deterministic": true },
+    { "id": "inventory.wear-immutable", "description": "Wear returns a replacement instance with the same ID and never mutates the original.", "deterministic": true }
   ],
   "fixtures": [
-    { "id": "inventory.capacity-and-transfer-tests", "description": "Automated tests cover stack and instance capacity, duplicate identity, transfer success, and rejected-transfer immutability.", "deterministic": true }
+    { "id": "inventory.capacity-and-transfer-tests", "description": "Automated tests cover stack and instance capacity, duplicate identity, transfer success, and rejected-transfer immutability.", "deterministic": true },
+    { "id": "inventory.item-metadata-and-durability-tests", "description": "Automated tests cover material and functional metadata normalization, definition conflicts, bounded durability, and immutable wear proposals.", "deterministic": true }
   ],
   "adoption": {
     "hostApprovalRequired": true,
-    "verification": ["Validate item definitions and capacity at construction.", "Check structured operation diagnostics.", "Adopt returned immutable snapshots explicitly in the Experience."]
+    "verification": [
+      "Validate item definitions and capacity at construction.",
+      "Read descriptive material and functional-property values without assuming their game-specific effects.",
+      "Propose wear and explicitly adopt the returned instance replacement when authorized.",
+      "Check structured operation diagnostics.",
+      "Adopt returned immutable inventory snapshots explicitly in the Experience."
+    ]
   },
   "presentation": [
-    { "id": "inventory.capacity-meter", "description": "Consumers may visualize current and remaining mass and volume without changing functional state." }
+    { "id": "inventory.capacity-meter", "description": "Consumers may visualize current and remaining mass and volume without changing functional state." },
+    { "id": "inventory.item-condition", "description": "Consumers may display material identity, functional descriptors, and current versus maximum durability as read-only item inspection." }
   ]
 }
