@@ -15,7 +15,8 @@ Equipment is modeled separately from item definitions and inventory custody. A s
 - Identity-aware assignments retain an `ItemInstance` reference and its stable instance ID.
 - One instance ID cannot be assigned to more than one equipment slot in the same snapshot.
 - Definition-level and identity-aware assignments share slot-occupancy rules; neither can overwrite the other.
-- Equipping and unequipping produce new immutable snapshots.
+- Equipping, unequipping, and replacing the condition of an identified equipped instance produce new immutable snapshots.
+- `TryReplaceInstance` accepts only the same stable instance ID and an equivalent item definition; it preserves the occupied slot.
 - Rejected changes return the exact original snapshot with a stable diagnostic code.
 
 ## Atomic inventory/equipment loadout
@@ -25,6 +26,7 @@ Equipment is modeled separately from item definitions and inventory custody. A s
 - Creation rejects an instance ID present in both inventory and equipment.
 - `TryEquipFromInventory` removes an identified instance from inventory and assigns that exact instance to a compatible equipment slot.
 - `TryUnequipToInventory` removes an identity-aware equipment assignment and returns the same instance to inventory.
+- `TryApplyWear` applies a wear proposal to an identified item whether it is carried or equipped; the resulting immutable replacement remains in the same collection/slot.
 - Capacity, slot, and compatibility checks are part of the proposal. If any step fails, the original combined loadout is returned unchanged.
 - Definition-only assignments are not treated as physical inventory items and cannot be returned to inventory through the instance-aware path.
 - The Experience adopts the returned combined snapshot; GameSystems does not mutate the live session.
