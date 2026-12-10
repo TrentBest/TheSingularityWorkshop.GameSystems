@@ -1,18 +1,24 @@
 # Inventory foundation
 
-**Status:** definition stacks, individual item custody, capacity accounting, and atomic transfers implemented
+**Status:** definition stacks, identified item custody, shared capacity accounting, atomic transfers, item material/functional metadata, and immutable durability proposals implemented
 
 Inventory stores two deliberately distinct forms of content:
 
 - Fungible quantities of an `ItemDefinition`, represented by `InventoryStack`.
 - Individually identified objects, represented by `ItemInstance`.
 
-Both forms share the same mass and volume capacity budget. An individual instance retains its stable ID when removed, transferred, and equipped. Instance identity does not itself establish persistent-world ownership or provenance.
+Both forms share the same mass and volume capacity budget. An individual instance retains its stable ID when removed, transferred, and equipped.
+
+## Item definition and instance
+
+- `ItemDefinition` describes a kind of item: stable identifier, display name, unit mass, unit volume, semantic tags, optional material identifier, optional maximum durability, and immutable named decimal functional properties.
+- Material identifiers and functional property values are descriptive inputs. GameSystems does not decide that a material changes damage, armor, resistance, or any other game outcome; those semantics belong to an Experience-owned rule.
+- `ItemInstance` identifies one particular item and references its definition. When durability is configured, each instance begins at the definition's maximum durability unless an explicit current value is supplied.
+- `TryApplyWear` returns a replacement immutable instance with the same stable identity and reduced durability. Wear clamps at zero. It rejects non-positive wear and definitions that do not track durability.
+- Durability is condition data, not repair policy, ownership, provenance history, or persistence. The Experience decides when to adopt the replacement instance and how condition affects its own rules.
 
 ## Ownership
 
-- `ItemDefinition` describes a kind of item: stable identifier, display name, unit mass, unit volume, and semantic tags.
-- `ItemInstance` identifies one particular item and references its definition. It carries no owner, durability, provenance history, or persistence semantics.
 - `InventoryCapacity` defines aggregate mass and volume limits.
 - `InventoryState` owns the local quantities and instances currently held and derives current and remaining capacity.
 - `TryAddInstance` and `TryRemoveInstance` return immutable inventory snapshots.
@@ -25,35 +31,30 @@ Both forms share the same mass and volume capacity budget. An individual instanc
 
 1. Item definition identifiers and names are required.
 2. Unit mass and volume must be positive.
-3. Inventory capacity limits must be positive.
-4. Stack quantities must be positive.
-5. A single inventory cannot silently accept conflicting definitions with the same item identifier.
-6. Instance IDs must be unique within one inventory snapshot.
-7. Two instances may share a definition ID but must have distinct instance IDs.
-8. Both stacks and individual instances count against aggregate mass and volume capacity.
-9. A transfer requires distinct source and destination snapshots.
-10. Destination capacity and duplicate-instance conflicts are checked before either transfer result is accepted.
-11. A rejected transfer returns the exact original source and destination snapshots; there is no partial mutation.
-12. A successful instance transfer preserves the same `ItemInstance` object and ID in the destination snapshot.
+3. Optional maximum durability must be positive; current instance durability is bounded by zero and that maximum.
+4. Functional property identifiers are nonblank and unique within a definition; values use decimal arithmetic and are exposed read-only.
+5. Inventory capacity limits must be positive.
+6. Stack quantities must be positive.
+7. A single inventory cannot silently accept conflicting definitions with the same item identifier; material, durability limit, and functional properties participate in definition equivalence.
+8. Instance IDs must be unique within one inventory snapshot.
+9. Both stacks and individual instances count against aggregate mass and volume capacity.
+10. A rejected transfer returns the exact original source and destination snapshots; there is no partial mutation.
+11. A successful instance transfer preserves the same `ItemInstance` reference and ID in the destination snapshot.
+12. A wear proposal preserves the instance ID, returns a new instance, and never mutates the original.
 
-All quantities use decimal arithmetic for capacity calculations and integer counts for stack quantities. Ordering is stable by insertion order; tags are normalized, de-duplicated, and ordinally sorted.
+Tags and functional-property keys are normalized and ordinally sorted. Capacity and functional-property calculations use `decimal`.
 
-## Instance diagnostics
+## Stable durability diagnostics
 
 | Code | Meaning |
 |---|---|
-| `inventory.item-instance.duplicate` | This instance ID is already present in the inventory. |
-| `inventory.item-instance-id.invalid` | The requested instance ID was blank. |
-| `inventory.item-instance.not-found` | No instance with that ID exists in the inventory. |
-| `inventory.transfer.item-instance.not-found` | The source inventory does not contain the requested instance. |
-| `inventory.transfer.destination.item-instance.duplicate` | The destination already contains that instance ID. |
-| `inventory.transfer.destination.capacity.mass-exceeded` | Destination mass capacity would be exceeded. |
-| `inventory.transfer.destination.capacity.volume-exceeded` | Destination volume capacity would be exceeded. |
+| `inventory.item-instance.wear.invalid` | Wear must be greater than zero. |
+| `inventory.item-instance.durability.not-tracked` | The item definition has no durability limit. |
 
-## Current boundary
+## Deliberate limits
 
-This is local inventory custody, not a global ownership registry. It does not mint finite-world issuance, record previous owners, enforce cross-server uniqueness, or decide combat capture/transfer policy. Those belong to an authoritative Experience/host contract. The GalacticWar Experience's candidate identity/provenance design motivates these concerns but explicitly leaves those rules unresolved.
+This is local inventory custody, not a global ownership registry. It does not mint finite-world issuance, record previous owners, enforce cross-server uniqueness, or decide combat capture/transfer policy. It also does not apply functional properties to derived stats, define material simulation, repair items, or decide breakage consequences. Those require explicit Experience-owned rules and deterministic fixtures.
 
-`LoadoutState` composes the inventory and equipment snapshots. It prevents one individual instance from being simultaneously held in inventory and equipped, and returns both new snapshots only when the complete operation succeeds. A failed equip, unequip, or capacity check returns the original loadout unchanged.
+`LoadoutState` composes inventory and equipment snapshots. It prevents one individual instance from being simultaneously held in inventory and equipped, and returns both new snapshots only when the complete operation succeeds. A failed equip, unequip, or capacity check returns the original loadout unchanged.
 
-Transfers and loadout changes are proposals over immutable snapshots, not immediate side effects. The Experience remains responsible for adopting the accepted result.
+Transfers, wear, and loadout changes are proposals over immutable snapshots, not immediate side effects. The Experience remains responsible for adopting the accepted result.
