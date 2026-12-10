@@ -1,6 +1,6 @@
 # Inventory foundation
 
-**Status:** definition stacks, identified item custody, shared capacity accounting, atomic transfers, item material/functional metadata, and immutable durability proposals implemented
+**Status:** definition stacks, identified item custody, shared capacity accounting, atomic transfers, item material/functional metadata, and atomic loadout condition transitions implemented
 
 Inventory stores two deliberately distinct forms of content:
 
@@ -15,7 +15,9 @@ Both forms share the same mass and volume capacity budget. An individual instanc
 - Material identifiers and functional property values are descriptive inputs. GameSystems does not decide that a material changes damage, armor, resistance, or any other game outcome; those semantics belong to an Experience-owned rule.
 - `ItemInstance` identifies one particular item and references its definition. When durability is configured, each instance begins at the definition's maximum durability unless an explicit current value is supplied.
 - `TryApplyWear` returns a replacement immutable instance with the same stable identity and reduced durability. Wear clamps at zero. It rejects non-positive wear and definitions that do not track durability.
-- Durability is condition data, not repair policy, ownership, provenance history, or persistence. The Experience decides when to adopt the replacement instance and how condition affects its own rules.
+- `InventoryState.TryReplaceInstance` adopts a replacement only when the stable ID and complete item definition match the existing instance.
+- `LoadoutState.TryApplyWear` composes the wear proposal with an inventory or equipment replacement, preserving the equipment slot when the item is equipped. Rejection returns the exact original loadout.
+- Durability is condition data, not repair policy, ownership, provenance history, or persistence. The Experience decides when to adopt the returned loadout and how condition affects its own rules.
 
 ## Ownership
 
