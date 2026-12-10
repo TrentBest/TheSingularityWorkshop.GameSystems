@@ -133,4 +133,65 @@ public sealed class LoadoutStateTests
         Assert.Same(loadout, result.State);
         Assert.Single(result.State.Equipment.Assignments);
     }
+
+    [Fact]
+    public void TryApplyWear_ReplacesCarriedItemInNewLoadoutSnapshot()
+    {
+        var definition = new ItemDefinition(
+            "weapon.sword", "Sword", 3m, 2m, ["weapon"], maximumDurability: 20m);
+        var item = new ItemInstance("sword-001", definition);
+        var inventory = InventoryState.Empty(new InventoryCapacity(10m, 10m))
+            .TryAddInstance(item).State;
+        var loadout = LoadoutState.Create(inventory, EmptyEquipment());
+
+        var result = loadout.TryApplyWear("sword-001", 5m);
+
+        Assert.True(result.Succeeded);
+        var replacement = Assert.Single(result.State.Inventory.Instances);
+        Assert.NotSame(item, replacement);
+        Assert.Equal(item.Id, replacement.Id);
+        Assert.Equal(15m, replacement.CurrentDurability);
+        Assert.Equal(20m, Assert.Single(loadout.Inventory.Instances).CurrentDurability);
+    }
+
+    [Fact]
+    public void TryApplyWear_ReplacesEquippedItemAndPreservesItsSlot()
+    {
+        var definition = new ItemDefinition(
+            "weapon.sword", "Sword", 3m, 2m, ["weapon"], maximumDurability: 20m);
+        var item = new ItemInstance("sword-001", definition);
+        var equipment = EmptyEquipment().TryEquipInstance("hand.main", item).State;
+        var loadout = LoadoutState.Create(
+            InventoryState.Empty(new InventoryCapacity(10m, 10m)), equipment);
+
+        var result = loadout.TryApplyWear("sword-001", 7m);
+
+        Assert.True(result.Succeeded);
+        var assignment = Assert.Single(result.State.Equipment.InstanceAssignments);
+        Assert.Equal("hand.main", assignment.SlotId);
+        Assert.NotSame(item, assignment.Item);
+        Assert.Equal(item.Id, assignment.Item.Id);
+        Assert.Equal(13m, assignment.Item.CurrentDurability);
+        Assert.Same(item, Assert.Single(loadout.Equipment.InstanceAssignments).Item);
+    }
+
+    [Fact]
+    public void TryApplyWear_RejectsUnknownOrUntrackedItemsWithoutChangingLoadout()
+    {
+        var item = new ItemInstance("ore-001",
+            new ItemDefinition("ore.iron", "Iron Ore", 2m, 1m));
+        var inventory = InventoryState.Empty(new InventoryCapacity(10m, 10m))
+            .TryAddInstance(item).State;
+        var loadout = LoadoutState.Create(inventory, EmptyEquipment());
+
+        var unknown = loadout.TryApplyWear("missing", 1m);
+        var untracked = loadout.TryApplyWear("ore-001", 1m);
+
+        Assert.False(unknown.Succeeded);
+        Assert.Equal("loadout.item-instance.not-found", unknown.DiagnosticCode);
+        Assert.Same(loadout, unknown.State);
+        Assert.False(untracked.Succeeded);
+        Assert.Equal("inventory.item-instance.durability.not-tracked", untracked.DiagnosticCode);
+        Assert.Same(loadout, untracked.State);
+    }
 }
