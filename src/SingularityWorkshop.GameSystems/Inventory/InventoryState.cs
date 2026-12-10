@@ -115,6 +115,28 @@ public sealed class InventoryState
     }
 
     /// <summary>
+    /// Replaces an existing instance with a condition-updated instance of the same
+    /// definition and identity. This is used to adopt immutable wear proposals.
+    /// </summary>
+    public InventoryAddResult TryReplaceInstance(ItemInstance replacement)
+    {
+        ArgumentNullException.ThrowIfNull(replacement);
+
+        var index = _instances.ToList().FindIndex(existing =>
+            string.Equals(existing.Id, replacement.Id, StringComparison.Ordinal));
+        if (index < 0)
+            return InventoryAddResult.Rejected(this, "inventory.item-instance.not-found");
+
+        var existing = _instances[index];
+        if (!existing.Definition.HasSameDefinition(replacement.Definition))
+            return InventoryAddResult.Rejected(this, "inventory.item-definition.conflict");
+
+        var updated = _instances.ToArray();
+        updated[index] = replacement;
+        return InventoryAddResult.Accepted(new InventoryState(Capacity, _stacks, updated));
+    }
+
+    /// <summary>
     /// Adds one individually identified item. Instance IDs must be unique within
     /// this inventory snapshot; mass and volume count against the same capacity as stacks.
     /// </summary>
