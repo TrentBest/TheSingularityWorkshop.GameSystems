@@ -140,6 +140,28 @@ public sealed class EquipmentState
             _instanceAssignments.Append(new EquipmentInstanceAssignment(slot.Id, item))));
     }
 
+    /// <summary>
+    /// Replaces an equipped instance with a condition-updated instance of the same
+    /// definition and identity, preserving its equipment slot.
+    /// </summary>
+    public EquipmentChangeResult TryReplaceInstance(Inventory.ItemInstance replacement)
+    {
+        ArgumentNullException.ThrowIfNull(replacement);
+
+        var index = _instanceAssignments.ToList().FindIndex(assignment =>
+            string.Equals(assignment.Item.Id, replacement.Id, StringComparison.Ordinal));
+        if (index < 0)
+            return EquipmentChangeResult.Rejected(this, "equipment.item-instance.not-found");
+
+        var existing = _instanceAssignments[index];
+        if (!existing.Item.Definition.HasSameDefinition(replacement.Definition))
+            return EquipmentChangeResult.Rejected(this, "inventory.item-definition.conflict");
+
+        var updated = _instanceAssignments.ToArray();
+        updated[index] = new EquipmentInstanceAssignment(existing.SlotId, replacement);
+        return EquipmentChangeResult.Accepted(new EquipmentState(_slots, _assignments, updated));
+    }
+
     public EquipmentChangeResult TryUnequip(string slotId)
     {
         if (string.IsNullOrWhiteSpace(slotId))
