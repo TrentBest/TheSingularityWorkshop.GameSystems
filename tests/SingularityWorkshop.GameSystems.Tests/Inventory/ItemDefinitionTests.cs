@@ -24,10 +24,10 @@ public sealed class ItemDefinitionTests
         Assert.Equal("weapon.sword", definition.Id);
         Assert.Equal("iron", definition.MaterialId);
         Assert.Equal(100m, definition.MaximumDurability);
-        Assert.Equal(["weapon"], definition.Tags);
+        Assert.Equal(new[] { "weapon" }, definition.Tags);
         Assert.Equal(12m, definition.FunctionalProperties["damage"]);
         Assert.Equal(2m, definition.FunctionalProperties["reach"]);
-        Assert.Equal(["damage", "reach"], definition.FunctionalProperties.Keys);
+        Assert.Equal(new[] { "damage", "reach" }, definition.FunctionalProperties.Keys);
     }
 
     [Fact]
