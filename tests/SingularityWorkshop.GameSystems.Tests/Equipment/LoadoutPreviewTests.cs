@@ -84,4 +84,41 @@ public sealed class LoadoutPreviewTests
         Assert.Empty(preview.EquippedInstanceIdsBefore);
         Assert.Equal(new[] { sword.Id }, preview.EquippedInstanceIdsAfter);
     }
+
+    [Fact]
+    public void WearPreview_ExposesConditionReplacementWithoutAdoptingProposal()
+    {
+        var definition = new ItemDefinition(
+            "weapon.sword", "Sword", 3m, 2m, ["weapon"], maximumDurability: 20m);
+        var sword = new ItemInstance("sword-001", definition);
+        var loadout = LoadoutState.Create(
+            InventoryState.Empty(new InventoryCapacity(10m, 10m)).TryAddInstance(sword).State,
+            EmptyEquipment());
+
+        var preview = LoadoutPreview.ApplyWear(loadout, sword.Id, 5m);
+
+        Assert.True(preview.Succeeded);
+        Assert.Same(loadout, preview.Original);
+        Assert.NotSame(loadout, preview.Proposed);
+        Assert.Equal(15m, Assert.Single(preview.Proposed.Inventory.Instances).CurrentDurability);
+        Assert.Equal(20m, Assert.Single(loadout.Inventory.Instances).CurrentDurability);
+        Assert.Equal(0m, preview.InventoryMassDelta);
+        Assert.Empty(preview.EquippedInstanceIdsAfter);
+    }
+
+    [Fact]
+    public void RejectedWearPreview_PreservesOriginalLoadout()
+    {
+        var sword = new ItemInstance("sword-001", Sword());
+        var loadout = LoadoutState.Create(
+            InventoryState.Empty(new InventoryCapacity(10m, 10m)).TryAddInstance(sword).State,
+            EmptyEquipment());
+
+        var preview = LoadoutPreview.ApplyWear(loadout, sword.Id, 1m);
+
+        Assert.False(preview.Succeeded);
+        Assert.Equal("inventory.item-instance.durability.not-tracked", preview.DiagnosticCode);
+        Assert.Same(loadout, preview.Proposed);
+        Assert.Same(sword, Assert.Single(preview.Proposed.Inventory.Instances));
+    }
 }
