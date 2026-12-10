@@ -2,13 +2,15 @@
 
 ## Active: Experience-backed equipment and unit composition
 
-The local custody/loadout foundation is implemented. Inventory holds fungible definition quantities and individually identified instances under one capacity budget. Loadout composes inventory and equipment snapshots and proposes equip/unequip as atomic immutable transitions. Item definitions now also carry optional material identity, maximum durability, and named numeric functional descriptors; individual instances expose bounded current durability and immutable wear proposals.
+The local custody/loadout foundation is implemented. Inventory holds fungible definition quantities and individually identified instances under one capacity budget. Loadout composes inventory and equipment snapshots and proposes equip/unequip as atomic immutable transitions. Item definitions now also carry optional material identity, maximum durability, and named numeric functional descriptors; individual instances expose bounded current durability and immutable wear proposals. `LoadoutState.TryApplyWear` now adopts a replacement instance into either inventory or equipment atomically, preserving equipped slot identity.
 
 - [x] Define and review the recipe contract and manifest shape.
 - [x] Resolve recipe catalog capability requirements and reject missing or ambiguous providers.
 - [x] Implement item definitions and stable individual item identity (`ItemInstance`).
 - [x] Implement optional material identity and immutable numeric functional-property descriptors.
 - [x] Implement optional per-instance durability and immutable wear proposals.
+- [x] Implement identity- and definition-checked instance replacement in inventory/equipment.
+- [x] Implement atomic loadout wear adoption for carried and equipped instances.
 - [x] Include material, durability limit, and functional properties in item-definition identity consistency checks.
 - [x] Implement inventory capacity accounting for both stacks and individual instances.
 - [x] Implement atomic quantity and instance transfers between inventory snapshots.
