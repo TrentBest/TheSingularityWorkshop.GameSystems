@@ -54,6 +54,11 @@
       "description": "Propose wear against a carried or equipped identified instance and atomically replace it in the same inventory/equipment location; preserve slot and item identity.",
       "diagnostic": "loadout.item-instance.not-found",
       "deterministic": true
+    },
+    {
+      "id": "loadout.preview-wear",
+      "description": "Inspect a carried/equipped wear proposal and its proposed replacement snapshot without adopting it.",
+      "deterministic": true
     }
   ],
   "queries": [
@@ -64,6 +69,10 @@
     {
       "id": "loadout.preview-diff",
       "description": "Read the original and proposed loadout snapshots, inventory deltas, equipped instance identity sets, and diagnostic."
+    },
+    {
+      "id": "loadout.preview-condition-diff",
+      "description": "Read the original and proposed item condition, stable identity, location, and any rejection diagnostic."
     }
   ],
   "events": [],
