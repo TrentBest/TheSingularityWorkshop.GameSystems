@@ -15,7 +15,8 @@
     "loadout.atomic-equip",
     "loadout.atomic-unequip",
     "loadout.identity-preservation",
-    "loadout.preview"
+    "loadout.preview",
+    "loadout.condition-transition"
   ],
   "requires": [
     "inventory.instances",
@@ -47,6 +48,12 @@
       "id": "loadout.preview-unequip",
       "description": "Inspect an atomic unequip proposal with before/after inventory mass, volume, equipped instance identities, and any rejection diagnostic; does not adopt state.",
       "deterministic": true
+    },
+    {
+      "id": "loadout.apply-wear",
+      "description": "Propose wear against a carried or equipped identified instance and atomically replace it in the same inventory/equipment location; preserve slot and item identity.",
+      "diagnostic": "loadout.item-instance.not-found",
+      "deterministic": true
     }
   ],
   "queries": [
@@ -74,6 +81,10 @@
     {
       "id": "loadout.host-authority",
       "description": "GameSystems returns proposals; the Experience decides whether to adopt them."
+    },
+    {
+      "id": "loadout.condition-atomicity",
+      "description": "Wear replacement is applied to a new immutable inventory or equipment snapshot; rejected proposals preserve the original LoadoutState."
     }
   ],
   "invariants": [
@@ -95,6 +106,11 @@
       "id": "loadout.preview-no-adoption",
       "description": "Preview is observational: it never mutates or adopts the Experience's authoritative state.",
       "deterministic": true
+    },
+    {
+      "id": "loadout.condition-identity",
+      "description": "A wear transition preserves item ID, item definition, and equipped slot while replacing only current condition.",
+      "deterministic": true
     }
   ],
   "fixtures": [
@@ -106,6 +122,11 @@
     {
       "id": "loadout-preview-tests",
       "description": "Automated tests cover successful equip/unequip diffs, rejected previews, unchanged original state, and read-only identity snapshots.",
+      "deterministic": true
+    },
+    {
+      "id": "loadout-condition-tests",
+      "description": "Automated tests cover carried/equipped wear adoption, identity/slot preservation, and rejected-proposal immutability.",
       "deterministic": true
     }
   ],
