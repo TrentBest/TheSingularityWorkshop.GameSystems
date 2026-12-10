@@ -26,7 +26,7 @@ The first vertical slice is Inventory + Equipment + Unit Composition:
 - preview, compare, and validate before committing;
 - integrate with deterministic combat rules.
 
-The first implementation foundation exists under [src/SingularityWorkshop.GameSystems](src/SingularityWorkshop.GameSystems). It currently implements validated item definitions, fungible stacks, individually identified item instances, shared mass/volume capacity, immutable inventory and equipment snapshots, atomic inventory transfers, immutable wear proposals, atomic loadout equip/unequip proposals, and a generic immutable [unit composition snapshot](docs/unit-composition-foundation.md).
+The first implementation foundation exists under [src/SingularityWorkshop.GameSystems](src/SingularityWorkshop.GameSystems). It currently implements validated item definitions, fungible stacks, individually identified item instances, shared mass/volume capacity, immutable inventory and equipment snapshots, atomic inventory transfers, immutable wear proposals, atomic carried/equipped condition replacement through `LoadoutState.TryApplyWear`, atomic loadout equip/unequip proposals, and a generic immutable [unit composition snapshot](docs/unit-composition-foundation.md).
 
 Item definitions can carry optional material identity, maximum durability, and immutable numeric functional descriptors. Individually identified items carry current durability and can propose wear as a replacement snapshot that preserves identity. These are deliberately descriptive mechanics contracts: GameSystems does not decide material simulation, stat effects, repair policy, breakage consequences, or Experience adoption.
 
