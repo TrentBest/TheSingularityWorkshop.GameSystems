@@ -50,7 +50,7 @@ This is a design boundary, not an implemented integration. No direct GameSystems
 
 ## Playfield Gate narrative and navigation
 
-The Playfield Gate is a consent-led arrival threshold followed by an original spatial teaching scene. Its loadout experiment is explicitly illustrative, while its proof ledger links the real LoadoutState implementation, focused tests, exact CI and artifact-validation runs, and this shared coordination issue. It does not present a browser interaction as execution of the C# runtime.
+The Playfield Gate is a consent-led arrival threshold followed by an opt-in introductory cinematic and a first-person CSS 3D Mechanics Keep. Visitors can move with WASD / arrow keys, engage mouse look, inspect four stations, and use touch controls. The stations teach item custody/condition, unit composition, loadout proposals, and Experience adoption. The loadout experiment and all station interactions are explicitly educational fixtures; they do not execute the C# runtime. Its proof ledger links the real implementation, focused tests, exact CI and artifact-validation runs, and this shared coordination issue. Warlords is the priority proving customer, but its campaign rules and local playable board remain owned by Experiences.
 
 The StoryBuilder Archive is the shared narrative orientation and continuity destination. The Field Station links to it as a neighboring Workshop institution and to StoryBuilder issue #21 as the coordination record. The canonical visitor map remains StoryBuilder-owned; GameSystems contributes its owner-validated destination description rather than maintaining a competing ecosystem map.
 

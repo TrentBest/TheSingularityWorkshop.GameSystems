@@ -9,9 +9,9 @@ StoryBuilder's own deployment decision keeps its first authoring host local-firs
 GameSystems follows those boundaries:
 
 - The **Playfield Gate** is the consent-led arrival and teaching environment for the mechanics library.
-- The **Playfield encounters** explain individual item custody, identity-aware Equipment assignments, non-mutating loadout previews, atomic transitions, and the generic Unit Composition contract through bounded teaching models.
+- The **Playfield encounters** are presented as a lightweight CSS 3D Mechanics Keep with an opt-in introductory sequence and an accessible first-person rig (WASD / arrows, mouse look, E to inspect, plus touch movement). Four inspectable stations teach item custody/condition, generic unit composition, loadout proposals, and Experience adoption through bounded teaching models.
 - The **proof ledger** links verified implementation, focused tests, CI, artifact validation, and shared Workshop passage coordination.
-- The site is a projection of repository-owned facts. It does not own mechanics, balance, Warlords rules, or Experience state.
+- The site is a projection of repository-owned facts. Its 3D scene is an educational navigation layer, not a game engine or live C# runtime. Warlords is the priority proving customer: Experiences owns the campaign rules and local playable board; GameSystems supplies reusable item, loadout, and unit-composition contracts.
 - The loadout experiment and unit dossier use explicitly labeled teaching-fixture data. The loadout preview panel illustrates before/after inventory mass and volume, equipped identity changes, and accepted/rejected outcomes; it is not a live call to `LoadoutPreview`. Neither browser interaction executes the C# runtime or represents a live Warlords unit.
 
 This is a repository-specific part of the wider Workshop story, not a disconnected product site. StoryBuilder's desktop-first authoring experience remains a separate concern.
@@ -25,12 +25,12 @@ The domain boundary and proposed future Experience handshake are recorded in [St
 The current site is a single-screen, responsive threshold into the Playfield rather than a set of menu-driven pages:
 
 - **Arrival threshold:** an atmospheric hillside and original green portal; visitors explicitly choose when to enter. No automatic start, forced camera movement, or required audio. A reduced-motion-only direct-entry control bypasses the cinematic transition.
-- **Playfield:** an original spatial illustration that introduces reusable mechanics as discoverable world contracts. It is presentation, not a claim of a full 3D Renderer build or a runnable game.
+- **Playfield:** a first-person, CSS 3D Mechanics Keep with a four-station route. Visitors can walk the room, inspect each station, and compare the generic mechanics boundary with Warlords' Experience-owned authority. It is an original educational scene, not a full Renderer build or runnable Warlords game.
 - **Loadout experiment:** a deliberately labeled teaching model for accepted and rejected identity-aware equip proposals. Its before/after diff illustrates inventory mass/volume and equipped-instance identity changes. It links to the actual `LoadoutPreview` implementation and four focused tests but does not execute the C# runtime or mutate authoritative state.
 - **Unit Composition dossier:** a clearly illustrative sample record exposes identity, role, traits, skills, condition, morale, training, and formation. Its expandable explanation links these fields to the generic `UnitCompositionState` contract; sample values are not campaign data.
 - **Proof ledger:** direct links to the exact LoadoutState and UnitCompositionState implementations, their focused tests, CI, artifact validation, and StoryBuilder's shared visitor-passage coordination issue.
 
-Keep the experience responsive, keyboard-operable, and compatible with reduced-motion preferences. The cinematic transition is opt-in; visitors using reduced motion can enter directly. Focus is moved into the destination, the inactive arrival controls are made inert, and returning restores focus and interaction. All implementation claims must be backed by repository source, tests, documentation, or a linked workflow run.
+Keep the experience responsive, keyboard-operable, and compatible with reduced-motion preferences. The portal descent and introductory cinematic are opt-in; visitors using reduced motion can enter directly. The FPS rig supports WASD / arrow movement, pointer-lock mouse look, E-to-inspect, direct station clicks, and touch movement controls. Focus is moved into the destination, the inactive arrival controls are made inert, and returning restores focus and interaction. All implementation claims must be backed by repository source, tests, documentation, or a linked workflow run.
 
 ## CiAi publication contract
 
@@ -55,6 +55,8 @@ GitHub Pages must have its build source set to **GitHub Actions**. If the first 
 ## Acceptance checks
 
 - [ ] Public Pages URL serves the Field Station.
+- [x] The Playfield provides an opt-in introduction and first-person 3D exploration of four mechanics stations; all interactions are educational projections, not live .NET runtime execution.
+- [x] Warlords is identified as the priority Experience proving customer, with an explicit link to its local board draft and no false claim of a public play URL.
 - [ ] A push to `development` runs the test gate and creates an exact-SHA site artifact without publishing.
 - [ ] Published evidence identifies the exact source SHA and workflow run.
 - [x] Unit Composition contract and dossier added at source checkpoint `51fccb59c09d449d710da0a0fde355a4423e2117`; exact-head [CI run #48008122624 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/48008122624).
