@@ -26,7 +26,7 @@ GameSystems owns reusable mechanics that a Warlords unit or another Experience m
 - atomic local inventory/equipment loadout proposals;
 - future generic unit composition, functional modifiers, and derived-stat provenance once their contracts are established.
 
-The current code implements inventory stacks and identified instances, shared mass/volume capacity, inventory transfers, tag-intersection equipment compatibility, identity-aware assignments, and atomic equip/unequip proposals. The current `ItemDefinition` does not yet model material or functional properties; `ItemInstance` does not yet model durability, ownership, or provenance history. Equipment compatibility currently uses accepted-tag intersection only.
+The current code implements inventory stacks and identified instances, shared mass/volume capacity, inventory transfers, tag-intersection equipment compatibility, identity-aware assignments, and atomic equip/unequip proposals. `ItemDefinition` supports optional material identity, maximum durability, and immutable named decimal functional-property descriptors. `ItemInstance` supports bounded current durability and immutable wear proposals; `LoadoutState.TryApplyWear` atomically adopts a replacement into carried inventory or equipped state while preserving item identity and slot. These are descriptive mechanics only: universal material effects, property-to-stat interpretation, repair/breakage policy, ownership, and provenance history are not implemented. Equipment compatibility currently uses accepted-tag intersection only.
 
 ## Adoption boundary
 
@@ -38,7 +38,7 @@ The intended dependency direction is one-way:
 4. Experiences decides whether an accepted proposal becomes authoritative campaign/session state.
 5. Deterministic tests prove the adapter and both domains' invariants without copying Warlords rules into GameSystems.
 
-A Warlords unit may eventually compose identity, role, traits, skills/training, condition, morale, formation membership, inventory, and equipment. Its weapon/armor/ammunition compatibility and derived combat contributions must remain explainable. Cosmetic styling must not change functional statistics. The consuming Experience remains authoritative for whether a unit exists, what it may do in the campaign, and whether a proposed state is adopted.
+A Warlords unit may compose identity, role, traits, skills/training, condition, morale, formation membership, inventory, and equipment through the implemented generic `UnitCompositionState` and `LoadoutState` snapshots. Its weapon/armor/ammunition compatibility and derived combat contributions must remain explainable. Cosmetic styling must not change functional statistics. The consuming Experience remains authoritative for whether a unit exists, what it may do in the campaign, and whether a proposed state is adopted.
 
 This is an intended integration boundary, not an implemented GameSystems-to-Experiences runtime integration. Do not add an Experiences dependency to the GameSystems library.
 
