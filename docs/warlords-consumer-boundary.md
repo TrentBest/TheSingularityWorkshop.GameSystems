@@ -24,7 +24,7 @@ GameSystems owns reusable mechanics that a Warlords unit or another Experience m
 - fungible inventory quantities, local custody, capacity accounting, and transfer proposals;
 - equipment attachment points, compatibility, and definition- or instance-level assignments;
 - atomic local inventory/equipment loadout proposals;
-- future generic unit composition, functional modifiers, and derived-stat provenance once their contracts are established.
+- generic `UnitCompositionState` snapshots; future functional modifiers and derived-stat provenance once their contracts are established.
 
 The current code implements inventory stacks and identified instances, shared mass/volume capacity, inventory transfers, tag-intersection equipment compatibility, identity-aware assignments, and atomic equip/unequip proposals. `ItemDefinition` supports optional material identity, maximum durability, and immutable named decimal functional-property descriptors. `ItemInstance` supports bounded current durability and immutable wear proposals; `LoadoutState.TryApplyWear` atomically adopts a replacement into carried inventory or equipped state while preserving item identity and slot. These are descriptive mechanics only: universal material effects, property-to-stat interpretation, repair/breakage policy, ownership, and provenance history are not implemented. Equipment compatibility currently uses accepted-tag intersection only.
 
