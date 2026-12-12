@@ -73,6 +73,7 @@ The StoryBuilder Archive is the shared narrative orientation and continuity dest
 - [Exact-head Pages artifact validation #48451223522 — success; `gamesystems-pages` artifact, 8,457 bytes, SHA-256 `f9aeebd734cfb0037c8753fdf117864b6b14aea771f30254962c3f1a6ab9e907`](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/48451223522)
 - [Validated source revision `9c084d948bbfa10968daab8818f0e54ff5e3f436`](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/commit/9c084d948bbfa10968daab8818f0e54ff5e3f436)
 - [StoryBuilder destination-register refresh #6975ac2](https://github.com/TrentBest/StoryBuilder/commit/6975ac2c5798967ffcf6bfb64ff9043f2d835054)
+- [First-person Mechanics Keep source `649659cfe5514242854c8a639622ced69ac7692a`](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/commit/649659cfe5514242854c8a639622ced69ac7692a) — exact-head [CI run #49024994930](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/49024994930) and [Pages artifact validation #49024994944](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/49024994944) both passed; artifact digest `sha256:8b5698aae25c9661a9bc15b77a022cdfb3cc991ffa1c03dc24f88beaac505682`. Artifact validation does not mean the public route is deployed.
 - [Current GameSystems CI workflow](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/workflows/ci.yml)
 - [Pages artifact validation workflow](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/workflows/pages.yml)
 

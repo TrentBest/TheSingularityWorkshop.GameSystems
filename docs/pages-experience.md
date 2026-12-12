@@ -57,6 +57,7 @@ GitHub Pages must have its build source set to **GitHub Actions**. If the first 
 - [ ] Public Pages URL serves the Field Station.
 - [x] The Playfield provides an opt-in introduction and first-person 3D exploration of four mechanics stations; all interactions are educational projections, not live .NET runtime execution.
 - [x] Warlords is identified as the priority Experience proving customer, with an explicit link to its local board draft and no false claim of a public play URL.
+- [x] Latest first-person Mechanics Keep source `649659cfe5514242854c8a639622ced69ac7692a`: exact-head [GameSystems CI run #49024994930 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/49024994930); [Pages artifact validation #49024994944 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/49024994944). Artifact `gamesystems-pages`, 12,859 bytes, SHA-256 `8b5698aae25c9661a9bc15b77a022cdfb3cc991ffa1c03dc24f88beaac505682`; validation is not deployment.
 - [ ] A push to `development` runs the test gate and creates an exact-SHA site artifact without publishing.
 - [ ] Published evidence identifies the exact source SHA and workflow run.
 - [x] Unit Composition contract and dossier added at source checkpoint `51fccb59c09d449d710da0a0fde355a4423e2117`; exact-head [CI run #48008122624 — success](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/48008122624).
