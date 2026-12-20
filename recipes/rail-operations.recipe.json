@@ -22,9 +22,7 @@
     "railway.freight-custody",
     "railway.dispatch-contracts"
   ],
-  "requires": [
-    "physics.terrain-grade-evidence"
-  ],
+  "requires": [],
   "owns": [
     "railway.topology-snapshot",
     "railway.consist-snapshot",
