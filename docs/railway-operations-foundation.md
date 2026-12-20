@@ -14,6 +14,7 @@ The first executable contracts live under `src/SingularityWorkshop.GameSystems/R
 - `TrainConsist` validates an immutable ordered vehicle composition, unique vehicle identities, at least one locomotive, and adjacent front/rear coupler-interface compatibility.
 - `RailwayTurnoutDefinition` binds a common leg and two selectable legs to a topology node. `RailwayTurnoutState` is an immutable position snapshot bound to the exact topology revision; position changes are proposals that return replacement snapshots.
 - `RailwayRouteInterlocking` first validates graph continuity, then rejects routes that traverse a turnout through a branch other than its declared Normal/Diverging position. It also rejects a turnout snapshot from another topology revision.
+- `RailwaySignalAspectDeriver` produces per-block Stop/Proceed proposals for an interlocked route. Proceed requires a reservation owned by the requesting train on the exact topology revision and no conflicting occupancy evidence; missing/foreign reservations and another train's occupancy produce Stop with stable diagnostics. Unknown or duplicate occupancy evidence is rejected.
 - `FreightCargoLot` defines a stable cargo identity, commodity, quantity, origin, and destination.
 - `FreightCustodyState` requires exactly one initial custodian per cargo lot and records explicit, uniquely evidenced transfers between a facility, freight car, and delivered destination. It rejects stale custody expectations, duplicate evidence IDs, incorrect destinations, and changes after delivery.
 
@@ -24,7 +25,7 @@ The tests under `tests/SingularityWorkshop.GameSystems.Tests/Railway` cover cont
 This slice does **not** yet implement:
 
 - switch-throw FSM contracts or physical point-blade/motor feedback;
-- signal aspects or dispatch scheduling;
+- dispatch scheduling, signal hardware, braking curves, approach locking, overlaps, flank protection, or timeout behavior;
 - physical coupler actuation, uncoupling, and train handling;
 - train kinematics, traction, braking, wheel/rail contact, derailment, or other physical dynamics;
 - loading machinery, facility capacity, or actual cargo animation;
@@ -32,7 +33,7 @@ This slice does **not** yet implement:
 - FSM_API state-machine contracts or FSM_Execution orchestration;
 - a playable Experience manifestation or Pages deployment.
 
-The topology validates graph continuity from declared segment endpoints. The turnout interlocking validates route consistency against a declared Normal/Diverging position; it does not prove geometric alignment, grade suitability, gauge compatibility, physical point-blade position, or physical traversability. Those remain Experience and Physics integration work. The cargo state records custody evidence; it does not itself perform loading or unloading.
+The topology validates graph continuity from declared segment endpoints. The turnout interlocking validates route consistency against a declared Normal/Diverging position; it does not prove geometric alignment, grade suitability, gauge compatibility, physical point-blade position, or physical traversability. Signal derivation is intentionally conservative and limited to reservation ownership plus supplied block-occupancy evidence; it is not a complete signaling or dispatch system. Those remain Experience and Physics integration work. The cargo state records custody evidence; it does not itself perform loading or unloading.
 
 ## Ownership boundaries
 
