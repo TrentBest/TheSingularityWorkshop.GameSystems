@@ -15,7 +15,7 @@ The first executable contracts live under `src/SingularityWorkshop.GameSystems/R
 - `FreightCargoLot` defines a stable cargo identity, commodity, quantity, origin, and destination.
 - `FreightCustodyState` requires exactly one initial custodian per cargo lot and records explicit, uniquely evidenced transfers between a facility, freight car, and delivered destination. It rejects stale custody expectations, duplicate evidence IDs, incorrect destinations, and changes after delivery.
 
-The tests under `tests/SingularityWorkshop.GameSystems.Tests/Railway` cover continuous/disconnected routes, reverse traversal, unknown segments, duplicate identities, exclusive block reservations, immutable rejection, release, loading, delivery, and cargo-custody evidence.
+The tests under `tests/SingularityWorkshop.GameSystems.Tests/Railway` cover continuous/disconnected routes, reverse traversal, unknown segments, duplicate identities, exclusive block reservations, immutable rejection, release, train-consist/coupler validation, loading, delivery, and cargo-custody evidence.
 
 ## Explicit limits
 
@@ -23,7 +23,7 @@ This slice does **not** yet implement:
 
 - turnout definitions, alignment state, or switch-throw FSM contracts;
 - signal aspects or dispatch scheduling;
-- locomotive/rolling-stock coupling and physical coupling and train handling;
+- physical coupler actuation, uncoupling, and train handling;
 - train kinematics, traction, braking, wheel/rail contact, derailment, or other physical dynamics;
 - loading machinery, facility capacity, or actual cargo animation;
 - Economy balances, reward issuance, offers, purchases, or settlement;
