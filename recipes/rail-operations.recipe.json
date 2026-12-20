@@ -1,0 +1,256 @@
+{
+  "schema": "singularity.gamesystem-recipe/1.0.0",
+  "id": "singularity.rail-operations",
+  "version": "1.0.0",
+  "name": "Rail Operations",
+  "maturity": "experimental",
+  "purpose": "Reusable deterministic contracts for model-railway topology, train composition, route reservations, dispatch, and freight custody without owning physical simulation, currency, or FSM execution.",
+  "tags": [
+    "railway",
+    "track-topology",
+    "trains",
+    "dispatch",
+    "freight",
+    "yard-operations"
+  ],
+  "provides": [
+    "railway.track-topology",
+    "railway.train-composition",
+    "railway.block-occupancy",
+    "railway.route-reservation",
+    "railway.signal-derivation",
+    "railway.freight-custody",
+    "railway.dispatch-contracts"
+  ],
+  "requires": [
+    "physics.terrain-grade-evidence"
+  ],
+  "owns": [
+    "railway.topology-snapshot",
+    "railway.consist-snapshot",
+    "railway.block-occupancy-snapshot",
+    "railway.route-reservation-snapshot",
+    "railway.freight-custody-snapshot"
+  ],
+  "commands": [
+    {
+      "id": "railway.validate-topology",
+      "description": "Validate stable track-segment identities, endpoint connectivity, turnout branches, and route continuity.",
+      "diagnostic": "railway.topology.disconnected",
+      "deterministic": true
+    },
+    {
+      "id": "railway.propose-consist",
+      "description": "Propose an ordered locomotive and rolling-stock composition with explicit coupler compatibility and immutable revision identity.",
+      "diagnostic": "railway.consist.coupler-incompatible",
+      "deterministic": true
+    },
+    {
+      "id": "railway.reserve-route",
+      "description": "Atomically propose exclusive occupancy and route reservations for a train across an ordered block sequence.",
+      "diagnostic": "railway.route.block-conflict",
+      "deterministic": true
+    },
+    {
+      "id": "railway.align-turnout",
+      "description": "Propose a turnout alignment only when ownership and active route reservations permit the change.",
+      "diagnostic": "railway.turnout.reserved-route",
+      "deterministic": true
+    },
+    {
+      "id": "railway.record-freight-transfer",
+      "description": "Propose a cargo custody transition between a facility, freight car, or delivery endpoint with explicit evidence.",
+      "diagnostic": "railway.freight.custody-mismatch",
+      "deterministic": true
+    },
+    {
+      "id": "railway.complete-dispatch-job",
+      "description": "Evaluate a dispatch or freight job against route, consist, cargo, and delivery evidence; emit completion proposal without settling currency.",
+      "diagnostic": "railway.dispatch.evidence-incomplete",
+      "deterministic": true
+    }
+  ],
+  "queries": [
+    {
+      "id": "railway.route-continuity",
+      "description": "Read a deterministic route path and turnout choices from a topology revision."
+    },
+    {
+      "id": "railway.block-state",
+      "description": "Read block occupancy and active reservations for a topology revision."
+    },
+    {
+      "id": "railway.signal-aspect",
+      "description": "Derive a signal indication from actual block and route reservation state."
+    },
+    {
+      "id": "railway.consist-order",
+      "description": "Read ordered locomotive and rolling-stock members and declared coupler interfaces."
+    },
+    {
+      "id": "railway.freight-custody",
+      "description": "Read cargo identity, quantity, current custodian, origin, destination, and accepted custody evidence."
+    }
+  ],
+  "events": [
+    {
+      "id": "railway.route-reserved",
+      "description": "A route reservation was accepted against the exact topology revision.",
+      "deterministic": true
+    },
+    {
+      "id": "railway.block-occupied",
+      "description": "A train occupancy observation was accepted for a named block and train identity.",
+      "deterministic": true
+    },
+    {
+      "id": "railway.turnout-aligned",
+      "description": "A turnout alignment proposal was accepted for a named turnout revision.",
+      "deterministic": true
+    },
+    {
+      "id": "railway.freight-custody-changed",
+      "description": "Cargo custody transfer was accepted with explicit source and destination evidence.",
+      "deterministic": true
+    },
+    {
+      "id": "railway.dispatch-job-completed",
+      "description": "A dispatch job met its declared completion evidence; downstream Experience policy may request an Economy reward.",
+      "deterministic": true
+    }
+  ],
+  "composition": [
+    {
+      "id": "railway.fsm-api-boundary",
+      "description": "Experience-owned locomotive, turnout, signal, block, consist, dispatch, and cargo FSM contracts use FSM_API and are orchestrated by FSM_Execution; this recipe defines no FSM runtime."
+    },
+    {
+      "id": "railway.physics-boundary",
+      "description": "Physics supplies authoritative grade/elevation and vehicle-track interaction evidence; this recipe references exact evidence revisions and calculates no forces or terrain."
+    },
+    {
+      "id": "railway.economy-boundary",
+      "description": "Freight completion may produce a uniquely identified reward request for Economy; this recipe owns no currency, balances, prices, ledger entries, or settlement."
+    },
+    {
+      "id": "railway.experience-boundary",
+      "description": "The Experience owns table geometry, track placement UX, operational rules, job definitions, catalogue, progression, and final adoption of proposals."
+    }
+  ],
+  "policies": [
+    {
+      "id": "railway.revision-pinned-topology",
+      "description": "Every route and reservation references the exact immutable topology revision against which it was validated."
+    },
+    {
+      "id": "railway.exclusive-block-reservation",
+      "description": "A block cannot be simultaneously reserved by conflicting trains; rejection leaves the prior snapshot unchanged.",
+      "deterministic": true
+    },
+    {
+      "id": "railway.signal-derived",
+      "description": "Signal aspects derive from accepted occupancy and route reservation snapshots."
+    },
+    {
+      "id": "railway.cargo-custody",
+      "description": "Cargo ownership and physical custody change only through an accepted, evidenced transfer; payment does not teleport cargo."
+    },
+    {
+      "id": "railway.reward-separation",
+      "description": "Job completion evidence is separate from Economy settlement; retries use a stable operation identity and cannot mint duplicate rewards."
+    },
+    {
+      "id": "railway.physics-evidence",
+      "description": "Grades and physical constraints reference Physics-owned evidence; missing or stale evidence fails closed."
+    }
+  ],
+  "invariants": [
+    {
+      "id": "railway.topology-identities-unique",
+      "description": "Track segment, endpoint, turnout, block, and facility identities are unique within a topology revision.",
+      "deterministic": true
+    },
+    {
+      "id": "railway.route-connected",
+      "description": "Every accepted route is a continuous ordered path through compatible endpoints and explicit turnout branches.",
+      "deterministic": true
+    },
+    {
+      "id": "railway.reservation-exclusive",
+      "description": "No two incompatible active reservations may claim the same block.",
+      "deterministic": true
+    },
+    {
+      "id": "railway.turnout-reservation-safe",
+      "description": "A turnout cannot change alignment while doing so would invalidate an active reservation.",
+      "deterministic": true
+    },
+    {
+      "id": "railway.consist-coupler-compatible",
+      "description": "Adjacent consist members expose compatible declared coupler interfaces.",
+      "deterministic": true
+    },
+    {
+      "id": "railway.cargo-single-custodian",
+      "description": "Each cargo lot has exactly one accepted current custodian or an explicit in-transit state.",
+      "deterministic": true
+    },
+    {
+      "id": "railway.completion-evidence-required",
+      "description": "Dispatch completion requires all declared route, handling, destination, and delivery evidence.",
+      "deterministic": true
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "railway.loop-siding-two-blocks",
+      "description": "A deterministic bounded fixture contains a loop, one siding, one turnout, two blocks, one locomotive, and two freight cars.",
+      "deterministic": true
+    },
+    {
+      "id": "railway.conflicting-route-reservations",
+      "description": "Tests prove conflicting block reservations cannot both be accepted and rejected proposals preserve prior state.",
+      "deterministic": true
+    },
+    {
+      "id": "railway.turnout-and-signal-derivation",
+      "description": "Tests prove turnout changes respect reservations and signal aspects derive from accepted block/route state.",
+      "deterministic": true
+    },
+    {
+      "id": "railway.freight-custody-and-reward",
+      "description": "Tests prove loading/unloading changes custody with evidence and job completion produces one idempotent reward request without performing Economy settlement.",
+      "deterministic": true
+    }
+  ],
+  "adoption": {
+    "hostApprovalRequired": true,
+    "verification": [
+      "Validate unique topology identities and exact topology revision references.",
+      "Resolve route paths and turnout choices before requesting reservation.",
+      "Require Physics-owned grade and vehicle-interaction evidence wherever physical constraints apply.",
+      "Adopt accepted immutable occupancy, reservation, consist, and cargo-custody snapshots explicitly.",
+      "Derive signals from accepted reservation and occupancy state.",
+      "Keep job completion evidence separate from Economy reward settlement.",
+      "Bind Experience-owned FSM_API contracts to FSM_Execution without embedding a second runtime."
+    ]
+  },
+  "presentation": [
+    {
+      "id": "railway.track-and-block-inspection",
+      "description": "Present track segments, turnouts, blocks, active reservations, and route diagnostics as inspectable state."
+    },
+    {
+      "id": "railway.signal-state",
+      "description": "Visualize signal aspects derived from the accepted route/block snapshot."
+    },
+    {
+      "id": "railway.freight-manifest",
+      "description": "Present cargo identity, quantity, origin, destination, current custodian, and delivery evidence."
+    },
+    {
+      "id": "railway.dispatch-board",
+      "description": "Present scheduled jobs, route conflicts, delays, and explainable dispatch decisions."
+    }
+  ]
+}
