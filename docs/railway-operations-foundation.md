@@ -1,0 +1,42 @@
+# Rail Operations — executable foundation
+
+**Status:** experimental deterministic domain slice; not a train simulator.  
+**Consumer:** [Model Railway Table Experience](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/89).  
+**Recipe contract:** [rail-operations.recipe.json](../recipes/rail-operations.recipe.json).
+
+## Implemented
+
+The first executable contracts live under `src/SingularityWorkshop.GameSystems/Railway`:
+
+- `TrackSegment` carries stable segment, endpoint, and block identities.
+- `TrackTopology` is an immutable revision. It rejects duplicate segment IDs and validates an ordered route as a continuous path, including traversal in either direction.
+- `RailwayBlockReservationState` returns immutable proposals for exclusive block reservations and release. A conflicting or unknown block fails without changing the original snapshot.
+- `FreightCargoLot` defines a stable cargo identity, commodity, quantity, origin, and destination.
+- `FreightCustodyState` requires exactly one initial custodian per cargo lot and records explicit, uniquely evidenced transfers between a facility, freight car, and delivered destination. It rejects stale custody expectations, duplicate evidence IDs, incorrect destinations, and changes after delivery.
+
+The tests under `tests/SingularityWorkshop.GameSystems.Tests/Railway` cover continuous/disconnected routes, reverse traversal, unknown segments, duplicate identities, exclusive block reservations, immutable rejection, release, loading, delivery, and cargo-custody evidence.
+
+## Explicit limits
+
+This slice does **not** yet implement:
+
+- turnout definitions, alignment state, or switch-throw FSM contracts;
+- signal aspects or dispatch scheduling;
+- locomotive/rolling-stock coupling and train consist compatibility;
+- train kinematics, traction, braking, wheel/rail contact, derailment, or other physical dynamics;
+- loading machinery, facility capacity, or actual cargo animation;
+- Economy balances, reward issuance, offers, purchases, or settlement;
+- FSM_API state-machine contracts or FSM_Execution orchestration;
+- a playable Experience manifestation or Pages deployment.
+
+The topology currently validates graph continuity from declared segment endpoints. It does not prove geometric alignment, grade suitability, gauge compatibility, turnout selection, or physical traversability. Those remain Experience and Physics integration work. The cargo state records custody evidence; it does not itself perform loading or unloading.
+
+## Ownership boundaries
+
+- GameSystems owns these reusable immutable mechanics contracts and deterministic invariants.
+- Experiences owns the table, track layout authoring, turnout operating policy, train/cab commands, jobs, cargo handling workflow, and progression.
+- Physics owns terrain/elevation/grade and supported vehicle-track physical evidence.
+- FSM_API owns domain FSM semantics and contracts; FSM_Execution orchestrates their execution.
+- Economy owns virtual currency, balances, rewards, offers, settlement, receipts, and project finance.
+
+A successful reservation is not proof of physical clearance. A cargo transfer is not proof that a crane or loading machine physically operated. A completed freight job is not an Economy settlement. Keep those proofs distinct.
