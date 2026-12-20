@@ -14,6 +14,7 @@ The stable manifest envelope is identified by `singularity.gamesystem-recipe/1.0
 - Inventory recipe: [`recipes/inventory.recipe.json`](../recipes/inventory.recipe.json)
 - Equipment recipe: [`recipes/equipment.recipe.json`](../recipes/equipment.recipe.json)
 - Loadout recipe: [`recipes/loadout.recipe.json`](../recipes/loadout.recipe.json)
+- Rail Operations recipe: [`recipes/rail-operations.recipe.json`](../recipes/rail-operations.recipe.json)
 
 The schema contract and recipe semantic version are separate fields. The checked-in recipes currently declare version `1.0.0` while retaining `experimental` maturity: the number identifies the manifest's declared recipe revision, not a claim that every planned capability is complete or production-stable. Do not create parallel schema shapes for unfinished capabilities; extend the common contract deliberately and preserve compatibility.
 
@@ -48,7 +49,7 @@ Each manifest is JSON data. It does not encode executable behavior. Commands and
 
 The test project loads every checked-in recipe and validates it. It also tests malformed input, wrong schema identifiers, unknown properties, and duplicate capabilities.
 
-`RecipeCatalogResolver.Resolve` performs the next semantic layer across a supplied set of structurally valid manifests. It rejects duplicate recipe identities, reports required capabilities with no provider, reports capabilities with multiple providers as ambiguous, and returns a deterministic capability-to-provider map only for uniquely resolved capabilities. Invalid manifests contribute their structural diagnostics and are excluded from resolution. The checked-in Inventory, Equipment, and Loadout catalog is tested as one resolvable set.
+`RecipeCatalogResolver.Resolve` performs the next semantic layer across a supplied set of structurally valid manifests. It rejects duplicate recipe identities, reports required capabilities with no provider, reports capabilities with multiple providers as ambiguous, and returns a deterministic capability-to-provider map only for uniquely resolved capabilities. Invalid manifests contribute their structural diagnostics and are excluded from resolution. The checked-in Inventory, Equipment, and Loadout catalog is tested as one resolvable set. Rail Operations is currently an experimental contract-only recipe: its required Physics capability is intentionally unresolved until the provider registers the exact contract. Its manifest passes structural validation; no executable rail behavior is claimed.
 
 Catalog resolution is still not a full semantic proof that a declared command exists or that its runtime behavior matches the description. It also does not authorize a host Experience to adopt a recipe, validate host-specific compatibility, or execute migration. Those remain responsibilities of later behavior verification and host-policy/adoption layers. CI passing proves the current checked-in manifests satisfy structural validation and catalog capability resolution; it does not prove every described future capability exists.
 
