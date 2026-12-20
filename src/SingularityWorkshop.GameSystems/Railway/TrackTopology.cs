@@ -43,6 +43,7 @@ public sealed class TrackTopology
     private readonly ReadOnlyCollection<TrackSegment> _segments;
     private readonly Dictionary<string, TrackSegment> _byId;
     private readonly HashSet<string> _blockIds;
+    private readonly ReadOnlyCollection<string> _blockIdList;
 
     public TrackTopology(string revisionId, IEnumerable<TrackSegment> segments)
     {
@@ -72,11 +73,12 @@ public sealed class TrackTopology
         }
 
         _segments = Array.AsReadOnly(snapshot);
+        _blockIdList = Array.AsReadOnly(_blockIds.OrderBy(id => id, StringComparer.Ordinal).ToArray());
     }
 
     public string RevisionId { get; }
     public IReadOnlyList<TrackSegment> Segments => _segments;
-    public IReadOnlySet<string> BlockIds => _blockIds;
+    public IReadOnlyList<string> BlockIds => _blockIdList;
 
     /// <summary>Validates an ordered sequence of segments as one continuous route.</summary>
     public TrackRouteValidationResult ValidateRoute(IEnumerable<string> segmentIds)
@@ -96,31 +98,30 @@ public sealed class TrackTopology
             route.Add(segment);
         }
 
-        if (route.Count > 1 && !CanTrace(route, 0, route[0].StartNodeId, route[0].EndNodeId))
+        if (route.Count > 1
+            && !CanTrace(route, 1, route[0].EndNodeId)
+            && !CanTrace(route, 1, route[0].StartNodeId))
+        {
             return TrackRouteValidationResult.Rejected("railway.route.disconnected");
+        }
 
         return TrackRouteValidationResult.Accepted(RevisionId, route);
     }
 
     private static bool CanTrace(
         IReadOnlyList<TrackSegment> route,
-        int index,
-        string entryNode,
-        string exitNode)
+        int nextIndex,
+        string currentExitNode)
     {
-        var current = route[index];
-        if (index == route.Count - 1)
+        if (nextIndex == route.Count)
             return true;
 
-        var next = route[index + 1];
-        if (string.Equals(exitNode, next.StartNodeId, StringComparison.Ordinal)
-            && CanTrace(route, index + 1, next.StartNodeId, next.EndNodeId))
-        {
-            return true;
-        }
+        var next = route[nextIndex];
+        if (string.Equals(currentExitNode, next.StartNodeId, StringComparison.Ordinal))
+            return CanTrace(route, nextIndex + 1, next.EndNodeId);
 
-        return string.Equals(exitNode, next.EndNodeId, StringComparison.Ordinal)
-            && CanTrace(route, index + 1, next.EndNodeId, next.StartNodeId);
+        return string.Equals(currentExitNode, next.EndNodeId, StringComparison.Ordinal)
+            && CanTrace(route, nextIndex + 1, next.StartNodeId);
     }
 }
 
@@ -175,8 +176,8 @@ public sealed class RailwayBlockReservationState
     {
         ArgumentNullException.ThrowIfNull(knownBlockIds);
         var blocks = knownBlockIds.ToArray();
-        if (blocks.Length == 0 || blocks.Any(string.IsNullOrWhiteSpace))
-            throw new ArgumentException("At least one valid block identity is required.", nameof(knownBlockIds));
+        if (blocks.Length == 0 || blocks.Any(id => !IsNormalizedIdentifier(id)))
+            throw new ArgumentException("At least one normalized block identity is required.", nameof(knownBlockIds));
 
         if (blocks.Distinct(StringComparer.Ordinal).Count() != blocks.Length)
             throw new ArgumentException("Block identities must be unique.", nameof(knownBlockIds));
