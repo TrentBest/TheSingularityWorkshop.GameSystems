@@ -49,8 +49,6 @@ public sealed record FreightCustodian
         if (string.IsNullOrWhiteSpace(id) || !string.Equals(id, id.Trim(), StringComparison.Ordinal))
             throw new ArgumentException("Custodian identity must be non-empty and normalized.", nameof(id));
 
-        if (kind == FreightCustodianKind.Delivered && !string.Equals(id, "delivered", StringComparison.Ordinal))
-            throw new ArgumentException("Delivered cargo uses the canonical 'delivered' custodian identity.", nameof(id));
 
         Kind = kind;
         Id = id;
@@ -138,8 +136,7 @@ public sealed class FreightCustodyState
         ArgumentNullException.ThrowIfNull(expectedCustodian);
         ArgumentNullException.ThrowIfNull(newCustodian);
 
-        if (string.Equals(expectedCustodian.Kind.ToString(), newCustodian.Kind.ToString(), StringComparison.Ordinal)
-            && string.Equals(expectedCustodian.Id, newCustodian.Id, StringComparison.Ordinal))
+        if (expectedCustodian == newCustodian)
         {
             return FreightCustodyResult.Rejected(this, "railway.freight.custody.unchanged");
         }
@@ -155,8 +152,11 @@ public sealed class FreightCustodyState
         if (current.Custodian != expectedCustodian)
             return FreightCustodyResult.Rejected(this, "railway.freight.custody-mismatch");
 
+        if (current.Custodian.Kind == FreightCustodianKind.Delivered)
+            return FreightCustodyResult.Rejected(this, "railway.freight.already-delivered");
+
         if (newCustodian.Kind == FreightCustodianKind.Delivered
-            && !string.Equals(newCustodian.Id, "delivered", StringComparison.Ordinal))
+            && !string.Equals(newCustodian.Id, lot.DestinationFacilityId, StringComparison.Ordinal))
         {
             return FreightCustodyResult.Rejected(this, "railway.freight.destination.invalid");
         }
