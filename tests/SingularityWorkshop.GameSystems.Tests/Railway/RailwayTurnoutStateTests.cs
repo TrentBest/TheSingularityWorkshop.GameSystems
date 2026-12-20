@@ -10,7 +10,7 @@ public sealed class RailwayTurnoutStateTests
     {
         var topology = CreateTopology();
         var definition = new RailwayTurnoutDefinition(
-            "turnout-1", "switch", "approach", "normal", "missing-node-segment");
+            "turnout-1", "switch", "approach", "normal", "normal-exit");
 
         Assert.Throws<ArgumentException>(() =>
             RailwayTurnoutState.Create(topology, [definition]));
