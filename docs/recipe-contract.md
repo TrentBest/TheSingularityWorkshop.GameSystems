@@ -53,6 +53,10 @@ The test project loads every checked-in recipe and validates it. It also tests m
 
 Catalog resolution is still not a full semantic proof that a declared command exists or that its runtime behavior matches the description. It also does not authorize a host Experience to adopt a recipe, validate host-specific compatibility, or execute migration. Those remain responsibilities of later behavior verification and host-policy/adoption layers. CI passing proves the current checked-in manifests satisfy structural validation and catalog capability resolution; it does not prove every described future capability exists.
 
+## Rail Operations executable subset
+
+The experimental Rail Operations recipe now has a small executable foundation: immutable track-topology revisions with ordered route-continuity validation, exclusive block-reservation snapshots, and freight-cargo custody transitions with unique evidence and destination checks. See the [Rail Operations foundation](railway-operations-foundation.md) for exact implementation boundaries and limitations. Turnout actuation, signal derivation, consist compatibility, physical train motion, loading machinery, FSM_API/FSM_Execution integration, and Economy settlement remain unimplemented. Structural manifest validation and the current executable slice do not prove those future capabilities.
+
 ## Validation outcomes and state authority
 
 Validation should return structured results rather than a bare boolean. A result should identify:
