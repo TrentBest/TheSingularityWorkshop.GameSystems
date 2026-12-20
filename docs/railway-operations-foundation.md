@@ -12,6 +12,8 @@ The first executable contracts live under `src/SingularityWorkshop.GameSystems/R
 - `TrackTopology` is an immutable revision. It rejects duplicate segment IDs and validates an ordered route as a continuous path, including traversal in either direction.
 - `RailwayBlockReservationState` returns immutable proposals for exclusive block reservations and release. A conflicting or unknown block fails without changing the original snapshot.
 - `TrainConsist` validates an immutable ordered vehicle composition, unique vehicle identities, at least one locomotive, and adjacent front/rear coupler-interface compatibility.
+- `RailwayTurnoutDefinition` binds a common leg and two selectable legs to a topology node. `RailwayTurnoutState` is an immutable position snapshot bound to the exact topology revision; position changes are proposals that return replacement snapshots.
+- `RailwayRouteInterlocking` first validates graph continuity, then rejects routes that traverse a turnout through a branch other than its declared Normal/Diverging position. It also rejects a turnout snapshot from another topology revision.
 - `FreightCargoLot` defines a stable cargo identity, commodity, quantity, origin, and destination.
 - `FreightCustodyState` requires exactly one initial custodian per cargo lot and records explicit, uniquely evidenced transfers between a facility, freight car, and delivered destination. It rejects stale custody expectations, duplicate evidence IDs, incorrect destinations, and changes after delivery.
 
@@ -21,7 +23,7 @@ The tests under `tests/SingularityWorkshop.GameSystems.Tests/Railway` cover cont
 
 This slice does **not** yet implement:
 
-- turnout definitions, alignment state, or switch-throw FSM contracts;
+- switch-throw FSM contracts or physical point-blade/motor feedback;
 - signal aspects or dispatch scheduling;
 - physical coupler actuation, uncoupling, and train handling;
 - train kinematics, traction, braking, wheel/rail contact, derailment, or other physical dynamics;
@@ -30,7 +32,7 @@ This slice does **not** yet implement:
 - FSM_API state-machine contracts or FSM_Execution orchestration;
 - a playable Experience manifestation or Pages deployment.
 
-The topology currently validates graph continuity from declared segment endpoints. It does not prove geometric alignment, grade suitability, gauge compatibility, turnout selection, or physical traversability. Those remain Experience and Physics integration work. The cargo state records custody evidence; it does not itself perform loading or unloading.
+The topology validates graph continuity from declared segment endpoints. The turnout interlocking validates route consistency against a declared Normal/Diverging position; it does not prove geometric alignment, grade suitability, gauge compatibility, physical point-blade position, or physical traversability. Those remain Experience and Physics integration work. The cargo state records custody evidence; it does not itself perform loading or unloading.
 
 ## Ownership boundaries
 
@@ -40,4 +42,4 @@ The topology currently validates graph continuity from declared segment endpoint
 - FSM_API owns domain FSM semantics and contracts; FSM_Execution orchestrates their execution.
 - Economy owns virtual currency, balances, rewards, offers, settlement, receipts, and project finance.
 
-A successful reservation is not proof of physical clearance. A cargo transfer is not proof that a crane or loading machine physically operated. A completed freight job is not an Economy settlement. Keep those proofs distinct.
+A successful reservation is not proof of physical clearance. A declared turnout position is not proof that the switch mechanism reached that position. A cargo transfer is not proof that a crane or loading machine physically operated. A completed freight job is not an Economy settlement. Keep those proofs distinct.
