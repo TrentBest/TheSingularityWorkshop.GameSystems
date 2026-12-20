@@ -55,7 +55,7 @@ Catalog resolution is still not a full semantic proof that a declared command ex
 
 ## Rail Operations executable subset
 
-The experimental Rail Operations recipe now has a small executable foundation: immutable track-topology revisions with ordered route-continuity validation, exclusive block-reservation snapshots, and freight-cargo custody transitions with unique evidence and destination checks. See the [Rail Operations foundation](railway-operations-foundation.md) for exact implementation boundaries and limitations. Turnout actuation, signal derivation, consist compatibility, physical train motion, loading machinery, FSM_API/FSM_Execution integration, and Economy settlement remain unimplemented. Structural manifest validation and the current executable slice do not prove those future capabilities.
+The experimental Rail Operations recipe now has a small executable foundation: immutable track-topology revisions with ordered route-continuity validation, exclusive block-reservation snapshots, and freight-cargo custody transitions with unique evidence and destination checks. See the [Rail Operations foundation](railway-operations-foundation.md) for exact implementation boundaries and limitations. Turnout actuation, signal derivation, physical coupling/handling, physical train motion, loading machinery, FSM_API/FSM_Execution integration, and Economy settlement remain unimplemented. A basic ordered consist and coupler-interface compatibility validator now exists. Structural manifest validation and the current executable slice do not prove those future capabilities.
 
 ## Validation outcomes and state authority
 
