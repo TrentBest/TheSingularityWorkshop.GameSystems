@@ -11,6 +11,7 @@ The first executable contracts live under `src/SingularityWorkshop.GameSystems/R
 - `TrackSegment` carries stable segment, endpoint, and block identities.
 - `TrackTopology` is an immutable revision. It rejects duplicate segment IDs and validates an ordered route as a continuous path, including traversal in either direction.
 - `RailwayBlockReservationState` returns immutable proposals for exclusive block reservations and release. A conflicting or unknown block fails without changing the original snapshot.
+- `TrainConsist` validates an immutable ordered vehicle composition, unique vehicle identities, at least one locomotive, and adjacent front/rear coupler-interface compatibility.
 - `FreightCargoLot` defines a stable cargo identity, commodity, quantity, origin, and destination.
 - `FreightCustodyState` requires exactly one initial custodian per cargo lot and records explicit, uniquely evidenced transfers between a facility, freight car, and delivered destination. It rejects stale custody expectations, duplicate evidence IDs, incorrect destinations, and changes after delivery.
 
@@ -22,7 +23,7 @@ This slice does **not** yet implement:
 
 - turnout definitions, alignment state, or switch-throw FSM contracts;
 - signal aspects or dispatch scheduling;
-- locomotive/rolling-stock coupling and train consist compatibility;
+- locomotive/rolling-stock coupling and physical coupling and train handling;
 - train kinematics, traction, braking, wheel/rail contact, derailment, or other physical dynamics;
 - loading machinery, facility capacity, or actual cargo animation;
 - Economy balances, reward issuance, offers, purchases, or settlement;
