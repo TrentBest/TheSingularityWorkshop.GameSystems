@@ -67,6 +67,15 @@ jobs:
       - name: Upload exact site artifact for approved publication
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v3
         with:
-          name: "gamesystems-pages"
+          name: "github-pages"
           path: "site"
           retention-days: 7
+
+  deploy:
+    name: Deploy through CiAi
+    needs: build
+    if: github.ref == 'refs/heads/development'
+    permissions:
+      pages: write
+      id-token: write
+    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@5083c452b555d7645dd0c8ab01d76008026da436
