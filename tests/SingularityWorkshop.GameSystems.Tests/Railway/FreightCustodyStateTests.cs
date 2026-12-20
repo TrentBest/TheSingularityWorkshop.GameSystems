@@ -56,7 +56,7 @@ public sealed class FreightCustodyStateTests
     {
         var facility = new FreightCustodian(FreightCustodianKind.Facility, "grain-silo");
         var car = new FreightCustodian(FreightCustodianKind.FreightCar, "hopper-1");
-        var delivered = new FreightCustodian(FreightCustodianKind.Delivered, "delivered");
+        var delivered = new FreightCustodian(FreightCustodianKind.Delivered, "mill");
         var loaded = CreateState(facility).TryTransfer("cargo-1", facility, car, "load-event").State;
 
         var result = loaded.TryTransfer("cargo-1", car, delivered, "delivery-event");
@@ -72,6 +72,38 @@ public sealed class FreightCustodyStateTests
         var lot = new FreightCargoLot("cargo-1", "commodity.grain", 4, "grain-silo", "mill");
 
         Assert.Throws<ArgumentException>(() => FreightCustodyState.Create([lot], []));
+    }
+
+    [Fact]
+    public void TryTransfer_RejectsDeliveryToTheWrongDestination()
+    {
+        var facility = new FreightCustodian(FreightCustodianKind.Facility, "grain-silo");
+        var car = new FreightCustodian(FreightCustodianKind.FreightCar, "hopper-1");
+        var wrongDestination = new FreightCustodian(FreightCustodianKind.Delivered, "another-mill");
+        var loaded = CreateState(facility).TryTransfer("cargo-1", facility, car, "load-event").State;
+
+        var result = loaded.TryTransfer("cargo-1", car, wrongDestination, "wrong-delivery-event");
+
+        Assert.False(result.Succeeded);
+        Assert.Equal("railway.freight.destination.invalid", result.DiagnosticCode);
+        Assert.Same(loaded, result.State);
+    }
+
+    [Fact]
+    public void TryTransfer_RejectsFurtherCustodyChangesAfterDelivery()
+    {
+        var facility = new FreightCustodian(FreightCustodianKind.Facility, "grain-silo");
+        var car = new FreightCustodian(FreightCustodianKind.FreightCar, "hopper-1");
+        var delivered = new FreightCustodian(FreightCustodianKind.Delivered, "mill");
+        var state = CreateState(facility)
+            .TryTransfer("cargo-1", facility, car, "load-event").State
+            .TryTransfer("cargo-1", car, delivered, "delivery-event").State;
+
+        var result = state.TryTransfer("cargo-1", delivered, facility, "return-event");
+
+        Assert.False(result.Succeeded);
+        Assert.Equal("railway.freight.already-delivered", result.DiagnosticCode);
+        Assert.Same(state, result.State);
     }
 
     private static FreightCustodyState CreateState(FreightCustodian custodian)
