@@ -32,7 +32,7 @@ Item definitions can carry optional material identity, maximum durability, and i
 
 The implementation and its limits are described in the [inventory foundation](docs/inventory-foundation.md), [equipment foundation](docs/equipment-foundation.md), [unit composition foundation](docs/unit-composition-foundation.md), and [implementation roadmap](docs/roadmap.md), with focused tests under [tests](tests/SingularityWorkshop.GameSystems.Tests).
 
-The [recipe contract](docs/recipe-contract.md) has a machine-readable [JSON Schema](contracts/recipe-manifest.schema.json), a .NET structural validator, a semantic catalog resolver for capability requirements, and checked-in [Inventory](recipes/inventory.recipe.json), [Equipment](recipes/equipment.recipe.json), [Loadout](recipes/loadout.recipe.json), and [Unit Composition](recipes/unit-composition.recipe.json) manifests. The [Warlords consumer boundary](docs/warlords-consumer-boundary.md) keeps Experiences-owned campaign rules separate from reusable GameSystems mechanics.
+The [recipe contract](docs/recipe-contract.md) has a machine-readable [JSON Schema](contracts/recipe-manifest.schema.json), a .NET structural validator, a semantic catalog resolver for capability requirements, and checked-in [Inventory](recipes/inventory.recipe.json), [Equipment](recipes/equipment.recipe.json), [Loadout](recipes/loadout.recipe.json), [Unit Composition](recipes/unit-composition.recipe.json), and the experimental [Rail Operations](recipes/rail-operations.recipe.json) manifest. The [Warlords consumer boundary](docs/warlords-consumer-boundary.md) keeps Experiences-owned campaign rules separate from reusable GameSystems mechanics.
 
 ## Learning to play: a future proving ground
 
@@ -61,7 +61,7 @@ A future turn-based / board-game recipe family can formalize board state, legal-
 
 ## Current focus
 
-Complete the Experience-backed Warlords Inventory + Equipment + Unit Composition slice in small, deterministic, testable increments. Next implementation gaps include functional-versus-cosmetic modifiers, derived-stat provenance, richer compatibility explanations, and an Experience-owned adoption adapter. Expand recipe families only when a real Experience or proving fixture demonstrates the need.
+Complete the Experience-backed Warlords Inventory + Equipment + Unit Composition slice in small, deterministic, testable increments. Next implementation gaps include functional-versus-cosmetic modifiers, derived-stat provenance, richer compatibility explanations, and an Experience-owned adoption adapter. Expand recipe families only when a real Experience or proving fixture demonstrates the need. The Model Railway Experience now provides a concrete consumer for Rail Operations; the recipe remains contract-only until its deterministic executable behaviors are implemented and tested.
 
 ## Playfield Gate
 
