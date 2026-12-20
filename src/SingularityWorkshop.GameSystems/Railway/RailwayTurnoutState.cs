@@ -69,7 +69,7 @@ public sealed class RailwayTurnoutState
         var snapshot = definitions.ToArray();
         _definitions = Array.AsReadOnly(snapshot);
         _positions = new ReadOnlyDictionary<string, RailwayTurnoutPosition>(
-            new Dictionary<string, RailwayTurnoutPosition>(positions, StringComparer.Ordinal));
+            positions.ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal));
         _byId = snapshot.ToDictionary(item => item.Id, StringComparer.Ordinal);
         _byNode = snapshot.ToDictionary(item => item.NodeId, StringComparer.Ordinal);
     }
@@ -136,7 +136,9 @@ public sealed class RailwayTurnoutState
     {
         if (!Enum.IsDefined(position))
             return RailwayTurnoutChangeResult.Rejected(this, "railway.turnout.position.invalid");
-        if (!_byId.ContainsKey(turnoutId))
+        if (string.IsNullOrWhiteSpace(turnoutId)
+            || !string.Equals(turnoutId, turnoutId.Trim(), StringComparison.Ordinal)
+            || !_byId.ContainsKey(turnoutId))
             return RailwayTurnoutChangeResult.Rejected(this, "railway.turnout.not-found");
 
         var updated = new Dictionary<string, RailwayTurnoutPosition>(_positions, StringComparer.Ordinal)
