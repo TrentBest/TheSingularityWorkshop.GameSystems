@@ -15,6 +15,7 @@ The first executable contracts live under `src/SingularityWorkshop.GameSystems/R
 - `RailwayTurnoutDefinition` binds a common leg and two selectable legs to a topology node. `RailwayTurnoutState` is an immutable position snapshot bound to the exact topology revision; position changes are proposals that return replacement snapshots.
 - `RailwayRouteInterlocking` first validates graph continuity, then rejects routes that traverse a turnout through a branch other than its declared Normal/Diverging position. It also rejects a turnout snapshot from another topology revision.
 - `RailwaySignalAspectDeriver` produces per-block Stop/Proceed proposals for an interlocked route. Proceed requires a reservation owned by the requesting train on the exact topology revision and no conflicting occupancy evidence; missing/foreign reservations and another train's occupancy produce Stop with stable diagnostics. Unknown or duplicate occupancy evidence is rejected.
+- `RailwayDispatchClearance.TryIssue` creates immutable, revision-bound dispatch authorization only when the named reservation belongs to the requesting train, covers every route block, the turnout-interlocked route is valid, and every derived block aspect is Proceed. The clearance records the exact route, block set, train, topology revision, and reservation identity.
 - `FreightCargoLot` defines a stable cargo identity, commodity, quantity, origin, and destination.
 - `FreightCustodyState` requires exactly one initial custodian per cargo lot and records explicit, uniquely evidenced transfers between a facility, freight car, and delivered destination. It rejects stale custody expectations, duplicate evidence IDs, incorrect destinations, and changes after delivery.
 
@@ -25,7 +26,7 @@ The tests under `tests/SingularityWorkshop.GameSystems.Tests/Railway` cover cont
 This slice does **not** yet implement:
 
 - switch-throw FSM contracts or physical point-blade/motor feedback;
-- dispatch scheduling, signal hardware, braking curves, approach locking, overlaps, flank protection, or timeout behavior;
+- dispatch scheduling/queues, signal hardware, braking curves, approach locking, overlaps, flank protection, clearance expiry/revocation, or timeout behavior;
 - physical coupler actuation, uncoupling, and train handling;
 - train kinematics, traction, braking, wheel/rail contact, derailment, or other physical dynamics;
 - loading machinery, facility capacity, or actual cargo animation;
